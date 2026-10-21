@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+.node_modules.lock
+
+# build output
+.vercel/
+.output/
+dist/
+build/
+.nitro/
+.tanstack/
+
+# local artifacts & exports (regenerate, do not track)
+artifacts/
+exports/
+screenshots/
+*.zip
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+*.log
+
+# test / tool caches
+.pytest_cache/
+.ruff_cache/
+.playwright-cli/
+coverage/

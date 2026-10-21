@@ -1,15 +1,21 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Menu, Phone, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Download, Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useFeedback, type ModalState } from "@/lib/feedback";
-import { COMPANY, NAV, SERVICES } from "@/lib/site-data";
+import {
+  COMPANY,
+  NAV,
+  PROFILE_FILENAME,
+  PROFILE_PDF,
+  SERVICES,
+} from "@/lib/site-data";
 import { cn, waLink } from "@/lib/utils";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("home");
+  const [active, setActive] = useState<string>("home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -19,7 +25,7 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const ids = ["home", "services", "projects", "legalitas", "about", "clients", "contact"];
+    const ids = ["home", ...NAV.map((n) => n.id)];
     const nodes = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -30,7 +36,7 @@ export function SiteHeader() {
           if (entry.isIntersecting) setActive(entry.target.id);
         }
       },
-      { rootMargin: "-45% 0px -45% 0px" },
+      { rootMargin: "-45% 0px -50% 0px" },
     );
     nodes.forEach((n) => io.observe(n));
     return () => io.disconnect();
@@ -40,37 +46,49 @@ export function SiteHeader() {
     <header
       id="siteHeader"
       className={cn(
-        "sticky top-0 z-header border-b border-line bg-page/88 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md",
-        scrolled && "shadow-[0_10px_28px_-18px_rgba(10,20,40,0.28)]",
+        "sticky top-0 z-header border-b bg-page/92 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md transition-[border-color,box-shadow]",
+        scrolled ? "border-line shadow-[0_12px_30px_-26px_rgba(9,14,34,0.55)]" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between px-5 md:px-8">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
         <Brand />
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Utama">
+
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Utama">
           {NAV.map((item) => (
             <a
               key={item.id}
               href={`/#${item.id}`}
               data-nav
               className={cn(
-                "relative px-0.5 py-1.5 text-sm font-semibold text-muted after:absolute after:right-full after:bottom-0 after:left-0 after:h-0.5 after:bg-brand after:transition-[right] after:duration-200 hover:text-ink hover:after:right-0",
-                active === item.id && "text-ink after:right-0",
+                "relative py-2 text-[0.82rem] font-bold tracking-wide uppercase transition-colors",
+                active === item.id ? "text-ink" : "text-muted hover:text-ink",
               )}
             >
               {item.label}
+              <span
+                className={cn(
+                  "absolute -bottom-px left-0 h-[2px] bg-brand transition-[width] duration-300",
+                  active === item.id ? "w-full" : "w-0",
+                )}
+              />
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
-          <Button asChild variant="outline" size="sm" className="hidden lg:inline-flex">
-            <Link to="/profil-perusahaan">Company profile</Link>
-          </Button>
-          <Button asChild size="sm" className="hidden lg:inline-flex">
-            <a href="/#contact">Hubungi Kami</a>
+
+        <div className="flex items-center gap-2.5">
+          <a
+            href={`tel:+${COMPANY.waNumber}`}
+            className="hidden items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-navy-bright xl:inline-flex"
+          >
+            <Phone className="size-4 text-brand" aria-hidden="true" />
+            {COMPANY.phoneDisplay}
+          </a>
+          <Button asChild size="sm" className="hidden sm:inline-flex">
+            <a href="/#contact">Hubungi kami</a>
           </Button>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-[10px] border border-line bg-card lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-card lg:hidden"
             aria-expanded={open}
             aria-controls="mobilePanel"
             onClick={() => setOpen((v) => !v)}
@@ -80,42 +98,45 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+
       {open ? (
         <nav
           id="mobilePanel"
-          className="mx-auto flex max-w-6xl flex-col gap-1 px-5 pb-4 lg:hidden"
+          className="border-t border-line bg-page px-5 pb-5 lg:hidden"
           aria-label="Mobile"
         >
-          {NAV.map((item) => (
+          {[...NAV, { id: "docs", label: "Vendor & dokumen" }].map((item) => (
             <a
               key={item.id}
               href={`/#${item.id}`}
-              className="border-b border-line py-3 font-semibold"
+              className="block border-b border-line py-3.5 text-sm font-bold uppercase tracking-wide"
               onClick={() => setOpen(false)}
             >
               {item.label}
             </a>
           ))}
-          <a href="/#faq" className="border-b border-line py-3 font-semibold" onClick={() => setOpen(false)}>
-            FAQ
-          </a>
-          <Link
-            to="/profil-perusahaan"
-            className="border-b border-line py-3 font-semibold"
+          <a
+            href={PROFILE_PDF}
+            download={PROFILE_FILENAME}
+            className="flex items-center gap-2 border-b border-line py-3.5 text-sm font-bold uppercase tracking-wide"
             onClick={() => setOpen(false)}
           >
-            Company profile
-          </Link>
-          <Button asChild variant="outline" className="mt-2">
-            <Link to="/profil-perusahaan" onClick={() => setOpen(false)}>
-              Company profile & dokumen
-            </Link>
-          </Button>
-          <Button asChild className="mt-2">
-            <a href="/#contact" onClick={() => setOpen(false)}>
-              Hubungi Kami
-            </a>
-          </Button>
+            <Download className="size-4 text-brand" aria-hidden="true" />
+            Unduh company profile
+          </a>
+          <div className="mt-4 flex flex-col gap-2">
+            <Button asChild>
+              <Link to="/kampanye-instalasi-listrik" onClick={() => setOpen(false)}>
+                Minta survey lokasi
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={`tel:+${COMPANY.waNumber}`} onClick={() => setOpen(false)}>
+                <Phone className="size-4" />
+                {COMPANY.phoneDisplay}
+              </a>
+            </Button>
+          </div>
         </nav>
       ) : null}
     </header>
@@ -124,10 +145,10 @@ export function SiteHeader() {
 
 export function CampaignHeader() {
   return (
-    <header className="border-b border-paper/10 bg-navy pt-[calc(18px+env(safe-area-inset-top,0px))] pb-4">
+    <header className="border-b border-paper/10 bg-navy-deep pt-[calc(16px+env(safe-area-inset-top,0px))] pb-4">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 md:px-8">
         <Brand light />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5">
           <a
             href={`tel:+${COMPANY.waNumber}`}
             className="hidden items-center gap-1.5 text-sm font-semibold text-paper sm:inline-flex"
@@ -154,13 +175,23 @@ function Brand({ light = false }: { light?: boolean }) {
       <img
         src="/logo-bsm.png"
         alt=""
-        className="h-10 w-auto outline outline-1 -outline-offset-1 outline-ink/10"
+        className="h-9 w-auto outline outline-1 -outline-offset-1 outline-ink/10"
       />
-      <span className="leading-tight">
-        <strong className={cn("block text-[0.98rem] font-extrabold", light ? "text-paper" : "text-ink")}>
-          {COMPANY.name}
+      <span className="leading-none">
+        <strong
+          className={cn(
+            "display-tight block text-[1.05rem] tracking-wide",
+            light ? "text-paper" : "text-ink",
+          )}
+        >
+          {COMPANY.name.replace("PT. ", "")}
         </strong>
-        <span className={cn("block text-xs font-medium", light ? "text-on-navy-muted" : "text-muted")}>
+        <span
+          className={cn(
+            "mt-1 block text-[0.65rem] font-semibold tracking-[0.14em] uppercase",
+            light ? "text-on-navy-muted" : "text-muted",
+          )}
+        >
           {COMPANY.tagline}
         </span>
       </span>
@@ -170,21 +201,32 @@ function Brand({ light = false }: { light?: boolean }) {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-5 bg-navy pt-12 pb-8 text-on-navy-muted">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.2fr_1fr_1fr_1fr] md:px-8">
+    <footer className="bg-navy-deep pt-14 pb-8 text-on-navy-muted">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.3fr_1fr_1fr_1.1fr] md:px-8">
         <div>
-          <div className="mb-3 flex items-center gap-3">
-            <img src="/logo-bsm.png" alt="" className="h-11 w-auto" />
-            <strong className="text-paper">{COMPANY.name}</strong>
+          <div className="flex items-center gap-3">
+            <img src="/logo-bsm.png" alt="" className="h-10 w-auto" />
+            <strong className="display-tight text-lg text-paper">
+              {COMPANY.name.replace("PT. ", "")}
+            </strong>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed">
-            General contractor & supplier — fokus electrical engineering & installation
-            untuk rumah sakit, pabrik, dan gedung komersial.
+          <p className="mt-4 max-w-xs text-sm leading-relaxed">
+            Kontraktor elektrikal untuk rumah sakit, pabrik, dan gedung. Palembang &amp; Karawang,
+            sejak {COMPANY.founded}.
           </p>
+          <a
+            href={PROFILE_PDF}
+            download={PROFILE_FILENAME}
+            className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-paper underline decoration-brand decoration-2 underline-offset-4"
+          >
+            <Download className="size-4" aria-hidden="true" />
+            Unduh company profile
+          </a>
         </div>
+
         <div>
-          <h4 className="mb-3.5 text-sm font-extrabold text-paper">Navigasi</h4>
-          <ul className="space-y-1 text-sm leading-8">
+          <h4 className="eyebrow mb-4 text-paper">Navigasi</h4>
+          <ul className="space-y-2 text-sm">
             {NAV.map((item) => (
               <li key={item.id}>
                 <a href={`/#${item.id}`} className="hover:text-paper">
@@ -193,25 +235,21 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <a href="/#faq" className="hover:text-paper">
-                FAQ
-              </a>
-            </li>
-            <li>
-              <Link to="/kampanye-instalasi-listrik" className="hover:text-paper">
-                Ajukan survey lokasi
-              </Link>
-            </li>
-            <li>
               <Link to="/profil-perusahaan" className="hover:text-paper">
                 Company profile
               </Link>
             </li>
+            <li>
+              <Link to="/kampanye-instalasi-listrik" className="hover:text-paper">
+                Ajukan survey
+              </Link>
+            </li>
           </ul>
         </div>
+
         <div>
-          <h4 className="mb-3.5 text-sm font-extrabold text-paper">Layanan</h4>
-          <ul className="space-y-1 text-sm leading-8">
+          <h4 className="eyebrow mb-4 text-paper">Layanan</h4>
+          <ul className="space-y-2 text-sm">
             {SERVICES.map((s) => (
               <li key={s.id}>
                 <Link to="/layanan/$slug" params={{ slug: s.id }} className="hover:text-paper">
@@ -221,24 +259,44 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
+
         <div>
-          <h4 className="mb-3.5 text-sm font-extrabold text-paper">Kontak</h4>
-          <p className="text-sm leading-8">
-            Palembang & Karawang
-            <br />
-            <a href={`mailto:${COMPANY.email}`} className="hover:text-paper">
-              {COMPANY.email}
-            </a>
+          <h4 className="eyebrow mb-4 text-paper">Kontak</h4>
+          <address className="text-sm leading-relaxed not-italic">
+            Palembang &amp; Karawang
             <br />
             <a href={`tel:+${COMPANY.waNumber}`} className="hover:text-paper">
               {COMPANY.phoneDisplay}
             </a>
-          </p>
+            <br />
+            <a href={`mailto:${COMPANY.email}`} className="break-all hover:text-paper">
+              {COMPANY.email}
+            </a>
+          </address>
+          <a
+            href={waLink("Halo, saya ingin bertanya tentang pekerjaan instalasi listrik.")}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-paper hover:text-brand-mist"
+          >
+            WhatsApp
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
-      <div className="mx-auto mt-9 flex max-w-6xl flex-wrap justify-between gap-2.5 border-t border-paper/10 px-5 pt-5 text-xs md:px-8">
-        <span>&copy; {new Date().getFullYear()} {COMPANY.short}.</span>
-        <span>Electrical engineering & installation</span>
+
+      <div className="mx-auto mt-12 max-w-6xl border-t border-paper/10 px-5 pt-5 md:px-8">
+        <p className="max-w-3xl text-[0.7rem] leading-relaxed text-on-navy-muted/80">
+          Ringkasan portofolio dan legalitas pada situs ini mengacu pada Company Profile BSM 2025,
+          NIB 0220104260475, surat pengukuhan PKP, dan sertifikat e-CHSEMS PT Pertamina EP. Detail
+          teknis tiap proyek tersedia atas permintaan untuk keperluan tender.
+        </p>
+        <div className="mt-4 flex flex-wrap justify-between gap-2 text-xs">
+          <span>
+            &copy; {new Date().getFullYear()} {COMPANY.short}.
+          </span>
+          <span>Electrical engineering &amp; installation</span>
+        </div>
       </div>
     </footer>
   );
@@ -283,7 +341,7 @@ export function FeedbackLayer() {
     <>
       <div
         className={cn(
-          "fixed inset-0 z-modal flex items-center justify-center bg-navy/60 p-5 backdrop-blur-sm transition-opacity duration-200",
+          "fixed inset-0 z-modal flex items-center justify-center bg-navy-deep/70 p-5 backdrop-blur-sm transition-opacity duration-200",
           modal ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={(e) => {
@@ -317,7 +375,7 @@ function ModalBox({
     <div
       role="dialog"
       aria-modal="true"
-      className="max-h-[85vh] w-full max-w-lg overflow-auto rounded-lg bg-card p-7 shadow-card"
+      className="max-h-[85vh] w-full max-w-lg overflow-auto border border-line bg-card p-7 shadow-card"
     >
       <button
         type="button"
@@ -329,17 +387,17 @@ function ModalBox({
       </button>
       {modal.kind === "case" ? (
         <>
-          <p className="text-xs font-bold text-navy-bright">{modal.category}</p>
-          <h3 className="mt-1.5 clear-both text-xl">{modal.title}</h3>
-          <ModalSection title="Latar Belakang" body={modal.background} />
-          <ModalSection title="Solusi" body={modal.solution} />
-          <ModalSection title="Hasil" body={modal.result} />
+          <p className="eyebrow text-navy-bright">{modal.category}</p>
+          <h3 className="display-tight mt-2 clear-both text-2xl">{modal.title}</h3>
+          <ModalSection title="Latar belakang" body={modal.background} />
+          <ModalSection title="Pendekatan" body={modal.solution} />
+          <ModalSection title="Catatan" body={modal.result} />
         </>
       ) : null}
       {modal.kind === "gallery" ? (
         <>
-          <p className="text-xs font-bold text-navy-bright">Galeri Foto PT</p>
-          <h3 className="mt-1.5 clear-both text-xl">{modal.title}</h3>
+          <p className="eyebrow text-navy-bright">Dokumentasi</p>
+          <h3 className="display-tight mt-2 clear-both text-2xl">{modal.title}</h3>
           <img
             src={modal.image}
             alt={modal.title}
@@ -347,18 +405,18 @@ function ModalBox({
               event.currentTarget.onerror = null;
               event.currentTarget.src = modal.fallbackImage;
             }}
-            className="mt-4 aspect-square w-full rounded-md object-cover outline outline-1 -outline-offset-1 outline-ink/10"
+            className="mt-4 aspect-square w-full object-cover outline outline-1 -outline-offset-1 outline-line"
           />
           <p className="mt-3 text-sm text-muted">{modal.caption}</p>
         </>
       ) : null}
       {modal.kind === "doc" ? (
         <>
-          <p className="text-xs font-bold text-navy-bright">Legalitas</p>
-          <h3 className="mt-1.5 clear-both text-xl">{modal.title}</h3>
+          <p className="eyebrow text-navy-bright">Legalitas</p>
+          <h3 className="display-tight mt-2 clear-both text-2xl">{modal.title}</h3>
           <p className="mt-4 text-sm leading-relaxed text-muted">{modal.description}</p>
           <p className="mt-3 text-sm text-ink">
-            Salinan dokumen tersedia atas permintaan resmi melalui formulir kontak.
+            Salinan resmi dikirim atas permintaan melalui email kantor.
           </p>
         </>
       ) : null}
@@ -368,9 +426,9 @@ function ModalBox({
 
 function ModalSection({ title, body }: { title: string; body: string }) {
   return (
-    <div className="mt-4">
-      <h5 className="text-xs font-bold text-muted">{title}</h5>
-      <p className="mt-1 text-sm">{body}</p>
+    <div className="mt-5 border-t border-line pt-4">
+      <h5 className="eyebrow text-muted">{title}</h5>
+      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{body}</p>
     </div>
   );
 }
