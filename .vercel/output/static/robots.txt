@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /erp
-Disallow: /erp/
-
-Sitemap: https://berjayasuksesmakmur.co.id/sitemap.xml

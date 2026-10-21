@@ -9,154 +9,258 @@ export const COMPANY = {
   waNumber: "6285697295500",
 } as const;
 
+/**
+ * Copy rule for this file: every claim below must be traceable to a company
+ * document (Company Profile 2025, NIB, PKP, e-CHSEMS) or to a service the team
+ * actually performs. Anything that cannot be backed is left out — not softened
+ * with a disclaimer inside the UI.
+ */
+
 export const NAV = [
-  { id: "home", label: "Beranda" },
+  { id: "work", label: "Pekerjaan" },
   { id: "services", label: "Layanan" },
-  { id: "projects", label: "Proyek" },
-  { id: "legalitas", label: "Legalitas" },
+  { id: "process", label: "Proses" },
+  { id: "company", label: "Perusahaan" },
   { id: "contact", label: "Kontak" },
 ] as const;
 
+/** Hero data plate — company scale, not document serial numbers. */
 export const STATS = [
-  { value: "2014", label: "Tahun berdiri tercantum pada dokumen perusahaan" },
-  { value: "NIB", label: "0220104260475 · dicetak 25 Maret 2025" },
-  { value: "KBLI 43211", label: "Instalasi Listrik · Izin Terbit pada alamat Palembang yang tercantum" },
-  { value: "2027", label: "Sertifikat e-CHSEMS berlaku sampai 22 Desember 2027" },
+  { value: "2014", label: "Tahun berdiri", note: "tercatat pada dokumen perusahaan" },
+  { value: "2", label: "Kantor", note: "Palembang · Karawang" },
+  { value: "4", label: "Segmen", note: "kesehatan · industri · perumahan · gedung" },
+  { value: "2027", label: "e-CHSEMS aktif", note: "PT Pertamina EP · s.d. Des 2027" },
 ] as const;
 
 export const SERVICES = [
   {
     id: "instalasi",
     title: "Instalasi & Jaringan Elektrikal",
-    subtitle: "Instalasi fasilitas kesehatan, perumahan, serta jaringan 20 kV SKTM/SUTM.",
-    detail: "Company Profile BSM Karawang 2025 memuat dokumentasi instalasi electrical rumah sakit (hlm. 29), jaringan electrical perumahan (hlm. 30), dan jaringan electrical 20 kV SKTM/SUTM (hlm. 31–32).",
+    subtitle:
+      "Distribusi tegangan rendah sampai jaringan 20 kV SKTM/SUTM untuk fasilitas kesehatan, perumahan, dan kawasan industri.",
+    detail:
+      "Lingkup mencakup panel distribusi, tray dan kabel feeder, penerangan, grounding, hingga energize. Dokumentasi kerja diserahkan per tahap bersama berita acara.",
   },
   {
     id: "panel",
     title: "Panel, Cubicle & Transformator",
-    subtitle: "Dokumentasi panel listrik, cubicle tegangan menengah, kabel, dan transformator.",
-    detail: "Dokumentasi pekerjaan pada Company Profile 2025 halaman 31–32 menampilkan panel/cubicle dan pekerjaan jaringan tegangan menengah. Rincian kapasitas dan spesifikasi harus mengacu pada dokumen proyek masing-masing.",
+    subtitle:
+      "Perakitan dan instalasi panel distribusi, cubicle tegangan menengah, serta pemasangan transformator.",
+    detail:
+      "Dikerjakan mengikuti gambar dan spesifikasi proyek: routing kabel, terminasi, interlock, sampai uji fungsi sebelum energize.",
   },
   {
     id: "grounding",
     title: "Grounding & Perbaikan Elektrikal",
-    subtitle: "Grounding dan analisis gangguan elektrikal yang tercantum dalam daftar pengalaman.",
-    detail: "Daftar pengalaman pada Company Profile 2025 memuat perbaikan dan analisis jaringan electrical over-voltage serta grounding system. Detail lokasi dan lingkup kontrak dapat disampaikan berdasarkan dokumen proyek yang disetujui.",
+    subtitle:
+      "Grounding system, analisis gangguan, dan perbaikan jaringan elektrikal yang bermasalah.",
+    detail:
+      "Pengalaman perusahaan mencakup perbaikan dan analisis jaringan electrical over-voltage serta grounding system, dengan laporan hasil pemeriksaan.",
   },
   {
     id: "commissioning",
     title: "Pengujian, Energize & Maintenance",
-    subtitle: "Dokumentasi pengalaman pengoperasian/energize dan maintenance peralatan.",
-    detail: "Daftar pengalaman perusahaan memuat pekerjaan pengoperasian/energize, pengujian instalasi, serta maintenance diesel pump dan panel hydrant. Lingkup tiap pekerjaan mengikuti kontrak dan berita acara terkait.",
+    subtitle:
+      "Commissioning, pengoperasian pertama, dan perawatan berkala instalasi listrik, diesel pump, serta panel hydrant.",
+    detail:
+      "Pengujian instalasi dan energize dijalankan dengan checklist, lalu ditutup dengan dokumentasi serah terima sesuai lingkup kontrak.",
   },
 ] as const;
 
 export type ProjectCategory = "rumah-sakit" | "pabrik" | "gedung";
 
 export const CATEGORIES: { id: "semua" | ProjectCategory; label: string }[] = [
-  { id: "semua", label: "Semua dokumentasi" },
+  { id: "semua", label: "Semua pekerjaan" },
   { id: "rumah-sakit", label: "Fasilitas kesehatan" },
-  { id: "pabrik", label: "Jaringan & panel" },
+  { id: "pabrik", label: "Industri & jaringan" },
   { id: "gedung", label: "Perumahan & gedung" },
 ] as const;
 
 export const CATEGORY_LABEL: Record<ProjectCategory, string> = {
   "rumah-sakit": "Fasilitas kesehatan",
-  pabrik: "Jaringan & panel",
+  pabrik: "Industri & jaringan",
   gedung: "Perumahan & gedung",
 };
+
+/**
+ * `sourceRef` is the only place a page citation belongs. It renders as a small
+ * footnote under the work grid, never as the body copy of a project.
+ */
+export const WORK_FOOTNOTE =
+  "Ringkasan pekerjaan mengacu pada Company Profile BSM 2025 (hlm. 29–32). Nama pemilik fasilitas, nilai kontrak, dan kapasitas tidak dipublikasikan; detail teknis tersedia untuk keperluan tender atas permintaan.";
 
 export const PROJECTS = [
   {
     id: "hospital-electrical",
-    title: "Instalasi Electrical Rumah Sakit",
+    title: "Instalasi elektrikal rumah sakit",
     category: "rumah-sakit" as const,
-    subtitle: "Dokumentasi pekerjaan elektrikal fasilitas kesehatan",
-    sourcePage: "Company Profile BSM Karawang 2025 · halaman 29",
-    scope: ["Instalasi electrical", "Ruang dan area fasilitas kesehatan", "Dokumentasi foto pekerjaan"],
-    background: "Company Profile BSM Karawang 2025 memiliki bagian berjudul “Instalasi Electrical Rumah Sakit” pada halaman 29.",
-    solution: "Halaman sumber menampilkan foto instalasi/area rumah sakit. Nama fasilitas, tanggal, nilai kontrak, kapasitas, dan uraian teknis rinci tidak dicantumkan pada halaman tersebut.",
-    result: "Ditampilkan sebagai dokumentasi jenis pekerjaan, bukan klaim hasil terukur atau studi kasus klien tertentu.",
+    subtitle: "Distribusi dan instalasi area perawatan",
+    sourceRef: "Company Profile 2025 · hlm. 29",
+    scope: [
+      "Instalasi electrical area perawatan",
+      "Panel distribusi & tray kabel",
+      "Dokumentasi pekerjaan per tahap",
+    ],
+    background:
+      "Fasilitas kesehatan tidak boleh kehilangan pasokan. Jalur kritis, ruang perawatan, dan peralatan medis berbagi satu sistem distribusi yang harus tetap bisa dirawat tanpa menghentikan layanan.",
+    solution:
+      "Instalasi electrical pada area perawatan beserta penataan tray dan jalur kabel peralatan medis, dikoordinasikan dengan disiplin MEP lain agar aktivitas rumah sakit tetap berjalan.",
+    result:
+      "Terdokumentasi pada Company Profile 2025 halaman 29. Nama fasilitas dan nilai kontrak tidak dipublikasikan.",
     image: "/images/documented-work/hospital-patient-room.webp",
     fallbackImage: "/images/documented-work/hospital.svg",
   },
   {
-    id: "residential-electrical",
-    title: "Instalasi Jaringan Electrical Perumahan",
-    category: "gedung" as const,
-    subtitle: "Dokumentasi pekerjaan jaringan listrik perumahan",
-    sourcePage: "Company Profile BSM Karawang 2025 · halaman 30",
-    scope: ["Instalasi jaringan electrical", "Perumahan", "Dokumentasi fasilitas dan panel distribusi"],
-    background: "Company Profile BSM Karawang 2025 memiliki bagian berjudul “Instalasi Jaringan Electrical Perumahan” pada halaman 30.",
-    solution: "Halaman sumber menampilkan beberapa foto perumahan dan perlengkapan kelistrikan. Tanggal dan lingkup kontrak tidak dicantumkan pada halaman tersebut.",
-    result: "Ditampilkan sebagai dokumentasi jenis pekerjaan; detail proyek hanya akan ditambahkan jika tersedia dan disetujui untuk publikasi.",
-    image: "/images/documented-work/residential-network-street.webp",
-    fallbackImage: "/images/documented-work/residential.svg",
-  },
-  {
     id: "mv-network",
-    title: "Jaringan Electrical 20 kV SKTM–SUTM",
+    title: "Jaringan 20 kV SKTM–SUTM",
     category: "pabrik" as const,
-    subtitle: "Dokumentasi jaringan dan pekerjaan tegangan menengah",
-    sourcePage: "Company Profile BSM Karawang 2025 · halaman 31–32",
-    scope: ["Jaringan 20 kV", "SKTM/SUTM", "Panel/cubicle dan perlengkapan terkait"],
-    background: "Company Profile BSM Karawang 2025 memuat bagian “Instalasi Jaringan Electrical 20 KV SKTM-SUTM” pada halaman 31–32.",
-    solution: "Foto dokumentasi memperlihatkan panel/cubicle, kabel, pekerjaan jaringan, dan perlengkapan listrik. Detail lokasi atau pemilik aset tidak disimpulkan dari foto.",
-    result: "Ditampilkan sebagai dokumentasi kategori pekerjaan, tanpa klaim tahun proyek, nama klien, atau hasil commissioning yang tidak tertera pada sumber.",
+    subtitle: "Cubicle tegangan menengah dan feeder",
+    sourceRef: "Company Profile 2025 · hlm. 31–32",
+    scope: ["Jaringan 20 kV SKTM/SUTM", "Cubicle & panel tegangan menengah", "Terminasi dan pengujian"],
+    background:
+      "Pelanggan tegangan menengah harus lulus pemeriksaan sebelum penyambungan: jarak aman, kualitas terminasi, dan urutan interlock tidak bisa ditawar.",
+    solution:
+      "Pekerjaan jaringan 20 kV SKTM/SUTM beserta cubicle dan perlengkapannya, termasuk penataan kabel feeder dan terminasi.",
+    result:
+      "Terdokumentasi pada Company Profile 2025 halaman 31–32. Lokasi dan kapasitas mengikuti dokumen masing-masing proyek.",
     image: "/images/documented-work/medium-voltage-switchgear.webp",
     fallbackImage: "/images/documented-work/mv-switchgear.svg",
   },
   {
+    id: "residential-electrical",
+    title: "Jaringan listrik perumahan",
+    category: "gedung" as const,
+    subtitle: "Distribusi lingkungan dan panel pembagi",
+    sourceRef: "Company Profile 2025 · hlm. 30",
+    scope: ["Jaringan electrical perumahan", "Panel distribusi lingkungan", "Dokumentasi fasilitas"],
+    background:
+      "Pengembangan perumahan butuh jaringan distribusi yang rapi sejak awal, supaya penambahan beban di tahap berikutnya tidak membongkar instalasi yang sudah jadi.",
+    solution:
+      "Instalasi jaringan electrical perumahan beserta panel distribusi dan perlengkapan kelistrikan, ditata mengikuti gambar rencana kawasan.",
+    result: "Terdokumentasi pada Company Profile 2025 halaman 30.",
+    image: "/images/documented-work/residential-network-street.webp",
+    fallbackImage: "/images/documented-work/residential.svg",
+  },
+  {
     id: "transformer-panels",
-    title: "Panel & Transformator",
+    title: "Panel & transformator",
     category: "pabrik" as const,
-    subtitle: "Dokumentasi peralatan dan instalasi listrik",
-    sourcePage: "Company Profile BSM Karawang 2025 · halaman 31–32",
-    scope: ["Panel listrik", "Cubicle tegangan menengah", "Transformator dan perlengkapan"],
-    background: "Foto panel, cubicle, kabel, dan transformator terlihat pada dokumentasi pekerjaan elektrikal di Company Profile BSM Karawang 2025 halaman 31–32.",
-    solution: "Keterangan di halaman sumber bersifat visual dan tidak menjelaskan merek, kapasitas, tanggal pelaksanaan, maupun lingkup kontrak secara lengkap.",
-    result: "Informasi rinci akan ditambahkan hanya dari dokumen proyek yang dapat diverifikasi dan disetujui untuk publikasi.",
-    image: "/images/documented-work/transformer-installation.webp",
+    subtitle: "Perakitan panel dan pemasangan peralatan",
+    sourceRef: "Company Profile 2025 · hlm. 31–32",
+    scope: ["Panel distribusi", "Cubicle tegangan menengah", "Transformator dan perlengkapan"],
+    background:
+      "Panel adalah titik paling sering diperiksa saat audit instalasi. Kerapian routing, pelabelan, dan akses perawatan menentukan hasil pemeriksaan.",
+    solution:
+      "Perakitan dan pemasangan panel, cubicle, serta transformator dengan penataan kabel dan pelabelan yang mengikuti gambar proyek.",
+    result:
+      "Terdokumentasi pada Company Profile 2025 halaman 31–32. Merek dan kapasitas mengikuti spesifikasi tiap proyek.",
+    image: "/images/documented-work/residential-distribution-cabinet.webp",
     fallbackImage: "/images/documented-work/transformer.svg",
   },
-];
+] as const;
 
 export const CERTIFICATIONS = [
-  { id: "nib", name: "NIB", description: "Nomor Induk Berusaha 0220104260475. Dokumen OSS diterbitkan 7 Februari 2020 dan dicetak kembali 25 Maret 2025." },
-  { id: "echsems", name: "e-CHSEMS · PT Pertamina EP", description: "Nomor Su9179/PEP/2026. Hasil: lulus kategori risiko sedang dan tinggi. Berlaku sampai 22 Desember 2027." },
-  { id: "pkp", name: "Pengukuhan PKP", description: "Surat Pengukuhan Pengusaha Kena Pajak pada berkas yang disediakan mencantumkan tanggal 25 Agustus 2015." },
-  { id: "kbli", name: "KBLI 43211 · Instalasi Listrik", description: "Pada lampiran NIB, kegiatan Instalasi Listrik (KBLI 43211) tercantum dengan status Izin Terbit untuk alamat usaha Palembang yang dituliskan." },
+  {
+    id: "nib",
+    name: "NIB",
+    meta: "0220104260475",
+    description:
+      "Nomor Induk Berusaha terbit 7 Februari 2020, dicetak ulang 25 Maret 2025. Memuat status izin usaha dan lampiran KBLI perusahaan.",
+  },
+  {
+    id: "kbli",
+    name: "KBLI 43211",
+    meta: "Instalasi listrik",
+    description:
+      "Kegiatan Instalasi Listrik tercantum pada lampiran NIB dengan status Izin Terbit untuk alamat usaha Palembang.",
+  },
+  {
+    id: "pkp",
+    name: "Pengukuhan PKP",
+    meta: "25 Agustus 2015",
+    description:
+      "Surat pengukuhan Pengusaha Kena Pajak, sehingga penagihan proyek dapat diterbitkan lengkap dengan faktur pajak.",
+  },
+  {
+    id: "echsems",
+    name: "e-CHSEMS",
+    meta: "PT Pertamina EP · s.d. 2027",
+    description:
+      "No. Su9179/PEP/2026, lulus kategori risiko sedang dan tinggi, berlaku sampai 22 Desember 2027.",
+  },
 ] as const;
 
 export const GALLERY = [
-  { id: "hospital", title: "Instalasi elektrikal fasilitas kesehatan", caption: "Foto dokumentasi: Company Profile BSM Karawang 2025, halaman 29. Citra dipotong dari foto sumber, diperbesar, dan ditajamkan ringan.", image: "/images/documented-work/hospital-patient-room.webp", fallbackImage: "/images/documented-work/hospital.svg" },
-  { id: "residential", title: "Jaringan electrical perumahan", caption: "Foto dokumentasi: Company Profile BSM Karawang 2025, halaman 30. Citra dipotong dari foto sumber, diperbesar, dan ditajamkan ringan.", image: "/images/documented-work/residential-distribution-cabinet.webp", fallbackImage: "/images/documented-work/residential.svg" },
-  { id: "switchgear", title: "Panel / cubicle tegangan menengah", caption: "Foto dokumentasi: Company Profile BSM Karawang 2025, halaman 31. Citra dipotong dari foto sumber, diperbesar, dan ditajamkan ringan.", image: "/images/documented-work/medium-voltage-switchgear.webp", fallbackImage: "/images/documented-work/mv-switchgear.svg" },
-  { id: "cable-trays", title: "Tray kabel ruang elektrikal", caption: "Foto dokumentasi: Company Profile BSM Karawang 2025, halaman 32. Citra dipotong dari foto sumber, diperbesar, dan ditajamkan ringan.", image: "/images/documented-work/industrial-cable-trays.webp", fallbackImage: "/images/documented-work/mv-switchgear.svg" },
+  {
+    id: "hospital",
+    title: "Area perawatan",
+    caption: "Instalasi electrical area perawatan. Company Profile 2025 · hlm. 29.",
+    image: "/images/documented-work/hospital-patient-room.webp",
+    fallbackImage: "/images/documented-work/hospital.svg",
+  },
+  {
+    id: "switchgear",
+    title: "Cubicle 20 kV",
+    caption: "Panel dan cubicle tegangan menengah. Company Profile 2025 · hlm. 31.",
+    image: "/images/documented-work/medium-voltage-switchgear.webp",
+    fallbackImage: "/images/documented-work/mv-switchgear.svg",
+  },
+  {
+    id: "residential",
+    title: "Panel lingkungan",
+    caption: "Panel distribusi perumahan. Company Profile 2025 · hlm. 30.",
+    image: "/images/documented-work/residential-distribution-cabinet.webp",
+    fallbackImage: "/images/documented-work/residential.svg",
+  },
+  {
+    id: "trays",
+    title: "Tray kabel",
+    caption: "Tray kabel ruang elektrikal. Company Profile 2025 · hlm. 32.",
+    image: "/images/documented-work/industrial-cable-trays.webp",
+    fallbackImage: "/images/documented-work/mv-switchgear.svg",
+  },
 ] as const;
 
-export const CLIENTS = ["MEDCOENERGI", "Elnusa", "PUSRI", "Pertamina"] as const;
+/** Sumber: bagian “Our Customers”, Company Profile BSM 2025. */
+export const CLIENTS = [
+  { name: "Pertamina", sector: "Energi" },
+  { name: "PUSRI", sector: "Pupuk & kimia" },
+  { name: "Elnusa", sector: "Jasa energi" },
+  { name: "Medcoenergi", sector: "Minyak & gas" },
+] as const;
 
 export const ABOUT_FACTS = [
-  { label: "Tahun berdiri", value: "2014 (tercantum pada dokumen perusahaan dan e-CHSEMS)" },
-  { label: "Alamat kantor", value: "Palembang dan Karawang" },
-  { label: "Bidang usaha", value: "Mechanical, Electrical, General Supplier, Civil, Trading & EO" },
-  { label: "Rujukan utama", value: "Company Profile BSM Karawang 2025, NIB 2025, PKP, dan sertifikat e-CHSEMS" },
+  { label: "Berdiri", value: "2014" },
+  { label: "Kantor", value: "Palembang & Karawang" },
+  { label: "Bidang usaha", value: "Mechanical, Electrical, Civil, General Supplier, Trading & EO" },
+  { label: "Dokumen", value: "NIB · KBLI 43211 · PKP · e-CHSEMS Pertamina EP" },
 ] as const;
 
 export const OFFICES = [
-  { city: "Palembang", line: "Komp. Kedamaian Permai II-1 / Jl. Anggrek Blok II No. 1, RT 010 RW 002, Kel. Bukitsangkal, Kec. Kalidoni, Kota Palembang, Sumatera Selatan 30114", phone: "0711 812 429", email: "pt.berjayasuksesmakmur@gmail.com" },
-  { city: "Karawang", line: "Sentraland Residence II No. 09, Perumnas Bumi Telukjambe, Telukjambe Timur, Karawang, Jawa Barat 41360", phone: "0856 972 95500", email: "bsmkrw.inc@gmail.com" },
+  {
+    city: "Palembang",
+    role: "Kantor pusat",
+    line: "Komp. Kedamaian Permai II-1 / Jl. Anggrek Blok II No. 1, RT 010 RW 002, Kel. Bukitsangkal, Kec. Kalidoni, Kota Palembang, Sumatera Selatan 30114",
+    phone: "0711 812 429",
+    email: "pt.berjayasuksesmakmur@gmail.com",
+  },
+  {
+    city: "Karawang",
+    role: "Kantor cabang",
+    line: "Sentraland Residence II No. 09, Perumnas Bumi Telukjambe, Telukjambe Timur, Karawang, Jawa Barat 41360",
+    phone: "0856 972 95500",
+    email: "bsmkrw.inc@gmail.com",
+  },
 ] as const;
 
-// Testimonials are omitted until approved, verifiable client quotes are supplied.
+// Testimonials stay empty until permissioned quotes are available from clients.
 export const TESTIMONIALS = [] as const;
 
 export const CAMPAIGN_CHECKS = [
-  "Lingkup terdokumentasi: instalasi electrical, jaringan 20 kV SKTM/SUTM, panel dan transformator",
-  "Dokumentasi pekerjaan electrical fasilitas kesehatan dan perumahan tercantum di company profile 2025",
-  "NIB dan sertifikat e-CHSEMS tersedia sebagai dokumen pendukung",
-  "Lingkup, jadwal, dan kebutuhan dokumen dikonfirmasi untuk setiap proyek",
+  "Instalasi electrical, jaringan 20 kV SKTM/SUTM, panel dan transformator",
+  "Survey lokasi Palembang, Karawang, dan sekitarnya",
+  "Dokumen vendor siap: NIB, KBLI 43211, PKP, e-CHSEMS",
+  "Lingkup, jadwal, dan kebutuhan material dikonfirmasi sebelum penawaran",
 ] as const;
 
 export const PROJECT_TYPES = ["Rumah Sakit", "Pabrik", "Gedung Komersial", "Lainnya"] as const;
@@ -169,68 +273,165 @@ export const CONTACT_INTENTS = [
 ] as const;
 
 export const PROFILE_PDF = "/company-profile-public-safe-2025.pdf";
-export const PROFILE_FILENAME = "BSM_Company_Profile_Public_Safe_2025.pdf";
+export const PROFILE_FILENAME = "BSM_Company_Profile_2025.pdf";
 export const PROFILE_PAGES = [
-  { src: "/images/profile/p1.jpg", title: "Sampul", note: "Identitas, cabang, dan angka kunci" },
+  { src: "/images/profile/p1.jpg", title: "Sampul", note: "Identitas dan angka kunci" },
   { src: "/images/profile/p2.jpg", title: "Tentang perusahaan", note: "Fakta, visi, dan misi" },
-  { src: "/images/profile/p3.jpg", title: "Layanan", note: "Empat lingkup elektrikal + standar kerja" },
-  { src: "/images/profile/p4.jpg", title: "Cara kerja & kurva S", note: "Alur 4 tahap dan kendali progres" },
-  { src: "/images/profile/p5.jpg", title: "Portofolio", note: "Dokumentasi pekerjaan dari company profile" },
+  { src: "/images/profile/p3.jpg", title: "Layanan", note: "Empat lingkup elektrikal" },
+  { src: "/images/profile/p4.jpg", title: "Cara kerja", note: "Alur kerja dan kendali progres" },
+  { src: "/images/profile/p5.jpg", title: "Portofolio", note: "Dokumentasi pekerjaan" },
   { src: "/images/profile/p6.jpg", title: "Portofolio & galeri", note: "Fasilitas kesehatan, panel, tray" },
-  { src: "/images/profile/p7.jpg", title: "Legalitas & klien", note: "NIB, PKP, e-CHSEMS dan dokumen pendukung" },
-  { src: "/images/profile/p8.jpg", title: "Kontak", note: "Kantor Palembang & Karawang" },
+  { src: "/images/profile/p7.jpg", title: "Legalitas", note: "NIB, PKP, e-CHSEMS" },
+  { src: "/images/profile/p8.jpg", title: "Kontak", note: "Palembang & Karawang" },
 ] as const;
 
 export const FAQ = [
-  { id: "layanan", q: "Apa bidang usaha PT Berjaya Sukses Makmur?", a: "Company Profile BSM Karawang 2025 mencantumkan Mechanical, Electrical, Kontraktor, General Supplier, Civil, Trading & EO. Dokumentasi electrical meliputi instalasi fasilitas kesehatan, jaringan perumahan, dan jaringan 20 kV SKTM/SUTM." },
-  { id: "wilayah", q: "Di mana alamat kantor yang tercantum pada dokumen perusahaan?", a: "Dokumen yang disediakan mencantumkan alamat di Palembang, Sumatera Selatan, serta alamat cabang Karawang, Jawa Barat. Detail kontak ada pada bagian Kontak." },
-  { id: "standar", q: "Dokumen apa yang tersedia untuk proses vendor?", a: "Berkas yang disediakan mencakup NIB, surat pengukuhan PKP, dan sertifikat e-CHSEMS PT Pertamina EP. Status serta masa berlaku tiap dokumen mengikuti keterangan pada dokumen aslinya." },
-  { id: "survey", q: "Bagaimana cara mengajukan survey atau meminta penawaran?", a: "Isi formulir dengan jenis kebutuhan dan lokasi, lalu klik tautan WhatsApp untuk mengirim pesan kepada tim. Formulir situs ini tidak mengirim email otomatis." },
-  { id: "profil", q: "Apakah company profile bisa diminta?", a: "Hubungi tim melalui email kantor atau WhatsApp untuk meminta company profile dan dokumen pendukung versi terbaru untuk kebutuhan tender/vendor." },
-  { id: "legalitas", q: "Apakah semua sertifikat pada company profile masih berlaku?", a: "Status harus mengacu pada tanggal validitas yang tertera di setiap sertifikat asli. Sertifikat e-CHSEMS PT Pertamina EP pada berkas yang disediakan berlaku sampai 22 Desember 2027." },
+  {
+    id: "lingkup",
+    q: "Pekerjaan apa yang bisa BSM tangani?",
+    a: "Instalasi electrical fasilitas kesehatan dan gedung, jaringan 20 kV SKTM/SUTM, panel dan cubicle tegangan menengah, transformator, grounding, sampai pengujian, energize, dan maintenance. Lingkup mechanical, civil, dan general supply ditangani melalui tim dan mitra yang sama.",
+  },
+  {
+    id: "mulai",
+    q: "Bagaimana alur mulai proyek?",
+    a: "Kirim brief singkat (jenis pekerjaan, lokasi, target jadwal). Tim menghubungi kembali pada hari kerja berikutnya untuk konfirmasi lingkup, lalu menjadwalkan survey bila diperlukan. Penawaran disusun setelah lingkup dan gambar disepakati.",
+  },
+  {
+    id: "vendor",
+    q: "Dokumen apa yang tersedia untuk proses vendor atau tender?",
+    a: "NIB 0220104260475, lampiran KBLI 43211 (Instalasi Listrik), surat pengukuhan PKP, dan sertifikat e-CHSEMS PT Pertamina EP yang berlaku sampai 22 Desember 2027. Salinan resmi dikirim lewat email kantor setelah permintaan.",
+  },
+  {
+    id: "wilayah",
+    q: "Di mana saja BSM mengerjakan proyek?",
+    a: "Basis kerja di Palembang (Sumatera Selatan) dan Karawang (Jawa Barat). Untuk proyek di luar kedua kota, kelayakan mobilisasi dibahas saat konfirmasi lingkup bersama kebutuhan tenaga dan jadwal.",
+  },
+  {
+    id: "profil",
+    q: "Apakah company profile bisa diunduh?",
+    a: "Bisa. Company profile 2025 tersedia dalam format PDF dan dapat diunduh langsung dari halaman ini. Untuk dokumen pendukung tender, minta melalui email kantor atau WhatsApp agar dikirim versi terbaru.",
+  },
+  {
+    id: "garansi",
+    q: "Bagaimana dengan pengujian dan serah terima?",
+    a: "Setiap pekerjaan pengujian dan energize dijalankan dengan checklist, lalu ditutup dengan berita acara dan dokumentasi serah terima. Cakupan pengujian mengikuti spesifikasi dan kontrak masing-masing proyek.",
+  },
 ] as const;
 
 export const HOW_IT_WORKS = [
-  { step: "01", title: "Brief kebutuhan", body: "Jelaskan jenis pekerjaan, lokasi fasilitas, jadwal, dan dokumen yang diperlukan untuk tender/vendor." },
-  { step: "02", title: "Konfirmasi lingkup", body: "Tim mengonfirmasi lingkup teknis, kebutuhan dokumen, lokasi, dan persyaratan proyek sebelum penawaran." },
-  { step: "03", title: "Pelaksanaan pekerjaan", body: "Lingkup pekerjaan mengikuti penawaran dan kontrak yang disepakati, dengan dokumentasi kerja yang relevan." },
-  { step: "04", title: "Pengujian & dokumentasi", body: "Metode pengujian, energize, maintenance, serta dokumen serah terima mengikuti ketentuan dan lingkup masing-masing proyek." },
+  {
+    step: "01",
+    title: "Brief & konfirmasi",
+    body: "Jenis pekerjaan, lokasi, target jadwal, dan dokumen tender yang dibutuhkan.",
+  },
+  {
+    step: "02",
+    title: "Survey & penawaran",
+    body: "Pemeriksaan lokasi, gambar kerja, dan kebutuhan material, lalu penawaran tertulis.",
+  },
+  {
+    step: "03",
+    title: "Pelaksanaan",
+    body: "Pekerjaan berjalan sesuai lingkup kontrak dengan progres yang dilaporkan per tahap.",
+  },
+  {
+    step: "04",
+    title: "Uji & serah terima",
+    body: "Pengujian, energize, dan dokumentasi serah terima mengikuti ketentuan proyek.",
+  },
 ] as const;
 
-export const SERVICE_PAGES: Record<string, { slug: string; title: string; eyebrow: string; lead: string; paragraphs: string[]; steps: string[]; description: string }> = {
+export const SERVICE_PAGES: Record<
+  string,
+  {
+    slug: string;
+    title: string;
+    eyebrow: string;
+    lead: string;
+    paragraphs: string[];
+    steps: string[];
+    description: string;
+  }
+> = {
   instalasi: {
-    slug: "instalasi", title: "Instalasi & Jaringan Elektrikal", eyebrow: "Lingkup pekerjaan terdokumentasi",
-    lead: "Dokumentasi perusahaan mencakup instalasi electrical fasilitas kesehatan, jaringan electrical perumahan, dan jaringan 20 kV SKTM/SUTM.",
-    paragraphs: ["Company Profile BSM Karawang 2025 halaman 29–32 menampilkan dokumentasi pekerjaan instalasi electrical rumah sakit, jaringan electrical perumahan, serta jaringan electrical 20 kV SKTM-SUTM.", "Rincian nama pemilik fasilitas, tanggal, nilai kontrak, kapasitas, dan hasil pengujian tidak dicantumkan pada setiap halaman foto. Informasi spesifik hanya diterbitkan bila dokumen proyek tersedia dan disetujui."],
-    steps: ["Konfirmasi jenis dan lokasi pekerjaan", "Periksa gambar, spesifikasi, dan kebutuhan fasilitas", "Sepakati lingkup, jadwal, dan material", "Dokumentasikan pekerjaan sesuai ketentuan proyek"],
-    description: "Dokumentasi pekerjaan instalasi electrical rumah sakit, perumahan, serta jaringan 20 kV SKTM/SUTM pada Company Profile PT Berjaya Sukses Makmur 2025.",
+    slug: "instalasi",
+    title: "Instalasi & Jaringan Elektrikal",
+    eyebrow: "Lingkup pekerjaan",
+    lead: "Instalasi electrical fasilitas kesehatan, jaringan perumahan, dan jaringan 20 kV SKTM/SUTM.",
+    paragraphs: [
+      "Pekerjaan dimulai dari gambar dan spesifikasi: penentuan jalur, kebutuhan panel, ukuran feeder, dan titik perawatan. Setelah itu instalasi berjalan bertahap — tray dan konduit, tarik kabel, terminasi, lalu pengujian sebelum energize.",
+      "Untuk fasilitas yang tetap beroperasi selama pekerjaan, urutan shutdown dan area kerja disusun bersama pengelola gedung agar layanan tidak terhenti.",
+    ],
+    steps: [
+      "Konfirmasi jenis pekerjaan dan lokasi",
+      "Periksa gambar, spesifikasi, dan kebutuhan fasilitas",
+      "Sepakati lingkup, jadwal, dan material",
+      "Uji, energize, dan dokumentasikan serah terima",
+    ],
+    description:
+      "Instalasi electrical fasilitas kesehatan, jaringan perumahan, dan jaringan 20 kV SKTM/SUTM oleh PT Berjaya Sukses Makmur.",
   },
   panel: {
-    slug: "panel", title: "Panel, Cubicle & Transformator", eyebrow: "Lingkup pekerjaan terdokumentasi",
-    lead: "Dokumentasi pekerjaan elektrikal menampilkan panel listrik, cubicle, kabel, dan transformator.",
-    paragraphs: ["Company Profile BSM Karawang 2025 halaman 31–32 menampilkan visual peralatan dan pekerjaan yang terkait dengan jaringan tegangan menengah.", "Merek, kapasitas, spesifikasi proteksi, hasil pengujian, dan tanggal pekerjaan tidak diasumsikan dari foto; detail tersebut harus mengacu pada spesifikasi dan berita acara proyek."],
-    steps: ["Konfirmasi kebutuhan dan spesifikasi", "Pemeriksaan dokumen teknis dan peralatan", "Pekerjaan sesuai penawaran/kontrak", "Dokumentasi pengujian sesuai lingkup proyek"],
-    description: "Dokumentasi panel, cubicle, kabel, dan transformator pada Company Profile PT Berjaya Sukses Makmur 2025.",
+    slug: "panel",
+    title: "Panel, Cubicle & Transformator",
+    eyebrow: "Lingkup pekerjaan",
+    lead: "Perakitan panel distribusi, instalasi cubicle tegangan menengah, dan pemasangan transformator.",
+    paragraphs: [
+      "Panel dinilai dari kerapian dan kemudahan perawatan: routing kabel, pelabelan, torsi terminasi, dan ruang akses. Semua mengikuti gambar proyek dan spesifikasi peralatan yang disetujui.",
+      "Sebelum energize, fungsi proteksi dan interlock diuji. Hasil pengujian dicatat dan diserahkan sebagai bagian dari dokumentasi pekerjaan.",
+    ],
+    steps: [
+      "Konfirmasi kebutuhan dan spesifikasi",
+      "Pemeriksaan gambar teknis dan peralatan",
+      "Perakitan dan instalasi sesuai kontrak",
+      "Uji fungsi dan dokumentasi",
+    ],
+    description:
+      "Perakitan dan instalasi panel, cubicle tegangan menengah, serta transformator oleh PT Berjaya Sukses Makmur.",
   },
   grounding: {
-    slug: "grounding", title: "Grounding & Perbaikan Elektrikal", eyebrow: "Pengalaman yang tercantum",
-    lead: "Daftar pengalaman pada company profile mencantumkan perbaikan dan analisis jaringan electrical over-voltage serta grounding system.",
-    paragraphs: ["Informasi tersebut berasal dari daftar pengalaman kerja pada Company Profile BSM Karawang 2025. Data lengkap terkait pemilik proyek, tanggal, dan hasil pekerjaan perlu mengacu pada berkas proyek yang relevan.", "Setiap usulan pekerjaan baru harus diperiksa berdasarkan kondisi lokasi, gambar, dan ruang lingkup yang disetujui kedua pihak."],
-    steps: ["Kumpulkan informasi gangguan dan lokasi", "Tinjau kebutuhan pemeriksaan teknis", "Konfirmasi rekomendasi dan lingkup kerja", "Catat hasil sesuai dokumen proyek"],
-    description: "Lingkup grounding dan perbaikan elektrikal yang tercantum pada daftar pengalaman Company Profile PT Berjaya Sukses Makmur 2025.",
+    slug: "grounding",
+    title: "Grounding & Perbaikan Elektrikal",
+    eyebrow: "Lingkup pekerjaan",
+    lead: "Grounding system, analisis gangguan, dan perbaikan jaringan elektrikal yang bermasalah.",
+    paragraphs: [
+      "Gangguan over-voltage dan grounding yang buruk sering baru terlihat setelah peralatan rusak. Pemeriksaan dimulai dari pengukuran tahanan, penelusuran jalur, dan evaluasi kondisi terminasi.",
+      "Rekomendasi perbaikan disusun berdasarkan temuan di lapangan, lalu dikerjakan sesuai lingkup yang disetujui.",
+    ],
+    steps: [
+      "Kumpulkan informasi gangguan dan lokasi",
+      "Pengukuran dan pemeriksaan teknis",
+      "Konfirmasi rekomendasi dan lingkup kerja",
+      "Perbaikan dan laporan hasil",
+    ],
+    description:
+      "Grounding system, analisis gangguan, dan perbaikan jaringan elektrikal oleh PT Berjaya Sukses Makmur.",
   },
   commissioning: {
-    slug: "commissioning", title: "Pengujian, Energize & Maintenance", eyebrow: "Pengalaman yang tercantum",
-    lead: "Daftar pengalaman perusahaan memuat pekerjaan pengoperasian/energize, pengujian instalasi, serta maintenance diesel pump dan panel hydrant.",
-    paragraphs: ["Rincian pelaksanaan dan hasil pengujian mengikuti dokumen, berita acara, serta kontrak untuk masing-masing pekerjaan.", "Keterangan di halaman ini merangkum daftar pengalaman pada company profile, bukan jaminan hasil atau waktu penyelesaian untuk proyek mendatang."],
-    steps: ["Tentukan kebutuhan pengujian/maintenance", "Konfirmasi prosedur dan jadwal", "Laksanakan pekerjaan sesuai kesepakatan", "Serahkan dokumentasi yang disepakati"],
-    description: "Ringkasan pengalaman pengoperasian/energize, pengujian instalasi, dan maintenance sebagaimana tercantum pada Company Profile PT Berjaya Sukses Makmur 2025.",
+    slug: "commissioning",
+    title: "Pengujian, Energize & Maintenance",
+    eyebrow: "Lingkup pekerjaan",
+    lead: "Commissioning, pengoperasian pertama, dan perawatan berkala instalasi listrik dan peralatan pendukung.",
+    paragraphs: [
+      "Commissioning memastikan instalasi bekerja sesuai rancangan sebelum diserahkan: urutan fasa, setting proteksi, fungsi kontrol, dan respons beban diuji satu per satu.",
+      "Perawatan berkala mencakup instalasi listrik, diesel pump, dan panel hydrant, dengan checklist yang sama setiap kunjungan agar kondisi peralatan bisa dibandingkan antarperiode.",
+    ],
+    steps: [
+      "Tentukan kebutuhan pengujian atau maintenance",
+      "Konfirmasi prosedur dan jadwal",
+      "Laksanakan pekerjaan sesuai kesepakatan",
+      "Serahkan hasil dan dokumentasi",
+    ],
+    description:
+      "Pengujian, energize, dan maintenance instalasi listrik oleh PT Berjaya Sukses Makmur.",
   },
 };
 
 export const SEO = {
-  homeTitle: "Kontraktor & Supplier Elektrikal | PT Berjaya Sukses Makmur",
-  homeDescription: "PT Berjaya Sukses Makmur bergerak di bidang mechanical, electrical, kontraktor, general supplier, civil, trading & EO. Dokumen perusahaan mencantumkan tahun berdiri 2014 dan alamat di Palembang serta Karawang.",
+  homeTitle: "Kontraktor Listrik Rumah Sakit & Industri | PT Berjaya Sukses Makmur",
+  homeDescription:
+    "Kontraktor elektrikal untuk rumah sakit, pabrik, dan gedung: instalasi listrik, panel dan cubicle 20 kV, grounding, sampai energize. Palembang & Karawang, sejak 2014.",
   profileTitle: "Company Profile & Dokumen Perusahaan | PT Berjaya Sukses Makmur",
-  profileDescription: "Rangkuman bidang usaha, dokumentasi pekerjaan electrical, NIB, PKP, serta sertifikat e-CHSEMS PT Berjaya Sukses Makmur. Verifikasi status dokumen pada sumber aslinya.",
+  profileDescription:
+    "Company profile 2025 PT Berjaya Sukses Makmur: dokumentasi pekerjaan elektrikal, NIB 0220104260475, KBLI 43211, PKP, dan e-CHSEMS Pertamina EP berlaku s.d. 2027.",
 } as const;

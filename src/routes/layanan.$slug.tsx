@@ -1,10 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Download } from "lucide-react";
 import { CtaBand } from "@/components/site/cta";
 import { MarketingShell, PageHero } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/lib/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
-import { COMPANY, PROFILE_FILENAME, PROFILE_PDF, SERVICE_PAGES, SERVICES } from "@/lib/site-data";
+import {
+  COMPANY,
+  PROFILE_FILENAME,
+  PROFILE_PDF,
+  SERVICE_PAGES,
+  SERVICES,
+} from "@/lib/site-data";
 
 export const Route = createFileRoute("/layanan/$slug")({
   component: ServiceRoute,
@@ -29,9 +36,9 @@ function ServiceRoute() {
   if (!page) {
     return (
       <MarketingShell>
-        <main className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-          <h1 className="text-2xl">Layanan tidak ditemukan</h1>
-          <Link to="/" className="mt-4 inline-block text-sm font-bold text-navy-bright">
+        <main className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+          <h1 className="display text-3xl">Layanan tidak ditemukan</h1>
+          <Link to="/" className="link-rule mt-5 inline-flex text-sm text-navy-bright">
             Kembali ke beranda
           </Link>
         </main>
@@ -49,55 +56,71 @@ function ServiceRoute() {
             { name: page.title, path: `/layanan/${page.slug}` },
           ])}
         />
-        <PageHero eyebrow={page.eyebrow} title={page.title} lead={page.lead} />
-        <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_0.8fr] md:px-8">
-          <article>
-            {page.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)} className="mb-4 text-[0.95rem] leading-relaxed text-ink">
-                {p}
-              </p>
-            ))}
-            <ol className="mt-6 space-y-3">
-              {page.steps.map((step, i) => (
-                <li key={step} className="flex gap-3 text-sm">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-extrabold text-brand">
-                    {i + 1}
-                  </span>
-                  <span className="pt-1.5 font-semibold">{step}</span>
-                </li>
+        <PageHero
+          eyebrow={page.eyebrow}
+          title={page.title}
+          lead={page.lead}
+          breadcrumb={{ label: "Beranda" }}
+        />
+
+        <section className="bg-page py-14 md:py-20">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+            <article>
+              {page.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)} className="mb-5 max-w-[64ch] text-[0.95rem] leading-relaxed text-ink-soft">
+                  {p}
+                </p>
               ))}
-            </ol>
-          </article>
-          <aside className="rounded-md border border-line bg-card p-5 shadow-card">
-            <h2 className="text-base">Layanan lain</h2>
-            <ul className="mt-3 space-y-2">
-              {SERVICES.filter((s) => s.id !== slug).map((s) => (
-                <li key={s.id}>
-                  <Link
-                    to="/layanan/$slug"
-                    params={{ slug: s.id }}
-                    className="text-sm font-bold text-navy-bright"
-                  >
-                    {s.title} →
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={PROFILE_PDF}
-              download={PROFILE_FILENAME}
-              className="mt-5 inline-block text-sm font-bold text-brand"
-            >
-              Unduh company profile
-            </a>
-          </aside>
+
+              <h2 className="display mt-9 text-2xl">Urutan kerja</h2>
+              <ol className="mt-4 border-t border-line">
+                {page.steps.map((step, i) => (
+                  <li key={step} className="flex gap-4 border-b border-line py-4">
+                    <span className="display-tight w-8 shrink-0 text-lg text-brand tabular">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="pt-0.5 text-sm font-semibold text-ink">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </article>
+
+            <aside className="h-fit lg:sticky lg:top-28">
+              <div className="border border-line bg-card p-6">
+                <p className="eyebrow text-muted">Layanan lain</p>
+                <ul className="mt-3 divide-y divide-line">
+                  {SERVICES.filter((s) => s.id !== slug).map((s) => (
+                    <li key={s.id}>
+                      <Link
+                        to="/layanan/$slug"
+                        params={{ slug: s.id }}
+                        className="group flex items-center justify-between gap-3 py-3 text-sm font-bold hover:text-navy-bright"
+                      >
+                        {s.title}
+                        <ArrowRight className="size-4 shrink-0 text-line-strong group-hover:text-brand" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={PROFILE_PDF}
+                  download={PROFILE_FILENAME}
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand"
+                >
+                  <Download className="size-4" />
+                  Unduh company profile
+                </a>
+              </div>
+            </aside>
+          </div>
         </section>
+
         <CtaBand
           title="Butuh survey untuk pekerjaan ini?"
-          note="Tim Palembang & Karawang merespons dalam 1×24 jam hari kerja."
+          note="Tim Palembang dan Karawang menindaklanjuti brief pada hari kerja berikutnya."
         >
           <Button asChild>
-            <Link to="/kampanye-instalasi-listrik">Minta survey gratis</Link>
+            <Link to="/kampanye-instalasi-listrik">Minta survey lokasi</Link>
           </Button>
           <Button asChild variant="outline-light">
             <a href="/#contact">Kirim brief</a>

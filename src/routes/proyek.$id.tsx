@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Download } from "lucide-react";
 import { CtaBand } from "@/components/site/cta";
 import { MarketingShell, PageHero } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import {
   PROFILE_FILENAME,
   PROFILE_PDF,
   PROJECTS,
+  WORK_FOOTNOTE,
 } from "@/lib/site-data";
 
 export const Route = createFileRoute("/proyek/$id")({
@@ -24,8 +26,8 @@ export const Route = createFileRoute("/proyek/$id")({
         {
           name: "description",
           content: p
-            ? `${p.subtitle}. Sumber: ${p.sourcePage}. ${p.result}`
-            : "Portofolio proyek elektrikal PT Berjaya Sukses Makmur.",
+            ? `${p.title}: ${p.subtitle}. ${p.solution}`
+            : "Dokumentasi pekerjaan elektrikal PT Berjaya Sukses Makmur.",
         },
       ],
     };
@@ -39,9 +41,9 @@ function ProjectRoute() {
   if (!p) {
     return (
       <MarketingShell>
-        <main className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-          <h1 className="text-2xl">Proyek tidak ditemukan</h1>
-          <Link to="/" className="mt-4 inline-block text-sm font-bold text-navy-bright">
+        <main className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+          <h1 className="display text-3xl">Pekerjaan tidak ditemukan</h1>
+          <Link to="/" className="link-rule mt-5 inline-flex text-sm text-navy-bright">
             Kembali ke beranda
           </Link>
         </main>
@@ -59,60 +61,81 @@ function ProjectRoute() {
           ])}
         />
         <PageHero
-          eyebrow={`${CATEGORY_LABEL[p.category]} · ${p.sourcePage}`}
-          title={`${p.title} — ${p.subtitle}`}
+          eyebrow={CATEGORY_LABEL[p.category]}
+          title={p.title}
           lead={p.background}
+          breadcrumb={{ label: "Beranda" }}
         />
-        <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.1fr_0.9fr] md:px-8">
-          <article>
-            <img
-              src={p.image}
-              alt={`${p.title} — dokumentasi pekerjaan`}
-              onError={(event) => {
-                event.currentTarget.onerror = null;
-                event.currentTarget.src = p.fallbackImage;
-              }}
-              className="aspect-video w-full rounded-md object-cover outline outline-1 -outline-offset-1 outline-ink/10"
-            />
-            <h2 className="mt-8 text-lg">Rujukan dokumen</h2>
-            <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{p.background}</p>
-            <h2 className="mt-6 text-lg">Yang terlihat pada sumber</h2>
-            <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{p.solution}</p>
-            <h2 className="mt-6 text-lg">Catatan</h2>
-            <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{p.result}</p>
-          </article>
-          <aside className="rounded-md border border-line bg-card p-5 shadow-card">
-            <p className="text-xs font-bold text-navy-bright">{CATEGORY_LABEL[p.category]}</p>
-            <h2 className="mt-2 text-base">{p.title}</h2>
-            <dl className="mt-4 grid grid-cols-1 gap-3 text-sm">
-              <div><dt className="text-xs font-bold text-muted">Sumber</dt><dd className="mt-0.5 font-semibold">{p.sourcePage}</dd></div>
-              <div><dt className="text-xs font-bold text-muted">Kategori</dt><dd className="mt-0.5 font-semibold">Dokumentasi pekerjaan</dd></div>
-            </dl>
-            <p className="mt-4 text-xs font-bold text-muted">Lingkup</p>
-            <ul className="mt-2 space-y-1.5 text-sm">
-              {p.scope.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm text-muted">
-              Ringkasan untuk tender. Company profile memuat portofolio lengkap.
-            </p>
-            <Button asChild className="mt-5" size="block">
-              <Link to="/kampanye-instalasi-listrik">Minta survey serupa</Link>
-            </Button>
-            <Button asChild variant="outline" className="mt-3" size="block">
-              <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
-                Unduh company profile
-              </a>
-            </Button>
-          </aside>
+
+        <section className="bg-page py-14 md:py-20">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            <article>
+              <figure>
+                <img
+                  src={p.image}
+                  alt={`${p.title} — dokumentasi pekerjaan`}
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = p.fallbackImage;
+                  }}
+                  className="aspect-[4/3] w-full object-cover outline outline-1 -outline-offset-1 outline-line"
+                />
+                <figcaption className="mt-2 text-xs text-muted">
+                  Dokumentasi foto · {p.sourceRef}
+                </figcaption>
+              </figure>
+
+              <h2 className="display mt-9 text-2xl">Pendekatan</h2>
+              <p className="mt-2.5 max-w-[62ch] text-[0.95rem] leading-relaxed text-ink-soft">
+                {p.solution}
+              </p>
+
+              <h2 className="display mt-8 text-2xl">Catatan</h2>
+              <p className="mt-2.5 max-w-[62ch] text-[0.95rem] leading-relaxed text-muted">
+                {p.result}
+              </p>
+            </article>
+
+            <aside className="h-fit border border-line bg-card p-6 lg:sticky lg:top-28">
+              <p className="eyebrow text-brand">{CATEGORY_LABEL[p.category]}</p>
+              <h2 className="display-tight mt-2 text-2xl">{p.title}</h2>
+              <p className="mt-1 text-sm text-muted">{p.subtitle}</p>
+
+              <p className="eyebrow mt-6 text-muted">Lingkup</p>
+              <ul className="mt-2.5 space-y-2 text-sm">
+                {p.scope.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <dl className="mt-6 border-t border-line pt-4 text-sm">
+                <dt className="eyebrow text-muted">Rujukan</dt>
+                <dd className="mt-1 font-semibold text-ink">{p.sourceRef}</dd>
+              </dl>
+
+              <Button asChild className="mt-6" size="block">
+                <Link to="/kampanye-instalasi-listrik">
+                  Minta survey serupa
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="mt-2.5" size="block">
+                <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
+                  <Download className="size-4" />
+                  Unduh company profile
+                </a>
+              </Button>
+              <p className="mt-4 text-xs leading-relaxed text-muted">{WORK_FOOTNOTE}</p>
+            </aside>
+          </div>
         </section>
+
         <CtaBand
           title="Punya fasilitas dengan kebutuhan serupa?"
-          note="Kirim brief kebutuhan untuk dikonsultasikan dengan tim."
+          note="Kirim brief singkat — jenis pekerjaan, lokasi, dan target jadwal — lalu tim menindaklanjuti pada hari kerja berikutnya."
         >
           <Button asChild>
             <a href="/#contact">Kirim brief</a>

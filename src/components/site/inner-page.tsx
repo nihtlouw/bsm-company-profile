@@ -9,6 +9,7 @@ import {
 } from "@/components/site/chrome";
 import { StickyCta } from "@/components/site/cta";
 import { Button } from "@/components/ui/button";
+import { PROFILE_FILENAME, PROFILE_PDF } from "@/lib/site-data";
 
 export function MarketingShell({ children }: { children: ReactNode }) {
   return (
@@ -27,23 +28,43 @@ export function PageHero({
   eyebrow,
   title,
   lead,
+  breadcrumb,
 }: {
   eyebrow: string;
   title: string;
   lead: string;
+  breadcrumb?: { label: string; to?: "/" | "/profil-perusahaan" };
 }) {
   return (
-    <section className="bg-navy py-12 text-on-navy md:py-16">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <p className="text-xs font-bold tracking-wide text-brand-mist">{eyebrow}</p>
-        <h1 className="mt-3 max-w-[18ch] text-4xl leading-tight text-paper md:text-5xl">{title}</h1>
-        <p className="lead mt-4 max-w-[52ch] text-lg text-on-navy-muted">{lead}</p>
-        <div className="mt-8 flex flex-wrap gap-3.5">
+    <section className="blueprint relative overflow-hidden py-14 text-on-navy md:py-20">
+      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
+        {breadcrumb ? (
+          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-on-navy-muted">
+            <Link to={breadcrumb.to ?? "/"} className="hover:text-paper">
+              {breadcrumb.label}
+            </Link>
+            <span className="mx-2 text-on-navy-muted/60">/</span>
+            <span className="text-paper">{title}</span>
+          </nav>
+        ) : null}
+        <div className="flex items-center gap-3">
+          <span className="h-[2px] w-8 bg-brand" />
+          <p className="eyebrow text-brand-mist">{eyebrow}</p>
+        </div>
+        <h1 className="display mt-4 max-w-[22ch] text-[clamp(2.2rem,5.4vw,4rem)] text-paper">
+          {title}
+        </h1>
+        <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-on-navy-muted md:text-lg">
+          {lead}
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
-            <Link to="/kampanye-instalasi-listrik">Ajukan survey lokasi</Link>
+            <Link to="/kampanye-instalasi-listrik">Minta survey lokasi</Link>
           </Button>
           <Button asChild variant="outline-light">
-            <Link to="/profil-perusahaan">Company profile</Link>
+            <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
+              Unduh company profile
+            </a>
           </Button>
         </div>
       </div>

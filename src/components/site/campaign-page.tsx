@@ -55,13 +55,13 @@ export function CampaignPage({
 
   return (
     <main>
-      <section className="relative overflow-hidden bg-linear-to-br from-navy-mid to-navy py-14 text-paper">
+      <section className="blueprint relative overflow-hidden py-14 text-paper md:py-20">
         <div className="relative mx-auto grid max-w-6xl items-start gap-11 px-5 md:grid-cols-[1.1fr_0.9fr] md:px-8">
           <div>
-            <span className="mb-4 inline-block rounded-md bg-brand px-3 py-1.5 text-xs font-bold text-paper">
+            <span className="mb-5 inline-block bg-brand px-3 py-1.5 text-[0.7rem] font-bold tracking-wide text-paper uppercase">
               Permintaan survey lokasi
             </span>
-            <h1 className="text-4xl leading-tight md:text-5xl">
+            <h1 className="display text-[clamp(2.2rem,5vw,3.6rem)]">
               Survey instalasi listrik{" "}
               <span className="text-brand-mist">Palembang & Karawang</span>
             </h1>
@@ -91,7 +91,7 @@ export function CampaignPage({
             id="lead"
             onSubmit={onSubmit}
             noValidate
-            className="rounded-lg bg-card p-6 text-ink shadow-[0_25px_60px_-20px_rgba(0,0,0,0.5)]"
+            className="border border-paper/15 bg-card p-6 text-ink shadow-panel"
           >
             <h3 className="text-[1.05rem]">Ajukan survey & penawaran</h3>
             <p className="mt-1 mb-4 text-sm text-muted">
@@ -112,7 +112,7 @@ export function CampaignPage({
                 id="lType"
                 name="type"
                 className={cn(
-                  "w-full rounded-[10px] border-[1.5px] border-line bg-page px-3.5 py-3 text-sm",
+                  "w-full border-0 border-b-2 border-line-strong bg-transparent px-0 py-2.5 text-sm text-ink focus:border-brand focus:outline-none",
                   errors.type && "border-brand",
                 )}
                 defaultValue=""
@@ -133,7 +133,7 @@ export function CampaignPage({
               Siapkan brief
             </Button>
             {success ? (
-              <a href={waHref} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-wa px-4 py-3 text-sm font-bold text-white">
+              <a href={waHref} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-wa px-4 py-3 text-sm font-bold text-paper shadow-wa">
                 Kirim brief melalui WhatsApp
               </a>
             ) : null}
@@ -141,20 +141,20 @@ export function CampaignPage({
         </div>
       </section>
 
-      <section className="border-y border-line bg-card">
-        <div className="mx-auto grid max-w-6xl gap-4 px-5 py-8 sm:grid-cols-2 md:px-8 lg:grid-cols-4">
+      <section className="border-b border-line bg-page-warm">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-8 sm:grid-cols-4 md:px-8">
           {[
-            ["2014", "Tahun berdiri tercantum pada dokumen perusahaan"],
+            ["2014", "Tahun berdiri"],
             ["NIB", "0220104260475"],
-            ["KBLI 43211", "Instalasi Listrik — Izin Terbit pada alamat Palembang di lampiran NIB"],
-            ["22 Des 2027", "Masa berlaku sertifikat e-CHSEMS PT Pertamina EP"],
+            ["KBLI 43211", "Instalasi listrik"],
+            ["22 Des 2027", "e-CHSEMS Pertamina EP"],
           ].map(([n, l]) => (
-            <div key={l} className="rounded-md border border-line bg-page px-4 py-4">
-              <p className="text-lg font-extrabold leading-tight text-navy-mid">{n}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">{l}</p>
+            <div key={l} className="border-l-2 border-brand/70 pl-4">
+              <dd className="display-tight text-2xl text-navy">{n}</dd>
+              <dt className="mt-1 text-xs leading-relaxed text-muted">{l}</dt>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-14 md:px-8">
@@ -193,7 +193,7 @@ function LeadField({
         id={id}
         name={name}
         className={cn(
-          "w-full rounded-[10px] border-[1.5px] border-line bg-page px-3.5 py-3 text-sm",
+          "w-full border-0 border-b-2 border-line-strong bg-transparent px-0 py-2.5 text-sm text-ink transition-colors focus:border-brand focus:outline-none",
           error && "border-brand",
         )}
       />
