@@ -1,6 +1,8 @@
 # Tahap 2 — Audit website & usulan rancangan BSM 2026
 
-**Status:** audit dan rancangan **untuk persetujuan**, bukan desain yang telah disetujui atau situs yang sudah ter-deploy. Pemeriksaan: 28 November 2026. Nomor WhatsApp `6281212659303` dikonfirmasi pengguna; nomor telepon cabang, email aktif, izin aset, dan status dokumen hukum masih menunggu jawaban.
+> **Catatan kelanjutan, 28 November 2026:** pengguna kemudian menyetujui arah umum dan meminta implementasi. A — Dokumentasi lapangan diterapkan pada branch `arena/cd86174e-bsm-company-profile`; batas kontak/aset/legalitas di bawah tetap berlaku. Catatan awal “menunggu persetujuan” adalah riwayat audit, bukan status implementasi terbaru. Baca [laporan media](./tahap-3-media-before-after-2026.md) dan [QA/deploy](./tahap-4-5-qa-deploy-2026.md) untuk status aktual.
+
+**Status saat laporan awal ditulis:** audit dan rancangan **untuk persetujuan**, bukan desain yang telah disetujui atau situs yang sudah ter-deploy. Pemeriksaan: 28 November 2026. Nomor WhatsApp `6281212659303` dikonfirmasi pengguna; nomor telepon cabang, email aktif, izin aset, dan status dokumen hukum masih menunggu jawaban.
 
 ## 1. Dasar pemeriksaan dan batas bukti
 

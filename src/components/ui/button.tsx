@@ -9,9 +9,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-brand text-paper shadow-brand hover:bg-brand-hot hover:shadow-brand-lift hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-brand-press",
-        outline:
-          "border-2 border-navy-bright bg-transparent text-navy-mid hover:bg-navy/5",
+          "bg-brand text-paper shadow-brand hover:bg-brand-deep hover:shadow-brand-lift hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-brand-press",
+        outline: "border-2 border-navy-bright bg-transparent text-navy-mid hover:bg-navy/5",
         "outline-light":
           "border-2 border-paper/45 bg-transparent text-paper hover:border-paper hover:bg-paper/10",
         wa: "border-2 border-wa bg-paper text-wa-ink hover:bg-success-bg",
@@ -19,7 +18,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-12 rounded-full px-6 text-sm",
-        sm: "h-10 rounded-full px-4 text-sm",
+        sm: "h-11 rounded-full px-4 text-sm",
         lg: "h-[3.25rem] rounded-full px-7 text-[0.95rem]",
         block: "h-12 w-full rounded-full px-6 text-sm",
         icon: "size-11 rounded-full",

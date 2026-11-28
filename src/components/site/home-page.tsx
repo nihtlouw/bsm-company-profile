@@ -4,13 +4,11 @@ import {
   ArrowUpRight,
   Check,
   Download,
-  Mail,
   MapPin,
   MessageCircle,
   Phone,
-  ShieldCheck,
 } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { FaqSection } from "@/components/site/faq-section";
 import { Reveal } from "@/components/site/reveal";
 import { Button } from "@/components/ui/button";
@@ -21,7 +19,6 @@ import {
   ABOUT_FACTS,
   CATEGORY_LABEL,
   CERTIFICATIONS,
-  CLIENTS,
   COMPANY,
   CONTACT_INTENTS,
   GALLERY,
@@ -43,7 +40,7 @@ export function HomePage() {
       <JsonLd data={orgJsonLd()} />
       <JsonLd data={faqJsonLd()} />
       <Hero />
-      <ClientBand />
+      <EvidenceBand />
       <SelectedWork />
       <Capabilities />
       <Process />
@@ -59,92 +56,95 @@ export function HomePage() {
 
 function Hero() {
   return (
-    <section id="home" className="relative isolate overflow-hidden bg-navy-deep text-on-navy">
-      <div className="absolute inset-0 -z-10">
-        <img
-          src="/images/project-rspad.jpg"
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          className="drift size-full object-cover opacity-55"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(8,10,43,0.97)_0%,rgba(8,10,43,0.86)_45%,rgba(8,10,43,0.45)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy-deep to-transparent" />
-      </div>
-
-      <div className="mx-auto max-w-6xl px-5 pt-16 pb-10 md:px-8 md:pt-24 md:pb-14">
-        <div className="grid items-end gap-12 lg:grid-cols-[1.35fr_0.65fr]">
-          <div>
-            <Reveal>
-              <div className="flex items-center gap-3">
-                <span className="h-[2px] w-10 bg-brand" />
-                <p className="eyebrow text-brand-mist">
-                  Kontraktor elektrikal · sejak {COMPANY.founded}
-                </p>
-              </div>
-              <h1 className="display mt-5 text-[clamp(2.6rem,7.2vw,5.1rem)] text-paper">
-                Instalasi listrik
-                <br />
-                rumah sakit,
-                <br />
-                <span className="text-brand-mist">pabrik &amp; gedung</span>
-              </h1>
-              <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-on-navy-muted md:text-lg">
-                Panel, cubicle 20&nbsp;kV, tray, grounding sampai energize — dikerjakan tim sendiri,
-                didokumentasikan per tahap, dan dilengkapi NIB, PKP, serta e-CHSEMS Pertamina EP
-                yang aktif sampai 2027.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg">
-                  <Link to="/kampanye-instalasi-listrik">
-                    Minta survey lokasi
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline-light" size="lg">
-                  <a href="#work">Lihat pekerjaan</a>
-                </Button>
-              </div>
-              <p className="mt-4 text-sm text-on-navy-muted">
-                Atau{" "}
-                <a
-                  href={waLink(
-                    "Halo, saya ingin bertanya tentang pekerjaan instalasi listrik.",
-                    COMPANY.waNumber,
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-paper underline decoration-brand decoration-2 underline-offset-4"
-                >
-                  langsung WhatsApp
-                </a>{" "}
-                · Palembang &amp; Karawang
-              </p>
-            </Reveal>
+    <section id="home" className="blueprint relative isolate overflow-hidden text-on-navy">
+      <div className="hero-halo pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-16 pb-16 md:px-8 md:pt-24 md:pb-24 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+        <Reveal>
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-9 bg-brand" />
+            <p className="eyebrow text-brand-mist">Profil perusahaan · edisi sumber 2026</p>
           </div>
+          <h1 className="display mt-6 max-w-[13ch] text-[clamp(2.7rem,6.6vw,5.2rem)] leading-[0.98] text-paper">
+            Pekerjaan tercatat.
+            <br />
+            <span className="text-brand-mist">Informasi yang jelas.</span>
+          </h1>
+          <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-on-navy md:text-lg">
+            {COMPANY.name} adalah general contractor &amp; supplier. Materi perusahaan memuat
+            pekerjaan elektrikal, panel, jaringan, serta fokus yang dinyatakan pada bidang
+            elektrikal dan sipil. Jelajahi lingkupnya tanpa klaim hasil yang belum diperiksa.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <a
+                href={waLink(
+                  "Halo BSM, saya ingin membahas kebutuhan pekerjaan. Lokasi: ",
+                  COMPANY.waNumber,
+                )}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Hubungi via WhatsApp <ArrowUpRight className="size-4" />
+              </a>
+            </Button>
+            <Button asChild variant="outline-light" size="lg">
+              <a href="#work">
+                Lihat pekerjaan <ArrowRight className="size-4" />
+              </a>
+            </Button>
+          </div>
+          <p className="mt-5 max-w-[55ch] text-sm text-on-navy-muted">
+            Butuh penawaran?{" "}
+            <Link
+              to="/kampanye-instalasi-listrik"
+              className="font-semibold text-paper underline decoration-brand decoration-2 underline-offset-4"
+            >
+              Siapkan brief singkat
+            </Link>{" "}
+            — pesan hanya terkirim setelah Anda mengirimnya di WhatsApp.
+          </p>
+        </Reveal>
 
-          <Reveal className="lg:pb-2">
-            <figure className="border-l-2 border-brand/70 pl-5">
-              <figcaption className="eyebrow text-on-navy-muted">Di lapangan</figcaption>
-              <p className="display-tight mt-3 text-2xl text-paper">Panel &amp; cubicle</p>
-              <p className="mt-2 text-sm leading-relaxed text-on-navy-muted">
-                Ruang panel tegangan menengah — titik yang paling sering diperiksa saat audit
-                instalasi.
+        <Reveal className="relative lg:pl-5">
+          <figure className="editorial-plate border border-paper/20 bg-navy-deep/70 p-3 shadow-panel md:p-4">
+            <div className="flex items-center justify-between gap-4 px-2 pb-3 text-xs tracking-wider text-on-navy-muted uppercase">
+              <span>01 / Lingkup kerja</span>
+              <span>BSM · 2026</span>
+            </div>
+            <div className="relative overflow-hidden border border-paper/10 bg-navy-deep">
+              <img
+                src="/images/documented-work/mv-switchgear.svg"
+                alt="Ilustrasi panel distribusi listrik, bukan foto proyek"
+                className="aspect-[4/3] w-full object-cover"
+                width="1200"
+                height="800"
+              />
+              <span className="absolute bottom-0 left-0 bg-navy-deep/95 px-3 py-2 text-xs font-semibold text-paper">
+                Ilustrasi bidang kerja · bukan foto proyek
+              </span>
+            </div>
+            <figcaption className="flex items-start justify-between gap-5 px-2 pt-4 pb-1">
+              <div>
+                <span className="eyebrow text-brand-mist">Dalam materi sumber</span>
+                <strong className="display-tight mt-1 block text-xl text-paper">
+                  Panel &amp; jaringan
+                </strong>
+              </div>
+              <p className="max-w-[20ch] text-right text-xs leading-relaxed text-on-navy-muted">
+                Foto lapangan menunggu izin tayang.
               </p>
-              <p className="mt-3 text-xs text-on-navy-muted/80">
-                Ilustrasi suasana kerja. Foto dokumentasi perusahaan ada di bagian pekerjaan.
-              </p>
-            </figure>
-          </Reveal>
-        </div>
+            </figcaption>
+          </figure>
+        </Reveal>
       </div>
 
-      {/* Data plate — scale, not serial numbers */}
-      <div className="border-t border-paper/10 bg-navy-deep/60 backdrop-blur-sm">
+      <div className="border-t border-paper/15 bg-navy-deep/75">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 divide-paper/10 px-5 md:grid-cols-4 md:divide-x md:px-8">
           {STATS.map((s) => (
-            <div key={s.label} className="border-b border-paper/10 py-5 md:border-b-0 md:px-5 md:first:pl-0">
+            <div
+              key={s.label}
+              className="border-b border-paper/10 py-5 md:border-b-0 md:px-5 md:first:pl-0"
+            >
               <dt className="sr-only">{s.label}</dt>
               <dd>
                 <span className="display-tight block text-3xl text-paper tabular">{s.value}</span>
@@ -161,35 +161,23 @@ function Hero() {
   );
 }
 
-/* ──────────────────────────────────────────────────────── CLIENTS ─── */
+/* ───────────────────────────────────────────────── EVIDENCE ─── */
 
-function ClientBand() {
-  const items = [...CLIENTS, ...CLIENTS];
-
+function EvidenceBand() {
   return (
-    <section aria-label="Klien" className="border-b border-line bg-page-warm">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 md:flex-row md:items-center md:gap-8 md:px-8">
-        <p className="eyebrow shrink-0 text-muted">Dipercaya oleh</p>
-        <div className="relative flex-1 overflow-hidden">
-          <ul className="marquee-track items-center gap-10 md:gap-14">
-            {items.map((c, i) => (
-              <li
-                key={`${c.name}-${i}`}
-                className="shrink-0"
-                aria-hidden={i >= CLIENTS.length}
-              >
-                <span className="display-tight text-2xl text-ink/70">{c.name}</span>
-                <span className="ml-2 hidden text-xs text-muted sm:inline">{c.sector}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="flex shrink-0 items-center gap-2 text-xs font-semibold text-muted">
-          <ShieldCheck className="size-4 text-navy-bright" aria-hidden="true" />
-          e-CHSEMS Pertamina EP · s.d. 2027
+    <aside aria-label="Cara membaca portofolio" className="border-b border-line bg-page-warm">
+      <div className="mx-auto grid max-w-6xl gap-4 px-5 py-6 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-8 md:px-8">
+        <p className="eyebrow text-brand-deep">Berdasarkan sumber</p>
+        <p className="max-w-[66ch] text-sm leading-relaxed text-ink-soft">
+          Company profile bersampul 2026 memuat dokumentasi lapangan dan daftar pengalaman yang
+          mencampur jasa serta pengadaan. Setiap kategori di bawah merujuk ke slide sumber, bukan
+          hitungan proyek unik atau testimoni klien.
         </p>
+        <Link to="/profil-perusahaan" className="link-rule w-fit text-sm text-navy-bright">
+          Baca profil <ArrowUpRight className="size-4" />
+        </Link>
       </div>
-    </section>
+    </aside>
   );
 }
 
@@ -227,7 +215,12 @@ function SectionHead({
           {title}
         </h2>
         {note ? (
-          <p className={cn("mt-3 text-sm leading-relaxed", invert ? "text-on-navy-muted" : "text-muted")}>
+          <p
+            className={cn(
+              "mt-3 text-sm leading-relaxed",
+              invert ? "text-on-navy-muted" : "text-muted",
+            )}
+          >
             {note}
           </p>
         ) : null}
@@ -245,9 +238,9 @@ function SelectedWork() {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHead
           id="work-title"
-          eyebrow="Portofolio"
-          title="Pekerjaan yang bisa diperiksa"
-          note="Fasilitas kesehatan, jaringan tegangan menengah, perumahan, dan panel. Setiap kartu merujuk ke dokumentasi perusahaan — bukan render atau contoh."
+          eyebrow="Pekerjaan dalam profil"
+          title="Lingkup yang terdokumentasi"
+          note="Empat kategori dari profil bersampul 2026. Gambar di bawah adalah ilustrasi kategori; foto lapangan baru dapat ditayangkan setelah izin dan pencocokan sumbernya jelas."
           action={
             <Link to="/profil-perusahaan" className="link-rule text-sm text-navy-bright">
               Semua dokumentasi
@@ -286,16 +279,17 @@ function LeadWorkCard({ project }: { project: (typeof PROJECTS)[number] }) {
       >
         <img
           src={project.image}
-          alt={`${project.title} — ${project.subtitle}`}
-          loading="eager"
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = project.fallbackImage;
-          }}
+          alt={`Ilustrasi ${project.title.toLowerCase()}, bukan foto proyek`}
+          loading="lazy"
+          width="1200"
+          height="800"
           className="aspect-[4/3] size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:aspect-auto lg:h-full lg:min-h-[22rem]"
         />
         <span className="absolute top-0 left-0 bg-brand px-3 py-1.5 text-[0.7rem] font-bold tracking-wide text-paper uppercase">
           {CATEGORY_LABEL[project.category]}
+        </span>
+        <span className="absolute right-0 bottom-0 bg-navy-deep/95 px-3 py-2 text-xs font-semibold text-paper">
+          Ilustrasi · bukan foto proyek
         </span>
       </Link>
 
@@ -336,16 +330,17 @@ function WorkCard({ project }: { project: (typeof PROJECTS)[number] }) {
       >
         <img
           src={project.image}
-          alt={`${project.title} — ${project.subtitle}`}
+          alt={`Ilustrasi ${project.title.toLowerCase()}, bukan foto proyek`}
           loading="lazy"
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = project.fallbackImage;
-          }}
+          width="1200"
+          height="800"
           className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <span className="absolute top-0 left-0 bg-brand px-2.5 py-1 text-[0.65rem] font-bold tracking-wide text-paper uppercase">
           {CATEGORY_LABEL[project.category]}
+        </span>
+        <span className="absolute right-0 bottom-0 bg-navy-deep/95 px-2.5 py-1.5 text-[0.7rem] text-paper">
+          Ilustrasi
         </span>
       </Link>
 
@@ -378,8 +373,8 @@ function Capabilities() {
           <SectionHead
             id="services-title"
             eyebrow="Layanan"
-            title="Satu tim dari panel sampai energize"
-            note="Pekerjaan elektrikal dikerjakan sendiri, bukan disubkontrakkan. Itu sebabnya urutan kerja dan dokumentasinya konsisten dari proyek ke proyek."
+            title="Lingkup untuk dibahas"
+            note="Materi 2026 mencatat instalasi listrik, peralatan distribusi, perbaikan, dan pengujian. Kesesuaian lingkup untuk pekerjaan baru perlu dikonfirmasi bersama tim."
           />
           <div className="hidden lg:block">
             <div className="grid grid-cols-2 gap-3">
@@ -387,19 +382,20 @@ function Capabilities() {
                 <figure key={g.id} className="overflow-hidden border border-line bg-card">
                   <img
                     src={g.image}
-                    alt={g.title}
+                    alt={`Ilustrasi ${g.title.toLowerCase()}`}
                     loading="lazy"
-                    onError={(event) => {
-                      event.currentTarget.onerror = null;
-                      event.currentTarget.src = g.fallbackImage;
-                    }}
+                    width="1200"
+                    height="800"
                     className="aspect-[4/3] w-full object-cover"
                   />
-                  <figcaption className="px-3 py-2 text-[0.7rem] text-muted">{g.title}</figcaption>
+                  <figcaption className="px-3 py-2 text-xs text-muted">{g.caption}</figcaption>
                 </figure>
               ))}
             </div>
-            <p className="mt-3 text-xs text-muted">Foto: Company Profile 2025.</p>
+            <p className="mt-3 text-xs text-muted">
+              Ilustrasi kategori, bukan dokumentasi lokasi. Foto dalam presentasi 2026 belum
+              diizinkan untuk web.
+            </p>
           </div>
         </div>
 
@@ -417,10 +413,14 @@ function Capabilities() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-lg font-extrabold tracking-tight md:text-xl">{svc.title}</h3>
+                    <h3 className="text-lg font-extrabold tracking-tight md:text-xl">
+                      {svc.title}
+                    </h3>
                     <ArrowUpRight className="mt-1 size-5 shrink-0 text-line-strong transition-colors group-hover:text-brand" />
                   </div>
-                  <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted">{svc.subtitle}</p>
+                  <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted">
+                    {svc.subtitle}
+                  </p>
                   <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-ink-soft/80">
                     {svc.detail}
                   </p>
@@ -438,13 +438,17 @@ function Capabilities() {
 
 function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="blueprint py-16 text-on-navy md:py-24">
+    <section
+      id="process"
+      aria-labelledby="process-title"
+      className="blueprint py-16 text-on-navy md:py-24"
+    >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHead
           id="process-title"
           eyebrow="Cara kerja"
-          title="Empat tahap, dari brief sampai serah terima"
-          note="Urutan yang sama dipakai untuk pekerjaan baru, perbaikan, maupun pekerjaan yang masuk lewat tender."
+          title="Dari brief hingga kesepakatan"
+          note="Alur untuk memulai percakapan, bukan janji tentang jadwal atau cara kerja setiap proyek. Rincian pelaksanaan ditentukan dalam penawaran."
           invert
         />
 
@@ -464,13 +468,14 @@ function Process() {
 
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-on-navy-muted">
           <span className="flex items-center gap-2">
-            <Check className="size-4 text-brand-mist" aria-hidden="true" /> Penawaran tertulis
+            <Check className="size-4 text-brand-mist" aria-hidden="true" /> Lingkup sesuai kebutuhan
           </span>
           <span className="flex items-center gap-2">
-            <Check className="size-4 text-brand-mist" aria-hidden="true" /> Laporan progres per tahap
+            <Check className="size-4 text-brand-mist" aria-hidden="true" /> Jadwal dibahas bersama
           </span>
           <span className="flex items-center gap-2">
-            <Check className="size-4 text-brand-mist" aria-hidden="true" /> Berita acara serah terima
+            <Check className="size-4 text-brand-mist" aria-hidden="true" /> Dokumen mengikuti
+            kontrak
           </span>
         </div>
       </div>
@@ -489,8 +494,8 @@ function VendorPanel() {
             <SectionHead
               id="docs-title"
               eyebrow="Vendor & tender"
-              title="Dokumen yang biasanya diminta"
-              note="Kelengkapan administratif disiapkan lebih dulu, supaya proses vendor tidak tertahan di bagian dokumen."
+              title="Rujukan, bukan sertifikat aktif"
+              note="Nomor NIB tertulis di materi perusahaan. Status izin, klasifikasi usaha, dan masa berlaku dokumen pendukung perlu diverifikasi pada salinan resmi terbaru."
             />
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -501,22 +506,30 @@ function VendorPanel() {
               </Button>
               <Button asChild variant="outline" size="lg">
                 <a
-                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Permintaan dokumen vendor BSM")}`}
+                  href={waLink(
+                    "Halo BSM, saya ingin meminta salinan dokumen vendor terbaru untuk diverifikasi.",
+                    COMPANY.waNumber,
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  <Mail className="size-4" />
-                  Minta salinan resmi
+                  <MessageCircle className="size-4" />
+                  Tanya via WhatsApp
                 </a>
               </Button>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-muted">
-              PDF 8 halaman · profil, lingkup pekerjaan, dokumentasi, dan legalitas. Salinan resmi
-              berstempel dikirim lewat email kantor.
+              PDF ringkasan publik edisi 2026, disusun ulang tanpa foto atau pindai dokumen pribadi.
+              Mintalah dokumen resmi terbaru dan periksa keabsahannya langsung sebelum tender.
             </p>
           </div>
 
           <dl className="divide-y divide-line border-y border-line">
             {CERTIFICATIONS.map((doc) => (
-              <div key={doc.id} className="grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6">
+              <div
+                key={doc.id}
+                className="grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6"
+              >
                 <div>
                   <dt className="text-sm font-extrabold">{doc.name}</dt>
                   <dd className="mt-1 text-sm leading-relaxed text-muted">{doc.description}</dd>
@@ -543,13 +556,13 @@ function Company() {
           <SectionHead
             id="company-title"
             eyebrow="Perusahaan"
-            title="Dua kantor, satu standar kerja"
-            note={`${COMPANY.name} berdiri ${COMPANY.founded} dan bergerak di bidang ${COMPANY.focus}.`}
+            title="Mengenal BSM"
+            note={`${COMPANY.name} mencantumkan akta pendirian tahun ${COMPANY.founded} dan menyatakan fokus pada bidang ${COMPANY.focus}.`}
           />
-          <p className="max-w-[54ch] text-[0.95rem] leading-relaxed text-ink-soft">
-            Kami mengerjakan instalasi listrik untuk fasilitas yang tidak boleh berhenti: rumah sakit,
-            pabrik, dan gedung yang beroperasi setiap hari. Fokus kami sederhana — pekerjaan rapi,
-            urutan kerja yang jelas, dan dokumentasi yang bisa ditunjukkan saat diperiksa.
+          <p className="max-w-[58ch] text-[0.95rem] leading-relaxed text-ink-soft">
+            Profil perusahaan bersampul 2026 memuat sejarah singkat, dua alamat kantor, dan
+            dokumentasi pekerjaan elektrikal. Materi tersebut juga menyebut pekerjaan mekanikal
+            serta pengadaan. Rincian dan ketersediaan setiap lingkup dibahas untuk kebutuhan Anda.
           </p>
 
           <dl className="mt-8 grid grid-cols-1 gap-px border-t border-line sm:grid-cols-2">
@@ -580,21 +593,29 @@ function Company() {
               <p className="mt-3 text-sm leading-relaxed text-muted">{office.line}</p>
               <div className="mt-4 flex flex-col gap-1.5 text-sm">
                 {office.phone ? (
-                  <a href={`tel:${office.phone.replace(/\D/g, "")}`} className="flex items-center gap-2 font-semibold text-ink hover:text-navy-bright">
+                  <a
+                    href={`tel:${office.phone.replace(/\D/g, "")}`}
+                    className="flex items-center gap-2 font-semibold text-ink hover:text-navy-bright"
+                  >
                     <Phone className="size-3.5 text-muted" aria-hidden="true" />
                     {office.phone}
                   </a>
                 ) : null}
-                <a href={`mailto:${office.email}`} className="flex items-center gap-2 break-all text-ink hover:text-navy-bright">
-                  <Mail className="size-3.5 shrink-0 text-muted" aria-hidden="true" />
-                  {office.email}
-                </a>
+                {office.city === "Palembang" ? (
+                  <p className="text-xs text-muted">
+                    Telepon tercantum dalam profil 2026; WhatsApp menggunakan nomor terpisah.
+                  </p>
+                ) : (
+                  <p className="text-xs text-muted">
+                    Nomor cabang belum ditampilkan karena sumber berbeda.
+                  </p>
+                )}
               </div>
             </article>
           ))}
           <p className="text-xs leading-relaxed text-muted">
-            Area kerja utama Sumatera Selatan dan Jawa Barat. Proyek di luar wilayah dibahas saat
-            konfirmasi lingkup.
+            Profil mencantumkan alamat kantor di Palembang dan Karawang. Ketersediaan pekerjaan di
+            lokasi Anda dibahas saat konfirmasi lingkup.
           </p>
         </Reveal>
       </div>
@@ -609,6 +630,13 @@ function Contact() {
   const [success, setSuccess] = useState(false);
   const [whatsAppHref, setWhatsAppHref] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    // The HTML form would otherwise submit as GET before React hydrates,
+    // leaking brief fields into the URL even though no server submission is intended.
+    setReady(true);
+  }, []);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -629,9 +657,13 @@ function Contact() {
     if (!intent) next.intent = "Pilih keperluan.";
     if (!data.message) next.message = "Pesan wajib diisi.";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) {
+      setWhatsAppHref(null);
+      setSuccess(false);
+      return;
+    }
 
-    saveWebInquiry({ ...data, source: "contact_form" });
+    if (fd.get("remember") === "on") saveWebInquiry({ ...data, source: "contact_form" });
     const message = `Halo, saya ${data.name} dari ${data.company}. Keperluan: ${data.type}. Email: ${data.email}. Pesan: ${data.message}`;
     setWhatsAppHref(waLink(message, COMPANY.waNumber));
     form.reset();
@@ -661,7 +693,10 @@ function Contact() {
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <MessageCircle className="mt-0.5 size-4 shrink-0 text-brand-mist" aria-hidden="true" />
+              <MessageCircle
+                className="mt-0.5 size-4 shrink-0 text-brand-mist"
+                aria-hidden="true"
+              />
               <span>
                 <span className="block text-xs text-on-navy-muted">WhatsApp</span>
                 <a
@@ -677,15 +712,7 @@ function Contact() {
                 </a>
               </span>
             </li>
-            <li className="flex items-start gap-3">
-              <Mail className="mt-0.5 size-4 shrink-0 text-brand-mist" aria-hidden="true" />
-              <span>
-                <span className="block text-xs text-on-navy-muted">Email kantor</span>
-                <a href={`mailto:${COMPANY.email}`} className="font-semibold break-all text-paper">
-                  {COMPANY.email}
-                </a>
-              </span>
-            </li>
+
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-brand-mist" aria-hidden="true" />
               <span>
@@ -695,8 +722,9 @@ function Contact() {
             </li>
           </ul>
           <p className="mt-6 max-w-[44ch] text-xs leading-relaxed text-on-navy-muted">
-            Formulir ini menyimpan brief di browser Anda dan menyiapkan pesan WhatsApp. Tidak ada
-            email otomatis yang terkirim sampai Anda menekan tombol kirim.
+            Formulir menyiapkan tautan WhatsApp tanpa mengirim data ke server kami. Penyimpanan
+            salinan di browser ini hanya dilakukan jika Anda memilihnya. Setelah membuka WhatsApp,
+            kirim pesannya secara manual.
           </p>
         </div>
 
@@ -709,11 +737,15 @@ function Contact() {
           <p id="contact-form-note" className="eyebrow text-muted">
             Brief proyek
           </p>
-          <h3 className="display-tight mt-2 text-2xl">Kirim ringkasan kebutuhan</h3>
+          <h3 className="display-tight mt-2 text-2xl">Siapkan ringkasan kebutuhan</h3>
 
           {success ? (
-            <div className="mt-5 border-l-2 border-success bg-success-bg px-4 py-3 text-sm text-success">
-              Brief sudah disiapkan. Klik tautan WhatsApp untuk mengirimkannya ke tim.
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-5 border-l-2 border-success bg-success-bg px-4 py-3 text-sm text-success"
+            >
+              Brief sudah disiapkan. Buka tautan WhatsApp lalu kirim pesannya secara manual.
             </div>
           ) : null}
           {whatsAppHref ? (
@@ -721,7 +753,7 @@ function Contact() {
               href={whatsAppHref}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-wa px-5 py-2 text-sm font-bold text-paper shadow-wa hover:brightness-105"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-wa-ink px-5 py-2 text-sm font-bold text-paper shadow-wa hover:brightness-105"
             >
               Kirim brief melalui WhatsApp
               <ArrowUpRight className="size-4" />
@@ -734,13 +766,18 @@ function Contact() {
           </div>
           <Field id="cCompany" name="company" label="Perusahaan" error={errors.company} />
           <div className="mb-4">
-            <label htmlFor="cIntent" className="mb-1.5 block text-xs font-bold text-muted uppercase">
+            <label
+              htmlFor="cIntent"
+              className="mb-1.5 block text-xs font-bold text-muted uppercase"
+            >
               Keperluan
             </label>
             <select
               id="cIntent"
               name="intent"
               defaultValue=""
+              aria-invalid={Boolean(errors.intent)}
+              aria-describedby={errors.intent ? "cIntent-error" : undefined}
               className={cn(
                 "w-full border-0 border-b-2 border-line-strong bg-transparent px-0 py-2.5 text-sm text-ink focus:border-brand focus:outline-none",
                 errors.intent && "border-brand",
@@ -755,11 +792,20 @@ function Contact() {
                 </option>
               ))}
             </select>
-            {errors.intent ? <p className="mt-1 text-xs text-brand">{errors.intent}</p> : null}
+            {errors.intent ? (
+              <p id="cIntent-error" className="mt-1 text-xs text-brand-deep">
+                {errors.intent}
+              </p>
+            ) : null}
           </div>
           <Field id="cMessage" name="message" label="Pesan" textarea error={errors.message} />
-          <Button type="submit" size="block" className="mt-2">
-            Kirim brief
+          <label className="mb-5 flex items-start gap-3 text-xs leading-relaxed text-muted">
+            <input type="checkbox" name="remember" className="mt-0.5 size-5 shrink-0 accent-navy" />
+            Simpan salinan brief di browser perangkat ini (opsional; jangan centang pada perangkat
+            bersama).
+          </label>
+          <Button type="submit" size="block" className="mt-2" disabled={!ready}>
+            Siapkan pesan WhatsApp
             <ArrowRight className="size-4" />
           </Button>
         </form>
@@ -793,11 +839,29 @@ function Field({
         {label}
       </label>
       {textarea ? (
-        <textarea id={id} name={name} rows={4} className={cn(cls, "min-h-[92px] resize-y")} />
+        <textarea
+          id={id}
+          name={name}
+          rows={4}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={cn(cls, "min-h-[92px] resize-y")}
+        />
       ) : (
-        <input id={id} name={name} type={type} className={cls} />
+        <input
+          id={id}
+          name={name}
+          type={type}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={cls}
+        />
       )}
-      {error ? <p className="mt-1 text-xs text-brand">{error}</p> : null}
+      {error ? (
+        <p id={`${id}-error`} className="mt-1 text-xs text-brand-deep">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

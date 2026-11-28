@@ -1,0 +1,4 @@
+Pillow>=11,<13
+python-pptx>=1,<2
+reportlab>=4,<5
+PyMuPDF>=1.25,<2

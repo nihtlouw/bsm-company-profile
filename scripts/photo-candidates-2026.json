@@ -1,0 +1,42 @@
+{
+  "source": "Company_Profile_BSM_2025_ONWJ Revisi.pptx (cover 2026)",
+  "source_sha256": "b1dc1470dccd9eece6a50398a66b74a8610241810d722e11b0d03404bc2bfa6c",
+  "candidates": [
+    {
+      "id": "s21-p01",
+      "category": "Proyek",
+      "description": "Interior fasilitas kesehatan; periksa orang/lokasi di latar sebelum rilis",
+      "approved_for_web": false,
+      "permission_ref": "",
+      "location_verified": false,
+      "visual_review_passed": false
+    },
+    {
+      "id": "s23-p03",
+      "category": "Proyek",
+      "description": "Rangkaian panel tegangan menengah; periksa logo dan label peralatan",
+      "approved_for_web": false,
+      "permission_ref": "",
+      "location_verified": false,
+      "visual_review_passed": false
+    },
+    {
+      "id": "s28-p06",
+      "category": "Proyek",
+      "description": "Jalur tray kabel; periksa lokasi dan penanda peralatan",
+      "approved_for_web": false,
+      "permission_ref": "",
+      "location_verified": false,
+      "visual_review_passed": false
+    },
+    {
+      "id": "s22-p08",
+      "category": "Proyek",
+      "description": "Jalan lingkungan perumahan; resolusi kecil, jangan upscale untuk membuat detail palsu",
+      "approved_for_web": false,
+      "permission_ref": "",
+      "location_verified": false,
+      "visual_review_passed": false
+    }
+  ]
+}

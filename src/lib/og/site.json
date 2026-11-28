@@ -1,5 +1,7 @@
 {
   "title": "PT Berjaya Sukses Makmur",
+  "description": "PT Berjaya Sukses Makmur: profil perusahaan dan lingkup pekerjaan elektrikal yang tercantum dalam materi 2026. Palembang & Karawang; hubungi melalui WhatsApp yang dikonfirmasi.",
   "type": "website",
-  "card": "custom"
+  "card": "custom",
+  "imageUrl": "https://berjaya-company-profile.vercel.app/og.jpg"
 }

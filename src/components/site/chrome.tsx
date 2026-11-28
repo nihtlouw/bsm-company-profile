@@ -3,13 +3,7 @@ import { ArrowLeft, ArrowUpRight, Download, Menu, Phone, X } from "lucide-react"
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useFeedback, type ModalState } from "@/lib/feedback";
-import {
-  COMPANY,
-  NAV,
-  PROFILE_FILENAME,
-  PROFILE_PDF,
-  SERVICES,
-} from "@/lib/site-data";
+import { COMPANY, NAV, PROFILE_FILENAME, PROFILE_PDF, SERVICES } from "@/lib/site-data";
 import { cn, waLink } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -47,7 +41,9 @@ export function SiteHeader() {
       id="siteHeader"
       className={cn(
         "sticky top-0 z-header border-b bg-page/92 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md transition-[border-color,box-shadow]",
-        scrolled ? "border-line shadow-[0_12px_30px_-26px_rgba(9,14,34,0.55)]" : "border-transparent",
+        scrolled
+          ? "border-line shadow-[0_12px_30px_-26px_rgba(9,14,34,0.55)]"
+          : "border-transparent",
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
@@ -78,12 +74,12 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <a
             href={`tel:+${COMPANY.phoneNumber}`}
-            className="hidden items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-navy-bright xl:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-ink transition-colors hover:text-navy-bright 2xl:inline-flex"
           >
             <Phone className="size-4 text-brand" aria-hidden="true" />
             {COMPANY.phoneDisplay}
           </a>
-          <Button asChild size="sm" className="hidden sm:inline-flex">
+          <Button asChild size="sm" className="hidden whitespace-nowrap sm:inline-flex">
             <a href="/#contact">Hubungi kami</a>
           </Button>
           <button
@@ -127,7 +123,7 @@ export function SiteHeader() {
           <div className="mt-4 flex flex-col gap-2">
             <Button asChild>
               <Link to="/kampanye-instalasi-listrik" onClick={() => setOpen(false)}>
-                Minta survey lokasi
+                Siapkan brief
               </Link>
             </Button>
             <Button asChild variant="outline">
@@ -211,8 +207,8 @@ export function SiteFooter() {
             </strong>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            Kontraktor elektrikal untuk rumah sakit, pabrik, dan gedung. Palembang &amp; Karawang,
-            sejak {COMPANY.founded}.
+            General contractor &amp; supplier. Profil bersampul 2026 mencantumkan fokus elektrikal
+            dan sipil serta dua alamat di Palembang dan Karawang.
           </p>
           <a
             href={PROFILE_PDF}
@@ -241,7 +237,7 @@ export function SiteFooter() {
             </li>
             <li>
               <Link to="/kampanye-instalasi-listrik" className="hover:text-paper">
-                Ajukan survey
+                Siapkan brief
               </Link>
             </li>
           </ul>
@@ -269,9 +265,7 @@ export function SiteFooter() {
               {COMPANY.phoneDisplay}
             </a>
             <br />
-            <a href={`mailto:${COMPANY.email}`} className="break-all hover:text-paper">
-              {COMPANY.email}
-            </a>
+            <span className="text-xs">Telepon pusat yang tercantum dalam profil 2026</span>
           </address>
           <a
             href={waLink(
@@ -290,9 +284,9 @@ export function SiteFooter() {
 
       <div className="mx-auto mt-12 max-w-6xl border-t border-paper/10 px-5 pt-5 md:px-8">
         <p className="max-w-3xl text-[0.7rem] leading-relaxed text-on-navy-muted/80">
-          Ringkasan portofolio dan legalitas pada situs ini mengacu pada Company Profile BSM 2025,
-          NIB 0220104260475, surat pengukuhan PKP, dan sertifikat e-CHSEMS PT Pertamina EP. Detail
-          teknis tiap proyek tersedia atas permintaan untuk keperluan tender.
+          Ringkasan pekerjaan mengacu pada presentasi perusahaan bersampul 2026. Nomor NIB
+          0220104260475 tercantum pada slide 7; status dokumen dan hak pakai foto belum
+          diverifikasi. Untuk penawaran atau salinan resmi terbaru, hubungi tim melalui WhatsApp.
         </p>
         <div className="mt-4 flex flex-wrap justify-between gap-2 text-xs">
           <span>
@@ -311,7 +305,7 @@ export function WhatsAppFloat({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="fixed right-5 bottom-[calc(88px+env(safe-area-inset-bottom,0px))] z-float flex size-14 items-center justify-center rounded-full bg-wa text-paper shadow-wa transition-transform duration-150 hover:scale-105 md:bottom-[calc(20px+env(safe-area-inset-bottom,0px))]"
+      className="fixed right-5 bottom-[calc(20px+env(safe-area-inset-bottom,0px))] z-float hidden size-14 items-center justify-center rounded-full bg-wa-ink text-paper shadow-wa transition-transform duration-150 hover:scale-105 md:flex"
       aria-label="Chat WhatsApp"
     >
       <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden>
@@ -329,14 +323,24 @@ export function FeedbackLayer() {
   useEffect(() => {
     if (!modal) return;
     const prev = document.body.style.overflow;
+    const previousFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
+    const closeButton = document.querySelector<HTMLButtonElement>("[data-modal-close]");
+    closeButton?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
+      // The close button is the only focusable control in the current modal.
+      if (e.key === "Tab") {
+        e.preventDefault();
+        closeButton?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      previousFocus?.focus();
     };
   }, [modal, closeModal]);
 
@@ -367,23 +371,19 @@ export function FeedbackLayer() {
   );
 }
 
-function ModalBox({
-  modal,
-  onClose,
-}: {
-  modal: Exclude<ModalState, null>;
-  onClose: () => void;
-}) {
+function ModalBox({ modal, onClose }: { modal: Exclude<ModalState, null>; onClose: () => void }) {
   return (
     <div
       role="dialog"
       aria-modal="true"
+      aria-labelledby="modal-title"
       className="max-h-[85vh] w-full max-w-lg overflow-auto border border-line bg-card p-7 shadow-card"
     >
       <button
         type="button"
+        data-modal-close
         onClick={onClose}
-        className="float-right p-1 text-2xl leading-none text-muted"
+        className="float-right flex size-11 items-center justify-center text-2xl leading-none text-muted"
         aria-label="Tutup"
       >
         ×
@@ -391,7 +391,9 @@ function ModalBox({
       {modal.kind === "case" ? (
         <>
           <p className="eyebrow text-navy-bright">{modal.category}</p>
-          <h3 className="display-tight mt-2 clear-both text-2xl">{modal.title}</h3>
+          <h3 id="modal-title" className="display-tight mt-2 clear-both text-2xl">
+            {modal.title}
+          </h3>
           <ModalSection title="Latar belakang" body={modal.background} />
           <ModalSection title="Pendekatan" body={modal.solution} />
           <ModalSection title="Catatan" body={modal.result} />
@@ -399,8 +401,10 @@ function ModalBox({
       ) : null}
       {modal.kind === "gallery" ? (
         <>
-          <p className="eyebrow text-navy-bright">Dokumentasi</p>
-          <h3 className="display-tight mt-2 clear-both text-2xl">{modal.title}</h3>
+          <p className="eyebrow text-navy-bright">Ilustrasi kategori</p>
+          <h3 id="modal-title" className="display-tight mt-2 clear-both text-2xl">
+            {modal.title}
+          </h3>
           <img
             src={modal.image}
             alt={modal.title}
@@ -415,11 +419,13 @@ function ModalBox({
       ) : null}
       {modal.kind === "doc" ? (
         <>
-          <p className="eyebrow text-navy-bright">Legalitas</p>
-          <h3 className="display-tight mt-2 clear-both text-2xl">{modal.title}</h3>
+          <p className="eyebrow text-navy-bright">Rujukan dokumen</p>
+          <h3 id="modal-title" className="display-tight mt-2 clear-both text-2xl">
+            {modal.title}
+          </h3>
           <p className="mt-4 text-sm leading-relaxed text-muted">{modal.description}</p>
           <p className="mt-3 text-sm text-ink">
-            Salinan resmi dikirim atas permintaan melalui email kantor.
+            Mintalah salinan terbaru melalui WhatsApp dan verifikasi keasliannya.
           </p>
         </>
       ) : null}

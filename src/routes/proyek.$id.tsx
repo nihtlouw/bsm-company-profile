@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check, Download } from "lucide-react";
 import { CtaBand } from "@/components/site/cta";
 import { MarketingShell, PageHero } from "@/components/site/inner-page";
@@ -15,6 +15,22 @@ import {
 } from "@/lib/site-data";
 
 export const Route = createFileRoute("/proyek/$id")({
+  loader: ({ params }) => {
+    if (!PROJECTS.some((project) => project.id === params.id)) throw notFound();
+  },
+  notFoundComponent: () => (
+    <MarketingShell>
+      <main id="main" className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+        <h1 className="display text-3xl">Pekerjaan tidak ditemukan</h1>
+        <p className="mt-3 text-sm text-muted">
+          Rujukan tersebut tidak tersedia dalam profil publik saat ini.
+        </p>
+        <Link to="/" className="link-rule mt-5 inline-flex text-sm text-navy-bright">
+          Kembali ke beranda
+        </Link>
+      </main>
+    </MarketingShell>
+  ),
   component: ProjectRoute,
   head: ({ params }) => {
     const p = PROJECTS.find((x) => x.id === params.id);
@@ -41,7 +57,7 @@ function ProjectRoute() {
   if (!p) {
     return (
       <MarketingShell>
-        <main className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+        <main id="main" className="mx-auto max-w-6xl px-5 py-20 md:px-8">
           <h1 className="display text-3xl">Pekerjaan tidak ditemukan</h1>
           <Link to="/" className="link-rule mt-5 inline-flex text-sm text-navy-bright">
             Kembali ke beranda
@@ -53,7 +69,7 @@ function ProjectRoute() {
 
   return (
     <MarketingShell>
-      <main>
+      <main id="main">
         <JsonLd
           data={breadcrumbJsonLd([
             { name: "Beranda", path: "/" },
@@ -73,19 +89,17 @@ function ProjectRoute() {
               <figure>
                 <img
                   src={p.image}
-                  alt={`${p.title} — dokumentasi pekerjaan`}
-                  onError={(event) => {
-                    event.currentTarget.onerror = null;
-                    event.currentTarget.src = p.fallbackImage;
-                  }}
+                  alt={`Ilustrasi ${p.title.toLowerCase()}, bukan foto proyek`}
+                  width="1200"
+                  height="800"
                   className="aspect-[4/3] w-full object-cover outline outline-1 -outline-offset-1 outline-line"
                 />
                 <figcaption className="mt-2 text-xs text-muted">
-                  Dokumentasi foto · {p.sourceRef}
+                  Ilustrasi jenis pekerjaan · bukan foto proyek. Rujukan teks: {p.sourceRef}.
                 </figcaption>
               </figure>
 
-              <h2 className="display mt-9 text-2xl">Pendekatan</h2>
+              <h2 className="display mt-9 text-2xl">Apa yang tercantum</h2>
               <p className="mt-2.5 max-w-[62ch] text-[0.95rem] leading-relaxed text-ink-soft">
                 {p.solution}
               </p>
@@ -118,7 +132,7 @@ function ProjectRoute() {
 
               <Button asChild className="mt-6" size="block">
                 <Link to="/kampanye-instalasi-listrik">
-                  Minta survey serupa
+                  Diskusikan kebutuhan
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>
@@ -135,7 +149,7 @@ function ProjectRoute() {
 
         <CtaBand
           title="Punya fasilitas dengan kebutuhan serupa?"
-          note="Kirim brief singkat — jenis pekerjaan, lokasi, dan target jadwal — lalu tim menindaklanjuti pada hari kerja berikutnya."
+          note="Sampaikan jenis pekerjaan, lokasi, dan target jadwal. Anda perlu mengirim pesan WhatsApp secara manual; rincian penawaran dibahas setelah itu."
         >
           <Button asChild>
             <a href="/#contact">Kirim brief</a>

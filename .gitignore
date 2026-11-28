@@ -16,6 +16,11 @@ exports/
 screenshots/
 *.zip
 
+# source presentation and review-only media are not public or part of Git
+assets/private-source/
+assets/enhanced-review/
+google_drive/
+
 # env / secrets
 .env
 .env.*
@@ -26,6 +31,7 @@ screenshots/
 *.log
 
 # test / tool caches
+.venv/
 .pytest_cache/
 .ruff_cache/
 .playwright-cli/
