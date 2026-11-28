@@ -13,7 +13,7 @@ export function orgJsonLd() {
     image: `${ORIGIN}/og.jpg`,
     foundingDate: String(COMPANY.founded),
     email: COMPANY.email,
-    telephone: `+${COMPANY.waNumber}`,
+    telephone: `+${COMPANY.phoneNumber}`,
     description:
       "Kontraktor elektrikal untuk rumah sakit, pabrik, dan gedung komersial. Instalasi listrik, panel distribusi, grounding, dan commissioning.",
     areaServed: ["Palembang", "Karawang", "Indonesia"],

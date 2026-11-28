@@ -77,7 +77,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2.5">
           <a
-            href={`tel:+${COMPANY.waNumber}`}
+            href={`tel:+${COMPANY.phoneNumber}`}
             className="hidden items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-navy-bright xl:inline-flex"
           >
             <Phone className="size-4 text-brand" aria-hidden="true" />
@@ -131,7 +131,7 @@ export function SiteHeader() {
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <a href={`tel:+${COMPANY.waNumber}`} onClick={() => setOpen(false)}>
+              <a href={`tel:+${COMPANY.phoneNumber}`} onClick={() => setOpen(false)}>
                 <Phone className="size-4" />
                 {COMPANY.phoneDisplay}
               </a>
@@ -150,7 +150,7 @@ export function CampaignHeader() {
         <Brand light />
         <div className="flex items-center gap-5">
           <a
-            href={`tel:+${COMPANY.waNumber}`}
+            href={`tel:+${COMPANY.phoneNumber}`}
             className="hidden items-center gap-1.5 text-sm font-semibold text-paper sm:inline-flex"
           >
             <Phone className="size-4" />
@@ -265,7 +265,7 @@ export function SiteFooter() {
           <address className="text-sm leading-relaxed not-italic">
             Palembang &amp; Karawang
             <br />
-            <a href={`tel:+${COMPANY.waNumber}`} className="hover:text-paper">
+            <a href={`tel:+${COMPANY.phoneNumber}`} className="hover:text-paper">
               {COMPANY.phoneDisplay}
             </a>
             <br />
@@ -274,12 +274,15 @@ export function SiteFooter() {
             </a>
           </address>
           <a
-            href={waLink("Halo, saya ingin bertanya tentang pekerjaan instalasi listrik.")}
+            href={waLink(
+              "Halo, saya ingin bertanya tentang pekerjaan instalasi listrik.",
+              COMPANY.waNumber,
+            )}
             target="_blank"
             rel="noreferrer"
             className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-paper hover:text-brand-mist"
           >
-            WhatsApp
+            WhatsApp {COMPANY.waDisplay}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </div>

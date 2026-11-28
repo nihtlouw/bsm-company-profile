@@ -182,9 +182,11 @@ export function ProfilePage() {
                   <MapPin className="mt-1 size-5 shrink-0 text-line-strong" aria-hidden="true" />
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{office.line}</p>
-                <p className="mt-4 text-sm">
-                  <span className="font-semibold">Telepon:</span> {office.phone}
-                </p>
+                {office.phone ? (
+                  <p className="mt-4 text-sm">
+                    <span className="font-semibold">Telepon:</span> {office.phone}
+                  </p>
+                ) : null}
                 <a
                   className="mt-1 inline-block text-sm font-semibold break-all text-navy-bright"
                   href={`mailto:${office.email}`}
