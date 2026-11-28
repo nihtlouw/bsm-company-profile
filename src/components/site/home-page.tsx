@@ -6,6 +6,7 @@ import {
   Download,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   ShieldCheck,
 } from "lucide-react";
@@ -578,10 +579,12 @@ function Company() {
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted">{office.line}</p>
               <div className="mt-4 flex flex-col gap-1.5 text-sm">
-                <a href={`tel:${office.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 font-semibold text-ink hover:text-navy-bright">
-                  <Phone className="size-3.5 text-muted" aria-hidden="true" />
-                  {office.phone}
-                </a>
+                {office.phone ? (
+                  <a href={`tel:${office.phone.replace(/\D/g, "")}`} className="flex items-center gap-2 font-semibold text-ink hover:text-navy-bright">
+                    <Phone className="size-3.5 text-muted" aria-hidden="true" />
+                    {office.phone}
+                  </a>
+                ) : null}
                 <a href={`mailto:${office.email}`} className="flex items-center gap-2 break-all text-ink hover:text-navy-bright">
                   <Mail className="size-3.5 shrink-0 text-muted" aria-hidden="true" />
                   {office.email}
@@ -651,9 +654,26 @@ function Contact() {
             <li className="flex items-start gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-brand-mist" aria-hidden="true" />
               <span>
-                <span className="block text-xs text-on-navy-muted">Telepon / WhatsApp</span>
-                <a href={`tel:+${COMPANY.waNumber}`} className="font-semibold text-paper">
+                <span className="block text-xs text-on-navy-muted">Telepon pusat</span>
+                <a href={`tel:+${COMPANY.phoneNumber}`} className="font-semibold text-paper">
                   {COMPANY.phoneDisplay}
+                </a>
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <MessageCircle className="mt-0.5 size-4 shrink-0 text-brand-mist" aria-hidden="true" />
+              <span>
+                <span className="block text-xs text-on-navy-muted">WhatsApp</span>
+                <a
+                  href={waLink(
+                    "Halo, saya ingin bertanya tentang pekerjaan instalasi listrik.",
+                    COMPANY.waNumber,
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-paper"
+                >
+                  {COMPANY.waDisplay}
                 </a>
               </span>
             </li>

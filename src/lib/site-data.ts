@@ -5,8 +5,12 @@ export const COMPANY = {
   focus: "Electrical, Mechanical, Civil, Trading & EO",
   founded: 2014,
   email: "pt.berjayasuksesmakmur@gmail.com",
-  phoneDisplay: "0856-972-95500",
-  waNumber: "6285697295500",
+  // Nomor kontak pusat tercantum konsisten pada slide 5, 7, dan 45 Company Profile 2026.
+  phoneDisplay: "0821-8396-5979",
+  phoneNumber: "6282183965979",
+  // Nomor WhatsApp dikonfirmasi langsung oleh pengguna; jangan samakan dengan nomor cabang.
+  waDisplay: "0812-1265-9303",
+  waNumber: "6281212659303",
 } as const;
 
 /**
@@ -241,14 +245,16 @@ export const OFFICES = [
     city: "Palembang",
     role: "Kantor pusat",
     line: "Komp. Kedamaian Permai II-1 / Jl. Anggrek Blok II No. 1, RT 010 RW 002, Kel. Bukitsangkal, Kec. Kalidoni, Kota Palembang, Sumatera Selatan 30114",
-    phone: "0711 812 429",
+    phone: COMPANY.phoneDisplay,
     email: "pt.berjayasuksesmakmur@gmail.com",
   },
   {
     city: "Karawang",
     role: "Kantor cabang",
     line: "Sentraland Residence II No. 09, Perumnas Bumi Telukjambe, Telukjambe Timur, Karawang, Jawa Barat 41360",
-    phone: "0856 972 95500",
+    // Slide 5 dan 45 profil 2026 memuat dua nomor cabang berbeda.
+    // Jangan tampilkan nomor cabang sebelum pengguna mengonfirmasi nilainya.
+    phone: null,
     email: "bsmkrw.inc@gmail.com",
   },
 ] as const;
