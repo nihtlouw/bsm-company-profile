@@ -1,19 +1,26 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Download } from "lucide-react";
 import { CtaBand } from "@/components/site/cta";
 import { MarketingShell, PageHero } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/lib/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
-import {
-  COMPANY,
-  PROFILE_FILENAME,
-  PROFILE_PDF,
-  SERVICE_PAGES,
-  SERVICES,
-} from "@/lib/site-data";
+import { COMPANY, PROFILE_FILENAME, PROFILE_PDF, SERVICE_PAGES, SERVICES } from "@/lib/site-data";
 
 export const Route = createFileRoute("/layanan/$slug")({
+  loader: ({ params }) => {
+    if (!SERVICE_PAGES[params.slug]) throw notFound();
+  },
+  notFoundComponent: () => (
+    <MarketingShell>
+      <main id="main" className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+        <h1 className="display text-3xl">Layanan tidak ditemukan</h1>
+        <Link to="/" className="link-rule mt-5 inline-flex text-sm text-navy-bright">
+          Kembali ke beranda
+        </Link>
+      </main>
+    </MarketingShell>
+  ),
   component: ServiceRoute,
   head: ({ params }) => {
     const page = SERVICE_PAGES[params.slug];
@@ -36,7 +43,7 @@ function ServiceRoute() {
   if (!page) {
     return (
       <MarketingShell>
-        <main className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+        <main id="main" className="mx-auto max-w-6xl px-5 py-20 md:px-8">
           <h1 className="display text-3xl">Layanan tidak ditemukan</h1>
           <Link to="/" className="link-rule mt-5 inline-flex text-sm text-navy-bright">
             Kembali ke beranda
@@ -48,7 +55,7 @@ function ServiceRoute() {
 
   return (
     <MarketingShell>
-      <main>
+      <main id="main">
         <JsonLd data={serviceJsonLd(page.title, page.description, page.slug)} />
         <JsonLd
           data={breadcrumbJsonLd([
@@ -67,12 +74,15 @@ function ServiceRoute() {
           <div className="mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <article>
               {page.paragraphs.map((p) => (
-                <p key={p.slice(0, 24)} className="mb-5 max-w-[64ch] text-[0.95rem] leading-relaxed text-ink-soft">
+                <p
+                  key={p.slice(0, 24)}
+                  className="mb-5 max-w-[64ch] text-[0.95rem] leading-relaxed text-ink-soft"
+                >
                   {p}
                 </p>
               ))}
 
-              <h2 className="display mt-9 text-2xl">Urutan kerja</h2>
+              <h2 className="display mt-9 text-2xl">Langkah untuk membahas lingkup</h2>
               <ol className="mt-4 border-t border-line">
                 {page.steps.map((step, i) => (
                   <li key={step} className="flex gap-4 border-b border-line py-4">
@@ -116,11 +126,11 @@ function ServiceRoute() {
         </section>
 
         <CtaBand
-          title="Butuh survey untuk pekerjaan ini?"
-          note="Tim Palembang dan Karawang menindaklanjuti brief pada hari kerja berikutnya."
+          title="Ingin membahas pekerjaan ini?"
+          note="Siapkan brief singkat dan kirim melalui WhatsApp. Jadwal serta biaya peninjauan dibicarakan bersama tim."
         >
           <Button asChild>
-            <Link to="/kampanye-instalasi-listrik">Minta survey lokasi</Link>
+            <Link to="/kampanye-instalasi-listrik">Siapkan brief</Link>
           </Button>
           <Button asChild variant="outline-light">
             <a href="/#contact">Kirim brief</a>

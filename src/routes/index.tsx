@@ -16,7 +16,11 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: SEO.homeTitle },
       { name: "description", content: SEO.homeDescription },
-      { name: "keywords", content: "kontraktor listrik, instalasi listrik rumah sakit, panel distribusi, MCC, grounding, Palembang, Karawang" },
+      {
+        name: "keywords",
+        content:
+          "kontraktor listrik, instalasi listrik, panel distribusi, jaringan, grounding, Palembang, Karawang",
+      },
       { name: "author", content: COMPANY.name },
     ],
   }),

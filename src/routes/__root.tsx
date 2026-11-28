@@ -1,11 +1,11 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { SEO } from "@/lib/site-data";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Kontraktor Listrik Rumah Sakit & Industri | PT Berjaya Sukses Makmur";
-const APP_DESCRIPTION =
-  "Kontraktor elektrikal untuk rumah sakit, pabrik, dan gedung: instalasi listrik, panel dan cubicle 20 kV, grounding, sampai energize. Palembang & Karawang, sejak 2014.";
+const APP_NAME = SEO.homeTitle;
+const APP_DESCRIPTION = SEO.homeDescription;
 const ORIGIN = "https://berjaya-company-profile.vercel.app";
 
 export const Route = createRootRoute({
@@ -29,8 +29,20 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
-      { rel: "preload", href: "/fonts/PlusJakartaSans.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
-      { rel: "preload", href: "/fonts/Oswald.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
+      {
+        rel: "preload",
+        href: "/fonts/PlusJakartaSans.ttf",
+        as: "font",
+        type: "font/ttf",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/Oswald.ttf",
+        as: "font",
+        type: "font/ttf",
+        crossOrigin: "anonymous",
+      },
     ],
   }),
   component: () => (

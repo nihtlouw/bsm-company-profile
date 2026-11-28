@@ -14,6 +14,12 @@ import { PROFILE_FILENAME, PROFILE_PDF } from "@/lib/site-data";
 export function MarketingShell({ children }: { children: ReactNode }) {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-modal focus:bg-brand focus:px-3 focus:py-2 focus:text-paper"
+      >
+        Lewati ke konten
+      </a>
       <SiteHeader />
       {children}
       <SiteFooter />
@@ -59,7 +65,7 @@ export function PageHero({
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
-            <Link to="/kampanye-instalasi-listrik">Minta survey lokasi</Link>
+            <Link to="/kampanye-instalasi-listrik">Diskusikan kebutuhan</Link>
           </Button>
           <Button asChild variant="outline-light">
             <a href={PROFILE_PDF} download={PROFILE_FILENAME}>

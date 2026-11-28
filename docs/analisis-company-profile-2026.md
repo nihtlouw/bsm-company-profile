@@ -1,5 +1,7 @@
 # Tahap 1 — Analisis Company Profile PT Berjaya Sukses Makmur
 
+> **Arsip Tahap 1.** Status “belum membuat desain/mengubah website” pada laporan ini menggambarkan tahap analisis saat ditulis. Implementasi arah A dimulai kemudian; lihat [laporan media](./tahap-3-media-before-after-2026.md) dan [QA/deploy](./tahap-4-5-qa-deploy-2026.md). Temuan sumber tetap digunakan, tanpa menganggap izin foto atau sertifikat telah diverifikasi.
+
 **Status:** teks PPTX, tabel pengalaman, dan inventaris gambar telah dianalisis; **transkripsi lengkap tabel pada scan lampiran NIB dan detail kecil sertifikat belum dapat dipastikan karena resolusi sumber**, sehingga Tahap 1 masih bersyarat untuk bagian legal tersebut. Verifikasi dokumen, hak pakai aset, dan kontak tetap diperlukan sebelum publikasi. **Belum** membuat desain, mengubah website, memproses foto, atau melakukan seeding database.
 
 | Aspek sumber | Temuan |

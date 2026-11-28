@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Download, MessageCircle, Phone } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { COMPANY, PROFILE_FILENAME, PROFILE_PDF } from "@/lib/site-data";
+import { cn, waLink } from "@/lib/utils";
 
 export function CtaBand({
   title,
@@ -19,7 +20,9 @@ export function CtaBand({
         <div className="max-w-xl">
           <span className="h-[2px] w-8 bg-brand" />
           <h2 className="display mt-4 text-[clamp(1.5rem,2.6vw,2.1rem)] text-paper">{title}</h2>
-          {note ? <p className="mt-2.5 text-sm leading-relaxed text-on-navy-muted">{note}</p> : null}
+          {note ? (
+            <p className="mt-2.5 text-sm leading-relaxed text-on-navy-muted">{note}</p>
+          ) : null}
         </div>
         <div className="flex flex-wrap gap-3">{children}</div>
       </div>
@@ -36,7 +39,11 @@ export function StickyCta() {
       const contactVisible = contact
         ? contact.getBoundingClientRect().top < window.innerHeight - 80
         : false;
-      setShow(window.scrollY > 420 && !contactVisible);
+      const footer = document.querySelector("footer");
+      const footerVisible = footer
+        ? footer.getBoundingClientRect().top < window.innerHeight - 80
+        : false;
+      setShow(window.scrollY > 420 && !contactVisible && !footerVisible);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -54,19 +61,23 @@ export function StickyCta() {
         <Button asChild size="sm" className="flex-1">
           <Link to="/kampanye-instalasi-listrik">
             <MessageCircle className="size-4" />
-            Survey
+            Brief
           </Link>
         </Button>
         <Button asChild size="sm" variant="outline-light" className="flex-1">
-          <a href="/company-profile-public-safe-2025.pdf" download>
+          <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
             <Download className="size-4" />
             Profil
           </a>
         </Button>
         <Button asChild size="sm" variant="wa" className="flex-1">
-          <a href="#contact">
+          <a
+            href={waLink("Halo BSM, saya ingin membahas kebutuhan pekerjaan.", COMPANY.waNumber)}
+            target="_blank"
+            rel="noreferrer"
+          >
             <ArrowRight className="size-4" />
-            Brief
+            WhatsApp
           </a>
         </Button>
       </div>
@@ -74,7 +85,7 @@ export function StickyCta() {
   );
 }
 
-export function InlineCta({ label = "Minta survey lokasi" }: { label?: string }) {
+export function InlineCta({ label = "Siapkan brief" }: { label?: string }) {
   return (
     <Button asChild>
       <Link to="/kampanye-instalasi-listrik">

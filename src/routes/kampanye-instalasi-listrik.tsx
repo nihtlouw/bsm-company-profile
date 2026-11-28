@@ -15,12 +15,12 @@ export const Route = createFileRoute("/kampanye-instalasi-listrik")({
   head: () => ({
     meta: [
       {
-        title: "Survey instalasi listrik gratis — PT Berjaya Sukses Makmur",
+        title: "Diskusi Instalasi Listrik & Penawaran | PT Berjaya Sukses Makmur",
       },
       {
         name: "description",
         content:
-          "Minta survey lokasi gratis untuk instalasi listrik rumah sakit, pabrik, atau gedung komersial. Palembang & Karawang, respon 1×24 jam.",
+          "Siapkan brief instalasi listrik dan lanjutkan lewat WhatsApp. Lingkup, jadwal, dan kebutuhan peninjauan lokasi dibahas langsung bersama PT Berjaya Sukses Makmur.",
       },
       { name: "author", content: COMPANY.name },
     ],
@@ -31,6 +31,12 @@ function CampaignRoute() {
   const [waHref, setWaHref] = useState(CAMPAIGN_WA);
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-modal focus:bg-brand focus:px-3 focus:py-2 focus:text-paper"
+      >
+        Lewati ke konten
+      </a>
       <CampaignHeader />
       <CampaignPage waHref={waHref} setWaHref={setWaHref} />
       <SiteFooter />

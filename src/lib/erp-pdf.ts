@@ -59,7 +59,7 @@ function footer(doc: jsPDF, page = 1, total = 1) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7.5);
   doc.setTextColor(...MUTED);
-  doc.text(`${COMPANY.short}  ·  ${COMPANY.email}`, 14, 289);
+  doc.text(`${COMPANY.short}  ·  WA ${COMPANY.waDisplay}`, 14, 289);
   doc.setTextColor(...NAVY);
   doc.setFont("helvetica", "bold");
   doc.text(`${page} / ${total}`, 196, 289, { align: "right" });
@@ -166,7 +166,7 @@ export async function downloadQuotePdf(quote: ErpQuote, client: ErpClient | unde
     "Harga belum termasuk PPN kecuali disebutkan.",
     "Pekerjaan mengacu PUIL/SNI, termasuk FAT dan commissioning sesuai lingkup.",
     "Penawaran ini dapat berubah setelah survey lapangan.",
-    `Konfirmasi ke ${COMPANY.email} atau ${COMPANY.phoneDisplay}.`,
+    `Konfirmasi ke WhatsApp ${COMPANY.waDisplay} atau telepon ${COMPANY.phoneDisplay}.`,
   ];
   notes.forEach((line, i) => {
     doc.text(`- ${line}`, 14, y + 6 + i * 5);
@@ -211,7 +211,10 @@ export async function downloadScurvePdf(project: ErpProject, client: ErpClient |
     ["SPI", spi != null ? String(spi) : "—"],
     ["Aktual / rencana", `${last?.actual ?? 0}% / ${last?.planned ?? 0}%`],
     ["Sisa", `${remainingPct(project.weeks)}%`],
-    ["Kecepatan", velocityOf(project.weeks) != null ? `${velocityOf(project.weeks)} pt/minggu` : "—"],
+    [
+      "Kecepatan",
+      velocityOf(project.weeks) != null ? `${velocityOf(project.weeks)} pt/minggu` : "—",
+    ],
     [
       "Ramalan selesai",
       finish == null

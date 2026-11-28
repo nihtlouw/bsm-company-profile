@@ -12,11 +12,9 @@ export function orgJsonLd() {
     logo: `${ORIGIN}/logo-bsm.png`,
     image: `${ORIGIN}/og.jpg`,
     foundingDate: String(COMPANY.founded),
-    email: COMPANY.email,
     telephone: `+${COMPANY.phoneNumber}`,
     description:
-      "Kontraktor elektrikal untuk rumah sakit, pabrik, dan gedung komersial. Instalasi listrik, panel distribusi, grounding, dan commissioning.",
-    areaServed: ["Palembang", "Karawang", "Indonesia"],
+      "General contractor & supplier. Profil BSM bersampul 2026 menyebut pekerjaan elektrikal, peralatan distribusi, serta fokus pada elektrikal dan sipil.",
     address: OFFICES.map((o) => ({
       "@type": "PostalAddress",
       addressLocality: o.city,
@@ -51,7 +49,6 @@ export function serviceJsonLd(title: string, description: string, slug: string) 
       "@type": "GeneralContractor",
       name: COMPANY.name,
     },
-    areaServed: "ID",
     serviceType: "Electrical installation",
   };
 }
@@ -89,20 +86,17 @@ export function projectJsonLd(p: {
   id: string;
   title: string;
   subtitle: string;
-  year: number;
-  location: string;
   result: string;
+  year?: number;
+  location?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: `${p.title} — ${p.subtitle}`,
     description: p.result,
-    dateCreated: String(p.year),
-    locationCreated: {
-      "@type": "Place",
-      name: p.location,
-    },
+    ...(p.year ? { dateCreated: String(p.year) } : {}),
+    ...(p.location ? { locationCreated: { "@type": "Place", name: p.location } } : {}),
     url: `${ORIGIN}/proyek/${p.id}`,
     creator: {
       "@type": "GeneralContractor",
