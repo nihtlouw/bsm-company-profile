@@ -179,7 +179,9 @@ Slide 6 juga memuat frasa **“Penggunaan Alat Teknologi Industri 4.5, Cepat, Ta
 | Email kantor pusat | **ptbsm.inc@gmail.com**. | Slide 5, 7, 45 dan scan e-CHSEMS. |
 | Email kantor cabang | **ptbsmjakarta.inc@gmail.com**. | Slide 5, 45. Alamat email memakai kata `jakarta` meskipun alamat fisik cabang di Karawang; **bukan alasan mengubah email**. |
 | Nomor telepon pada scan sertifikat | Scan e-CHSEMS menampilkan **62711812429** (kemungkinan telepon kantor). | Slide 15; **bukan** nomor kontak publik utama sampai diverifikasi. |
-| WhatsApp, situs resmi, sosial media, tautan Google Maps, jam kerja | **[PERLU DILENGKAPI USER]**. | Nomor “Handphone” tidak otomatis disetujui sebagai WhatsApp; tidak ada URL akun/pin peta terverifikasi pada PPTX. |
+| WhatsApp, situs resmi, sosial media, tautan Google Maps, jam kerja | **Tidak tercantum dalam PPTX**. | Nomor “Handphone” tidak otomatis disetujui sebagai WhatsApp; tidak ada URL akun/pin peta terverifikasi pada PPTX. Lihat konfirmasi susulan di bawah. |
+
+> **Pembaruan susulan, 28 November 2026:** pengguna mengonfirmasi **nomor WhatsApp `6281212659303`**. Ini adalah keputusan pengguna di luar berkas sumber, **bukan** pilihan atas dua nomor telepon cabang yang bertentangan. URL website, sosial media, pin peta, dan jam kerja masih **[PERLU DILENGKAPI USER]**.
 
 ## 6. Daftar foto dokumentasi dan kategori
 
@@ -201,7 +203,7 @@ Slide 6 juga memuat frasa **“Penggunaan Alat Teknologi Industri 4.5, Cepat, Ta
 
 | Prioritas | Pertanyaan / data yang belum aman | Alasan |
 |---|---|---|
-| **Kritis** | Nomor cabang yang benar: **0856-9729-5500** (slide 5) atau **0856-9629-5500** (slide 45)? Nomor mana yang aktif untuk WhatsApp? | Dua nilai berbeda di satu berkas; salah nomor akan membuat kontak gagal. |
+| **Kritis** | Nomor telepon cabang yang benar: **0856-9729-5500** (slide 5) atau **0856-9629-5500** (slide 45)? WhatsApp **sudah** dikonfirmasi terpisah sebagai `6281212659303`. | Dua nilai telepon cabang berbeda di satu berkas; jangan menganggap WhatsApp sama dengan telepon cabang. |
 | **Kritis** | Apakah email `ptbsm.inc@gmail.com` dan `ptbsmjakarta.inc@gmail.com` masih aktif? | Brosur 2025 turunan di repo mencantumkan alamat lain; jangan menggantinya tanpa persetujuan. |
 | **Kritis** | Dokumen asli/scan resolusi lebih baik untuk AHU, lampiran NIB–KBLI, ISO, SIUJPTL/IUJPTL dan verifikasi sertifikat e-CHSEMS. | Angka AHU janggal; scan kecil; masa berlaku dan keaslian tidak dapat dipastikan dari slide. |
 | **Kritis** | Izin penayangan logo klien/mitra, foto pekerja, dan foto produk dengan merek pihak ketiga. | Materi sumber tidak membuktikan hak publikasi website. |
