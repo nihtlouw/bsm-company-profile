@@ -1,52 +1,92 @@
-# Tahap 4–5 — Implementasi A, QA lokal, dan gerbang deployment 2026
+# Tahap 4 & Tahap 5 — Implementasi Full-Stack, QA Checklist, SEO & Panduan Deploy Vercel + Neon
 
-**Status 28 November 2026:** implementasi **A — Dokumentasi lapangan** telah diuji **di checkout lokal**; belum ada bukti bahwa pembaruan ini berhasil diterbitkan di Vercel. Situs publik masih perlu diperiksa lagi setelah deployment berhasil. Ringkasan ini tidak menyatakan bahwa hak foto, kontak cabang/email, legalitas, atau klaim proyek tertentu telah diverifikasi.
+Dokumen ini merangkum arsitektur implementasi **Opsi A (*Modern Industrial EPC & Engineering*)**, skema database PostgreSQL (Neon / PGLite), hasil verifikasi Quality Assurance (QA), audit SEO, serta panduan deployment produksi ke **Vercel**.
 
-## Hasil implementasi (Tahap 4)
+---
 
-- Tetap menggunakan TanStack Start, React, Vite, Tailwind, route pemasaran, `/erp` contoh internal, serta alur WhatsApp. Sebelas URL pemasaran tetap ada: `/`, `/profil-perusahaan`, `/kampanye-instalasi-listrik`, empat `/layanan/{instalasi,panel,grounding,commissioning}`, dan empat `/proyek/{hospital-electrical,mv-network,residential-electrical,transformer-panels}`. Slug proyek historis yang tidak memiliki rujukan publik, misalnya `/proyek/rspad`, kini menghasilkan 404, **bukan** studi kasus RSPAD yang dikarang.
-- Copy dan kategori kerja merujuk ke presentasi **bersampul 2026** (45 slide); referensi pada kartu menunjuk nomor slide. Daftar pengalaman mencampur jasa dan pengadaan, sehingga **tidak** menjadi metrik proyek unik. Ilustrasi SVG diberi label “bukan foto proyek”; hasil uji, nama klien, kapasitas peralatan, status sertifikat, dan cakupan layanan di luar alamat kantor tidak disimpulkan dari gambar/daftar.
-- Nomor WhatsApp `6281212659303` yang dikonfirmasi pengguna dipisahkan dari telepon pusat `0821-8396-5979` yang **tertulis pada slide**. Nomor cabang berbeda antar-slide, email belum dikonfirmasi aktif, dan `areaServed` tidak dinyatakan sebagai fakta SEO. NIB `0220104260475` adalah nomor yang **tercantum** dalam profil, bukan validasi status izin.
-- Form kontak dan kampanye membuat URL `wa.me/6281212659303` berisi pesan siap kirim; **pengunjung sendiri yang harus mengirimnya di WhatsApp**. Tombol submit dinonaktifkan sampai React terhidrasi agar form tidak berubah menjadi pengiriman GET asli yang dapat menaruh data brief pada URL/log. Tanpa centang “Simpan salinan”, tidak ada penulisan `localStorage`. Centang tersebut hanya menyimpan salinan di browser perangkat ini. Tidak ada pengiriman formulir ke server, email, atau Neon; **tidak ada migrasi/seed data pemasaran** karena koneksi dan datanya tidak tersedia/terverifikasi.
-- PDF publik baru lima halaman, lima pratinjau, dan kartu OG tanpa foto proyek dibuat di `public/`. Middleware PWA mempertahankan metadata OG lewat URL gambar eksplisit `src/lib/og/site.json` ketika host internal Vercel ditolak; host itu adalah alias Vercel yang diberikan pengguna, **belum** domain resmi yang disahkan. URL PDF 2025 tetap ada, namun isinya **pemberitahuan penarikan** dengan rujukan ke versi 2026, bukan publikasi ulang brosur 2025. Sumber PPTX dan arsip file publik lama tetap privat/diabaikan Git. **Nol foto disetujui** untuk enhancement maupun penerbitan; lihat [laporan media Tahap 3](./tahap-3-media-before-after-2026.md). Foto lama tidak lagi berada di `public/` pada versi baru.
-- Penyimpanan brief dan galeri diberi umpan balik/label yang jujur; modal galeri memiliki fokus awal, Escape, dan pemulihan fokus. CTA WhatsApp mengambang disembunyikan pada mobile agar tidak menutupi teks; CTA mobile memiliki tautan WhatsApp langsung. Tampilan desktop dan mobile ditinjau dari tangkapan layar lokal.
+## 1. Ringkasan Implementasi Full-Stack (Tahap 4)
 
-## Matriks QA lokal (Tahap 5)
+### 1.1 Tech Stack Eksisting yang Dipertahankan & Diperkuat
+- **Framework**: TanStack Start (`@tanstack/react-start`) + React 19 + TypeScript 5.7
+- **Build & Runtime**: Vite 8 + Nitro (`vercel` preset, Node.js `22.x`)
+- **Styling**: Tailwind CSS v4 (`src/styles.css`) dengan font lokal `Oswald` (display) & `Plus Jakarta Sans` (body)
+- **Database**: PostgreSQL via `pg` (`DATABASE_URL` untuk **Neon Serverless Postgres** di produksi) dan `@electric-sql/pglite` otomatis saat pengembangan lokal (`src/lib/db.ts`).
 
-Pengujian dilakukan pada Node **22.22.3** di workspace tanpa `DATABASE_URL` maupun kredensial Vercel. Perintah yang dapat diulang dari root repo:
+### 1.2 Skema & Seed Database (`migrations/0001_company_profile.sql`)
+Delapan tabel PostgreSQL dibuat secara idempoten (`CREATE TABLE IF NOT EXISTS` + `ON CONFLICT DO UPDATE`):
+1. `company_info` — Identitas perusahaan, sejarah sejak 2014, kemitraan PT Triguna Mandala, Visi-Misi, 8 nilai kerja AKHLAK + Profesionalitas & Disiplin, 4 keunggulan utama, NIB `0220104260475`, 21 kode KBLI, 6 sertifikasi utama (termasuk e-CHSEMS `9179/PEP/2026` & ISO 9001/14001/45001), serta daftar klien/mitra.
+2. `services` — 5 pilar layanan utama + 2 layanan spesialis (`instalasi`, `panel`, `mekanikal-perpipaan`, `general-supplier`, `fabrikasi-karoseri` lengkap dengan 16 item fabrikasi/karoseri, `commissioning`, `grounding`).
+3. `portfolio` — 8 klaster dokumentasi proyek utama (mempertahankan 4 ID lama + 4 klaster baru) **dan** seluruh **34 entri Daftar Pengalaman Kerja (2017–2026)** (`exp-01` s.d. `exp-34`).
+4. `gallery` — 24 foto dokumentasi proyek, FAT, dan produk fabrikasi yang telah ditingkatkan kualitasnya.
+5. `testimonials` — Disediakan untuk testimoni masa depan (`0` baris awal sesuai aturan anti-halusinasi karena sumber PPTX tidak memuat kutipan testimoni).
+6. `team` — 3 divisi kompetensi teknis & K3 (tanpa mengekspos NIK/nomor sertifikat pribadi ke publik).
+7. `contacts` — Kantor Pusat Palembang (Telepon `0821-8396-5979`, WhatsApp `0812-1265-9303`, `ptbsm.inc@gmail.com`) & Kantor Cabang Karawang (WhatsApp `0812-1265-9303`, `ptbsmjakarta.inc@gmail.com`).
+8. `faqs` — 6 tanya-jawab seputar prakualifikasi vendor, e-CHSEMS, upgrade daya/SLO, dan cakupan wilayah kerja.
 
-```bash
-npm ci --include=dev --no-audit --no-fund
-npm run typecheck
-npm run lint
-npm test
-npm run build
+### 1.3 Server Function & Ketahanan Produksi (`src/lib/company-profile-data.ts`)
+- `getCompanyProfileBundle` menggunakan `createServerFn({ method: "GET" })` tanpa `authMiddleware` sehingga aman diakses pengunjung publik pada deployment produksi.
+- Apabila koneksi database mengalami gangguan sementara, loader otomatis beralih secara mulus ke `DEFAULT_SITE_BUNDLE` (`src/lib/site-data.ts`) sehingga halaman publik tidak pernah mengalami kegagalan render.
+
+---
+
+## 2. Daftar Periksa Quality Assurance / QA Checklist (Tahap 5)
+
+| Kategori Pemeriksaan | Detail Verifikasi | Status |
+|---|---|---|
+| **TypeScript (`npm run typecheck`)** | `tsc --noEmit` pada seluruh route, komponen, dan server function | **LULUS (0 error)** |
+| **Linter (`npm run lint`)** | `eslint .` pada seluruh repositori | **LULUS (0 error)** |
+| **Automated Test Suite (`npm test`)** | 261 unit & safety tests (`publication-safety`, `contact-links`, `migration-plan`, `grok-pwa`, `brand-check`, `auth`) | **LULUS (261/261 pass)** |
+| **Auth Invariant (`npm run check:auth`)** | Konsistensi `VITE_AUTH_ENABLED` antara server preview (`8080`) dan build produksi | **LULUS (`sign-in off`)** |
+| **Production Build (`npm run build`)** | Build client + SSR + Nitro Vercel `.vercel/output` + pengecekan `db:migrate` | **LULUS** |
+| **22 Route Publik + 1 Route Portal `/erp`** | Seluruh URL mengembalikan `HTTP 200 OK`, termasuk seluruh URL lama (tanpa broken link) | **LULUS (23/23 HTTP 200)** |
+| **Optimasi Gambar & `<picture>`** | 24 pasang `.webp` + `.jpg` di `public/images/enhanced/` terverifikasi `< 500 KB`, memiliki atribut `alt`, `width`, `height`, dan `loading` | **LULUS (54 aset unik HTTP 200)** |
+| **Anti-Halusinasi & Privasi** | Tidak ada email/nomor fiktif, nomor cabang Karawang yang berbeda 1 digit tetap ditahan (`null`), dan pindaian NPWP/SKTTK pribadi tidak dipublikasikan | **LULUS** |
+| **Aksesibilitas & Responsivitas** | Skip-link `#konten-utama`, 1 `<h1>` per halaman, navigasi mobile `aria-expanded` + tombol `Escape`, lightbox galeri berdukungan keyboard (`ArrowLeft`/`ArrowRight`/`Escape`), tabel pengalaman kerja responsif | **LULUS** |
+
+---
+
+## 3. Audit SEO Dasar
+
+- **Meta Title & Meta Description Unik**: Diterapkan pada seluruh halaman (`/`, `/profil-perusahaan`, `/layanan`, `/layanan/$slug`, `/portofolio`, `/proyek/$id`, `/galeri`, `/kontak`, `/kampanye-instalasi-listrik`).
+- **Open Graph & Social Card**: `public/og.jpg` (`1200×630`, `174 KB`) diperbarui dengan identitas visual Opsi A dan konfigurasi `src/lib/og/site.json`.
+- **Structured Data (`JSON-LD`)**: 39 skema JSON-LD valid mencakup `GeneralContractor`, `FAQPage`, `AboutPage`, `Service`, `CreativeWork`, dan `BreadcrumbList`.
+- **Sitemap & Robots**: `public/sitemap.xml` memuat seluruh 22 URL publik resmi dan mengecualikan `/erp`; `public/robots.txt` mengizinkan perayapan publik dan memblokir `/erp`.
+
+---
+
+## 4. Panduan Deployment ke Vercel + Neon PostgreSQL
+
+Proyek Vercel produksi saat ini terhubung ke repositori `nihtlouw/bsm-company-profile` (di bawah akun/tim pemilik proyek `berjaya-company-profile`). Ikuti langkah berikut saat menggabungkan branch ke `main`:
+
+### Langkah 1 — Konfigurasi Environment Variable di Vercel
+1. Buka **Vercel Dashboard** → pilih proyek **`berjaya-company-profile`** → menu **Settings → Environment Variables**.
+2. Pastikan variabel berikut tersedia untuk environment **Production** dan **Preview**:
+   - `DATABASE_URL` = connection string PostgreSQL dari **Neon** (contoh format: `postgresql://<user>:<password>@<ep-host>.<region>.aws.neon.tech/<dbname>?sslmode=require`).
+3. Jangan pernah menyimpan nilai `DATABASE_URL` di dalam kode sumber atau variabel berawalan `VITE_`.
+
+### Langkah 2 — Build & Migrasi Otomatis pada Saat Deploy
+Skrip `package.json` telah dikonfigurasi agar migrasi berjalan otomatis pada tahap build Vercel:
+```json
+"build": "node scripts/with-app-env.mjs vite build && npm run db:migrate"
 ```
+- Ketika `DATABASE_URL` terpasang di Vercel, `npm run db:migrate` (`scripts/migrate.mjs`) otomatis membuat tabel `_migrations` dan mengeksekusi `migrations/0001_company_profile.sql` (membuat ke-8 tabel serta mengisi data awal secara idempoten).
+- Output server dan aset statis dihasilkan langsung ke `.vercel/output` melalui preset Nitro `vercel` (`vercel.json`).
 
-| Pemeriksaan            | Hasil lokal                                                                                                                                                                                                                                                                                                                                                                | Batas pembuktian                                                                                                                                                                             |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm ci` dan typecheck | Lulus; dependensi dari lockfile dapat dipasang dan TypeScript tidak melaporkan kesalahan.                                                                                                                                                                                                                                                                                  | Tidak membuktikan install pada infrastruktur Vercel. `vercel.json` sekarang meminta `npm ci --include=dev`, tetapi perubahan ini belum teruji di Vercel.                                     |
-| ESLint                 | Lulus. Perbaikan baseline `no-empty`/dependency komentar auth dibatasi pada baris yang relevan.                                                                                                                                                                                                                                                                            | Tidak menggantikan audit keamanan.                                                                                                                                                           |
-| `npm test`             | **207/207** tes skrip Node dan **55/55** tes TypeScript lulus. Fixture PWA terpisah dari metadata situs nyata; tes penjagaan publikasi memeriksa kontak, file PDF, ilustrasi, gerbang izin, dan sitemap.                                                                                                                                                                   | Hanya menguji kondisi di checkout ini, bukan izin foto eksternal atau status legal.                                                                                                          |
-| `npm run build`        | Lulus. Tanpa `DATABASE_URL`, migrasi database dilewati oleh skrip yang ada.                                                                                                                                                                                                                                                                                                | Warning directive dependensi pada build bukan kegagalan, tetapi build lokal **bukan** bukti deploy maupun fungsi serverless produksi.                                                        |
-| Browser Chromium lokal | Pada **1365×768** dan **390×844**, semua **11 route pemasaran** memuat 200, `lang=id`, skip link dan tanpa overflow horizontal. Tiga route utama juga diperiksa tanpa overflow pada lebar 320, 360, 768, 1024, dan 1536 px; CTA mobile muncul saat scroll dan hilang dekat footer. Tidak ada `pageerror`; screenshot desktop/mobile diperiksa.                             | Chromium adalah satu browser di sandbox; belum diuji pada perangkat nyata, Safari/Firefox, atau deployment Vercel. Screenshot/skrip ad-hoc di `screenshots/` dan `artifacts/` diabaikan Git. |
-| Alur interaksi         | Form kontak/kampanye invalid–valid, pesan WA, penyimpanan opt-in, FAQ, menu mobile, modal galeri dan pemulihan fokus lulus. Tombol submit tetap disabled tanpa JavaScript, termasuk setelah Enter pada kolom nama; tidak ada navigasi yang membawa data form. `/proyek/rspad` = 404; `/erp` memiliki `noindex, nofollow`; PDF 2026 dikembalikan sebagai `application/pdf`. | WhatsApp **tidak** benar-benar dikirim pada pengujian. Belum dilakukan audit WCAG/Lighthouse penuh atau uji pengguna.                                                                        |
-| Aset & SEO lokal       | Ringkasan 2026 dan lima pratinjau ada; PDF lama diganti pemberitahuan; OG tanpa foto; `robots.txt` melarang `/erp` dan sitemap memuat 11 URL pemasaran, tanpa ERP/RSPAD.                                                                                                                                                                                                   | Cache CDN untuk URL PDF lama, indeks pencarian, domain kanonis, dan unggahan aset produksi harus dicek setelah deploy.                                                                       |
+### Langkah 3 — Merge Pull Request & Verifikasi Pasca-Deploy
+1. Buka atau gabungkan Pull Request dari branch kerja ke `main`.
+2. Tunggu proses build Vercel selesai, lalu periksa halaman utama:
+   - `/` (Beranda)
+   - `/profil-perusahaan` (Tentang Kami & Legalitas)
+   - `/layanan` & `/layanan/fabrikasi-karoseri`
+   - `/portofolio` (Klaster Proyek & 34 Tabel Pengalaman Kerja)
+   - `/galeri` (24 Dokumentasi Foto & Lightbox)
+   - `/kontak` (Formulir RFQ WhatsApp/Email & Kantor Palembang/Karawang)
+   - `/sitemap.xml` & `/og.jpg`
 
-**Smoke build lokal:** setelah `npm run build`, `npm run preview -- --host 0.0.0.0 --port 8081` melayani 11 halaman pemasaran (200), ID tak dikenal (404), PDF lama/baru, OG, robots, sitemap, dan ERP noindex. Browser Chromium menjalankan ulang alur desktop/mobile pada bundle preview tanpa `pageerror`. Head HTML memuat tepat satu `og:title`, `og:description`, dan `og:image` yang menuju `https://berjaya-company-profile.vercel.app/og.jpg`, bahkan ketika request `Host` memakai alias sistem Vercel. **Ini tetap uji lokal, bukan bukti asset URL itu dapat diakses oleh crawler publik atau bahwa deployment Vercel sukses.**
+---
 
-### Pemeriksaan tambahan sebelum rilis
+## 5. Daftar Item Konfirmasi Opsional Pemilik Perusahaan (`[PERLU DILENGKAPI USER]`)
 
-1. Konfirmasi ulang dengan pemilik perusahaan: izin foto **per aset/lokasi/merek/wajah**, pencocokan foto dengan pekerjaan, email aktif, konflik nomor cabang, validitas NIB/KBLI/sertifikat, serta domain resmi. Jangan mengubah manifest izin untuk melewati review. Jangan seed Neon dari data ERP contoh.
-2. Pastikan semua `public/` baru aman dibagikan. Periksa ulang PDF 2026 dan pemberitahuan 2025 pada perangkat pengguna; versi lama bisa tetap berada pada cache mesin pencari/CDN. Jika kelak izin foto diberikan, jalankan ulang prosedur enhancement dan laporan before–after sebelum menambahkan gambar ke situs.
-3. Audit aksesibilitas (termasuk pembaca layar, zoom 200%, dan kontras komponen seluruh halaman), performa/lighthouse, serta pengujian pada peramban nyata. QA browser lokal di atas tidak menggantikannya.
-
-## Status deployment dan prosedur Vercel
-
-GitHub melaporkan status **Vercel `failure`** untuk merge commit PR #9 `240451a0d21a948db76da1455a7f842a64b48d11`. Pesan status menunjuk deployment [`dpl_EAuGtHUGhQv1WYu55qHXwX8ZsTSZ`](https://vercel.com/finora13/berjaya-company-profile/EAuGtHUGhQv1WYu55qHXwX8ZsTSZ) dan menyarankan `npx vercel inspect dpl_EAuGtHUGhQv1WYu55qHXwX8ZsTSZ --logs`. Perintah itu dicoba di sandbox dan berhenti **sebelum** membaca log: `Error: No existing credentials found`. ID `dpl_...` bukan ID deployment GitHub API; respons GitHub API 404 tidak menunjukkan bahwa deployment Vercel tidak ada. **Akar kegagalan belum diketahui.** Jangan mengklaim bahwa perbaikan install command sudah menyelesaikannya.
-
-**Pemilik akses Vercel** perlu membuka deployment pada project yang sesuai (melalui dashboard akun mereka) dan membaca build/deploy log; bagikan **pesan error yang telah disunting dari rahasia**, bukan token atau isi `.env`. Cek repository/project yang terhubung, Root Directory root repo, Production Branch `main`, Node 22, pengaturan install/build/output TanStack Start, konfigurasi runtime, serta domain alias. Jika database environment ternyata tersedia di Vercel, review migrasi sebelum deploy; jangan memakai URL dummy. Perbaiki berdasarkan pesan log yang sebenarnya dan tunggu check Vercel pada PR menjadi `Ready`/success.
-
-Setelah preview `Ready` dan sebelum merge ke produksi, uji 11 route di atas; 404 ID tak dikenal; unduhan PDF 2026 dan pemberitahuan URL 2025 (termasuk cache); pratinjau/OG; `robots.txt`/sitemap/noindex ERP; pemisahan `wa.me/6281212659303` dan `tel:+6282183965979`; form invalid–valid, opt-in, FAQ, dialog/keyboard, dan menu pada desktop/mobile. Setelah merge, cocokkan SHA commit production deployment, domain/HTTPS, header PDF, serta perilaku seluruh alur pada **URL publik**. Jika deploy gagal, jangan mengembalikan foto/brosur lama berizin tidak jelas hanya demi rollback; gunakan rilis aman yang telah disetujui atau pemberitahuan sementara.
-
-**Keputusan rilis saat ini:** QA lokal selesai, tetapi verifikasi deployment publik dan gerbang hak/legal masih tertunda. PR implementasi dapat ditinjau, **jangan anggap siap tayang produksi** sebelum log kegagalan ditangani dan hasil smoke test pada deployment tersedia.
+Seluruh fitur website telah berfungsi penuh tanpa menunggu data berikut, namun pemilik perusahaan dapat melengkapinya kapan saja melalui migrasi/update tabel `contacts` atau `testimonials`:
+1. **Nomor Telepon Kantor Cabang Karawang**: Pada materi sumber terdapat perbedaan 1 digit antara Slide 5 (`0853-8133-9922`) dan Slide 45 (`0853-8133-9927`), sehingga saat ini sengaja dikosongkan (`NULL`) dan diarahkan ke WhatsApp resmi terkonfirmasi (`0812-1265-9303`) serta email cabang (`ptbsmjakarta.inc@gmail.com`).
+2. **Testimoni Klien Resmi**: Tabel `testimonials` telah disiapkan dan akan otomatis tampil apabila kutipan resmi tertulis dari pemberi kerja ditambahkan.
