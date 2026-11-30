@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MarketingShell } from "@/components/site/inner-page";
 import { ProfilePage } from "@/components/site/profile-page";
+import { getCompanyProfileBundle } from "@/lib/company-profile-data";
+import { JsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd, profileJsonLd } from "@/lib/seo";
 import { COMPANY, SEO } from "@/lib/site-data";
 
 export const Route = createFileRoute("/profil-perusahaan")({
+  loader: () => getCompanyProfileBundle(),
   component: ProfileRoute,
   head: () => ({
     meta: [
@@ -15,9 +18,17 @@ export const Route = createFileRoute("/profil-perusahaan")({
 });
 
 function ProfileRoute() {
+  const bundle = Route.useLoaderData();
   return (
-    <MarketingShell>
-      <ProfilePage />
-    </MarketingShell>
+    <>
+      <JsonLd data={profileJsonLd()} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Beranda", path: "/" },
+          { name: "Tentang Kami", path: "/profil-perusahaan" },
+        ])}
+      />
+      <ProfilePage bundle={bundle} />
+    </>
   );
 }

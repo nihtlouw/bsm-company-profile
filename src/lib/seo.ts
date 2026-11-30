@@ -11,10 +11,11 @@ export function orgJsonLd() {
     url: ORIGIN,
     logo: `${ORIGIN}/logo-bsm.png`,
     image: `${ORIGIN}/og.jpg`,
-    foundingDate: String(COMPANY.founded),
+    foundingDate: "2014-09-15",
     telephone: `+${COMPANY.phoneNumber}`,
+    email: COMPANY.emailHq,
     description:
-      "General contractor & supplier. Profil BSM bersampul 2026 menyebut pekerjaan elektrikal, peralatan distribusi, serta fokus pada elektrikal dan sipil.",
+      "General Contractor & Supplier sejak 2014 di Palembang & Karawang. Melayani instalasi jaringan listrik 6–20 kV & SLO, panel/trafo, mekanikal perpipaan migas, sistem hydrant, fabrikasi logam, serta pengadaan suku cadang.",
     address: OFFICES.map((o) => ({
       "@type": "PostalAddress",
       addressLocality: o.city,
@@ -48,8 +49,9 @@ export function serviceJsonLd(title: string, description: string, slug: string) 
     provider: {
       "@type": "GeneralContractor",
       name: COMPANY.name,
+      url: ORIGIN,
     },
-    serviceType: "Electrical installation",
+    serviceType: "Industrial Engineering, Electrical, Mechanical & Procurement",
   };
 }
 
@@ -69,11 +71,12 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 export function profileJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Company Profile & Dokumen PT Berjaya Sukses Makmur",
+    "@type": "AboutPage",
+    name: "Profil Perusahaan, Visi Misi & Legalitas PT Berjaya Sukses Makmur",
     url: `${ORIGIN}/profil-perusahaan`,
     inLanguage: "id",
-    about: "Company profile, dokumentasi pekerjaan elektrikal, dan ringkasan dokumen perusahaan",
+    about:
+      "Profil resmi PT Berjaya Sukses Makmur, NIB 0220104260475, 21 KBLI, sertifikasi ISO 9001/14001/45001, dan e-CHSEMS PT Pertamina EP.",
     author: {
       "@type": "GeneralContractor",
       name: COMPANY.name,
