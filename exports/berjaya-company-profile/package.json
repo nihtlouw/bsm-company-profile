@@ -1,0 +1,13 @@
+{
+  "name": "berjaya-company-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix ../.. run dev",
+    "build": "sh ./vercel-build.sh",
+    "preview": "npm --prefix ../.. run preview"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

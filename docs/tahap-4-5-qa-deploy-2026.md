@@ -71,6 +71,7 @@ Skrip `package.json` telah dikonfigurasi agar migrasi berjalan otomatis pada tah
 ```
 - Ketika `DATABASE_URL` terpasang di Vercel, `npm run db:migrate` (`scripts/migrate.mjs`) otomatis membuat tabel `_migrations` dan mengeksekusi `migrations/0001_company_profile.sql` (membuat ke-8 tabel serta mengisi data awal secara idempoten).
 - Output server dan aset statis dihasilkan langsung ke `.vercel/output` melalui preset Nitro `vercel` (`vercel.json`).
+- **Kompatibilitas `Root Directory` Vercel (`exports/berjaya-company-profile`)**: Proyek Vercel lama memiliki pengaturan `Root Directory = exports/berjaya-company-profile`. Repositori ini kini menyertakan wrapper kompatibilitas di `exports/berjaya-company-profile/` (`vercel.json`, `package.json`, `vercel-build.sh`) yang mendelegasikan instalasi, build Nitro, dan migrasi database ke root repositori lalu menyalin `.vercel/output` secara utuh sehingga deployment tetap berhasil baik ketika `Root Directory` disetel ke `exports/berjaya-company-profile` maupun dikosongkan (`./`). Untuk membersihkan badge peringatan *Node.js Version Override* di dashboard Vercel secara opsional, buka **Project Settings → Build and Deployment** lalu kosongkan **Root Directory** dan pilih **Node.js Version `22.x`**.
 
 ### Langkah 3 — Merge Pull Request & Verifikasi Pasca-Deploy
 1. Buka atau gabungkan Pull Request dari branch kerja ke `main`.

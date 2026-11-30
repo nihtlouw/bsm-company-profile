@@ -10,9 +10,12 @@ build/
 .nitro/
 .tanstack/
 
-# local artifacts & exports (regenerate, do not track)
+# local artifacts & exports (regenerate, do not track — except Vercel rootDirectory shim)
 artifacts/
-exports/
+exports/*
+!exports/berjaya-company-profile/
+exports/berjaya-company-profile/.vercel/
+exports/berjaya-company-profile/node_modules/
 screenshots/
 *.zip
 

@@ -1,0 +1,5 @@
+{
+  "installCommand": "npm --prefix ../.. ci --include=dev --no-audit --no-fund",
+  "framework": null,
+  "buildCommand": "sh ./vercel-build.sh"
+}
