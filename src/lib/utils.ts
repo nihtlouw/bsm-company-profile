@@ -9,6 +9,10 @@ export function waLink(text: string, number: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
+export function mailtoLink(email: string, subject: string, body: string) {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function formatIdr(value: number) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",

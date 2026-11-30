@@ -1,10 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, Check, Download } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, MessageCircle } from "lucide-react";
 import { CtaBand } from "@/components/site/cta";
+import { EnhancedPicture } from "@/components/site/enhanced-picture";
 import { MarketingShell, PageHero } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
+import { getCompanyProfileBundle } from "@/lib/company-profile-data";
 import { JsonLd } from "@/lib/json-ld";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, projectJsonLd } from "@/lib/seo";
 import {
   CATEGORY_LABEL,
   COMPANY,
@@ -15,20 +17,27 @@ import {
 } from "@/lib/site-data";
 
 export const Route = createFileRoute("/proyek/$id")({
-  loader: ({ params }) => {
-    if (!PROJECTS.some((project) => project.id === params.id)) throw notFound();
+  loader: async ({ params }) => {
+    const bundle = await getCompanyProfileBundle();
+    const project = bundle.clusters.find((c) => c.id === params.id);
+    if (!project) throw notFound();
+    const related = bundle.clusters.filter((c) => c.id !== params.id).slice(0, 3);
+    return { project, related };
   },
   notFoundComponent: () => (
     <MarketingShell>
-      <main id="main" className="mx-auto max-w-6xl px-5 py-20 md:px-8">
-        <h1 className="display text-3xl">Pekerjaan tidak ditemukan</h1>
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+        <h1 className="display text-3xl text-navy">Studi proyek tidak ditemukan</h1>
         <p className="mt-3 text-sm text-muted">
-          Rujukan tersebut tidak tersedia dalam profil publik saat ini.
+          Rujukan pekerjaan tersebut tidak tersedia pada portofolio saat ini.
         </p>
-        <Link to="/" className="link-rule mt-5 inline-flex text-sm text-navy-bright">
-          Kembali ke beranda
+        <Link
+          to="/portofolio"
+          className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline"
+        >
+          Buka seluruh Portofolio & 34 Pengalaman Kerja →
         </Link>
-      </main>
+      </div>
     </MarketingShell>
   ),
   component: ProjectRoute,
@@ -37,13 +46,13 @@ export const Route = createFileRoute("/proyek/$id")({
     return {
       meta: [
         {
-          title: p ? `${p.title} — ${p.subtitle} | ${COMPANY.short}` : COMPANY.name,
+          title: p ? `${p.title} | ${COMPANY.short}` : COMPANY.name,
         },
         {
           name: "description",
           content: p
-            ? `${p.title}: ${p.subtitle}. ${p.solution}`
-            : "Dokumentasi pekerjaan elektrikal PT Berjaya Sukses Makmur.",
+            ? `${p.title} (${p.clientOrLocation}): ${p.subtitle}.`
+            : "Dokumentasi proyek PT Berjaya Sukses Makmur.",
         },
       ],
     };
@@ -51,111 +60,157 @@ export const Route = createFileRoute("/proyek/$id")({
 });
 
 function ProjectRoute() {
-  const { id } = Route.useParams();
-  const p = PROJECTS.find((x) => x.id === id);
-
-  if (!p) {
-    return (
-      <MarketingShell>
-        <main id="main" className="mx-auto max-w-6xl px-5 py-20 md:px-8">
-          <h1 className="display text-3xl">Pekerjaan tidak ditemukan</h1>
-          <Link to="/" className="link-rule mt-5 inline-flex text-sm text-navy-bright">
-            Kembali ke beranda
-          </Link>
-        </main>
-      </MarketingShell>
-    );
-  }
+  const { project: p, related } = Route.useLoaderData();
 
   return (
     <MarketingShell>
-      <main id="main">
-        <JsonLd
-          data={breadcrumbJsonLd([
-            { name: "Beranda", path: "/" },
-            { name: p.title, path: `/proyek/${p.id}` },
-          ])}
-        />
-        <PageHero
-          eyebrow={CATEGORY_LABEL[p.category]}
-          title={p.title}
-          lead={p.background}
-          breadcrumb={{ label: "Beranda" }}
-        />
+      <JsonLd
+        data={projectJsonLd({
+          id: p.id,
+          title: p.title,
+          subtitle: p.subtitle,
+          result: p.result,
+          year: p.year,
+          location: p.clientOrLocation,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Beranda", path: "/" },
+          { name: "Portofolio", path: "/portofolio" },
+          { name: p.title, path: `/proyek/${p.id}` },
+        ])}
+      />
 
-        <section className="bg-page py-14 md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-            <article>
-              <figure>
-                <img
-                  src={p.image}
-                  alt={`Ilustrasi ${p.title.toLowerCase()}, bukan foto proyek`}
-                  width="1200"
-                  height="800"
-                  className="aspect-[4/3] w-full object-cover outline outline-1 -outline-offset-1 outline-line"
+      <PageHero
+        eyebrow={`${CATEGORY_LABEL[p.category]} • ${p.workType}`}
+        title={p.title}
+        lead={p.background}
+        breadcrumb={{ label: "Portofolio", to: "/portofolio" }}
+      />
+
+      <section className="bg-paper py-16 md:py-22">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <article>
+            <figure className="overflow-hidden border border-line bg-navy shadow-card">
+              <div className="aspect-[16/10] overflow-hidden">
+                <EnhancedPicture
+                  webp={p.image}
+                  jpg={p.fallbackImage}
+                  alt={p.title}
+                  width={1920}
+                  height={1080}
+                  priority
                 />
-                <figcaption className="mt-2 text-xs text-muted">
-                  Ilustrasi jenis pekerjaan · bukan foto proyek. Rujukan teks: {p.sourceRef}.
-                </figcaption>
-              </figure>
+              </div>
+              <figcaption className="border-t border-line bg-page-warm px-4 py-3 text-xs text-muted">
+                Dokumentasi Company Profile PT Berjaya Sukses Makmur • Rujukan:{" "}
+                <strong className="font-semibold text-ink">{p.sourceRef}</strong>
+              </figcaption>
+            </figure>
 
-              <h2 className="display mt-9 text-2xl">Apa yang tercantum</h2>
-              <p className="mt-2.5 max-w-[62ch] text-[0.95rem] leading-relaxed text-ink-soft">
-                {p.solution}
-              </p>
+            <h2 className="display mt-9 text-2xl text-navy">Pendekatan Teknis & Eksekusi</h2>
+            <p className="mt-3 max-w-[64ch] text-[0.96rem] leading-relaxed text-ink-soft">
+              {p.solution}
+            </p>
 
-              <h2 className="display mt-8 text-2xl">Catatan</h2>
-              <p className="mt-2.5 max-w-[62ch] text-[0.95rem] leading-relaxed text-muted">
-                {p.result}
-              </p>
-            </article>
+            <h2 className="display mt-8 text-2xl text-navy">Catatan Dokumentasi & Hasil</h2>
+            <p className="mt-3 max-w-[64ch] text-[0.96rem] leading-relaxed text-ink-soft">
+              {p.result}
+            </p>
 
-            <aside className="h-fit border border-line bg-card p-6 lg:sticky lg:top-28">
-              <p className="eyebrow text-brand">{CATEGORY_LABEL[p.category]}</p>
-              <h2 className="display-tight mt-2 text-2xl">{p.title}</h2>
-              <p className="mt-1 text-sm text-muted">{p.subtitle}</p>
-
-              <p className="eyebrow mt-6 text-muted">Lingkup</p>
-              <ul className="mt-2.5 space-y-2 text-sm">
-                {p.scope.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-                    {item}
-                  </li>
+            {/* Related Clusters */}
+            <div className="mt-12 border-t border-line pt-8">
+              <h3 className="text-sm font-extrabold tracking-wider text-navy uppercase">
+                Studi Proyek Lainnya
+              </h3>
+              <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                {related.map((item) => (
+                  <Link
+                    key={item.id}
+                    to="/proyek/$id"
+                    params={{ id: item.id }}
+                    className="group border border-line bg-page p-4 transition-colors hover:border-navy"
+                  >
+                    <p className="text-[0.68rem] font-bold text-brand uppercase">
+                      {CATEGORY_LABEL[item.category]}
+                    </p>
+                    <p className="mt-1 text-xs font-extrabold text-navy group-hover:text-brand">
+                      {item.title}
+                    </p>
+                  </Link>
                 ))}
-              </ul>
+              </div>
+            </div>
+          </article>
 
-              <dl className="mt-6 border-t border-line pt-4 text-sm">
-                <dt className="eyebrow text-muted">Rujukan</dt>
-                <dd className="mt-1 font-semibold text-ink">{p.sourceRef}</dd>
-              </dl>
+          <aside className="h-fit border border-line bg-page p-6 shadow-card lg:sticky lg:top-28">
+            <p className="eyebrow text-brand">{CATEGORY_LABEL[p.category]}</p>
+            <h2 className="display mt-2 text-2xl text-navy">{p.title}</h2>
+            <p className="mt-1.5 text-xs font-semibold text-muted">{p.subtitle}</p>
 
-              <Button asChild className="mt-6" size="block">
-                <Link to="/kampanye-instalasi-listrik">
-                  Diskusikan kebutuhan
+            <dl className="mt-5 grid grid-cols-2 gap-3 border-y border-line py-4 text-xs">
+              <div>
+                <dt className="font-bold text-muted uppercase">Lokasi / Klien</dt>
+                <dd className="mt-1 font-extrabold text-navy">{p.clientOrLocation}</dd>
+              </div>
+              <div>
+                <dt className="font-bold text-muted uppercase">Periode / Tahun</dt>
+                <dd className="mt-1 font-extrabold text-navy tabular">{p.dateLabel}</dd>
+              </div>
+            </dl>
+
+            <p className="eyebrow mt-5 text-navy">Cakupan Teknis</p>
+            <ul className="mt-3 space-y-2.5 text-xs font-semibold text-ink">
+              {p.scope.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <dl className="mt-5 border-t border-line pt-4 text-xs">
+              <dt className="font-bold text-muted uppercase">Rujukan Dokumen</dt>
+              <dd className="mt-1 font-semibold text-ink">{p.sourceRef}</dd>
+            </dl>
+
+            <div className="mt-6 space-y-2.5">
+              <Button asChild className="w-full">
+                <Link to="/kontak">
+                  <MessageCircle className="size-4" />
+                  Diskusikan Proyek Serupa
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="w-full">
+                <Link to="/portofolio">
+                  Lihat 34 Pengalaman Kerja
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" className="mt-2.5" size="block">
+              <Button asChild variant="ghost" className="w-full">
                 <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
                   <Download className="size-4" />
-                  Unduh company profile
+                  Unduh Ringkasan PDF
                 </a>
               </Button>
-              <p className="mt-4 text-xs leading-relaxed text-muted">{WORK_FOOTNOTE}</p>
-            </aside>
-          </div>
-        </section>
+            </div>
+            <p className="mt-4 text-[0.7rem] leading-relaxed text-muted">{WORK_FOOTNOTE}</p>
+          </aside>
+        </div>
+      </section>
 
-        <CtaBand
-          title="Punya fasilitas dengan kebutuhan serupa?"
-          note="Sampaikan jenis pekerjaan, lokasi, dan target jadwal. Anda perlu mengirim pesan WhatsApp secara manual; rincian penawaran dibahas setelah itu."
-        >
-          <Button asChild>
-            <a href="/#contact">Kirim brief</a>
-          </Button>
-        </CtaBand>
-      </main>
+      <CtaBand
+        title="Memiliki Fasilitas dengan Kebutuhan Pekerjaan Serupa?"
+        note="Sampaikan kapasitas beban, gambar teknis, atau jadwal survei melalui halaman Kontak."
+      >
+        <Button asChild size="lg">
+          <Link to="/kontak">
+            <MessageCircle className="size-4" />
+            Kirim Brief Proyek
+          </Link>
+        </Button>
+      </CtaBand>
     </MarketingShell>
   );
 }

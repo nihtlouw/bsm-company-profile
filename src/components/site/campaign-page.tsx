@@ -62,7 +62,7 @@ export function CampaignPage({
   }
 
   return (
-    <main id="main">
+    <div>
       <section className="blueprint relative overflow-hidden py-14 text-paper md:py-20">
         <div className="relative mx-auto grid max-w-6xl items-start gap-11 px-5 md:grid-cols-[1.1fr_0.9fr] md:px-8">
           <div>
@@ -71,7 +71,7 @@ export function CampaignPage({
             </span>
             <h1 className="display text-[clamp(2.2rem,5vw,3.6rem)]">
               Mulai dengan brief singkat.{" "}
-              <span className="text-brand-mist">Lanjutkan di WhatsApp.</span>
+              <span className="text-brand-soft">Lanjutkan di WhatsApp.</span>
             </h1>
             <p className="mt-5 max-w-[56ch] text-sm leading-relaxed text-on-navy-muted">
               Sampaikan jenis pekerjaan dan lokasi. Ketersediaan, jadwal, dan biaya peninjauan
@@ -80,7 +80,7 @@ export function CampaignPage({
             <ul className="mt-5 flex flex-col gap-2.5">
               {CAMPAIGN_CHECKS.map((item) => (
                 <li key={item} className="flex gap-2.5 text-sm text-on-navy-muted">
-                  <Check className="mt-0.5 size-4 shrink-0 text-brand-mist" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-brand-soft" />
                   {item}
                 </li>
               ))}
@@ -202,12 +202,12 @@ export function CampaignPage({
             Lihat & unduh company profile
           </Link>
           {" · "}
-          <Link to="/" className="font-bold text-navy-bright">
+          <Link to="/portofolio" className="font-bold text-navy-bright">
             Lihat layanan & portofolio
           </Link>
         </p>
       </section>
-    </main>
+    </div>
   );
 }
 

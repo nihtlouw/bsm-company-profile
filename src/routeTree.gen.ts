@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ErpRouteImport } from './routes/erp'
+import { Route as GaleriRouteImport } from './routes/galeri'
 import { Route as KampanyeInstalasiListrikRouteImport } from './routes/kampanye-instalasi-listrik'
+import { Route as KontakRouteImport } from './routes/kontak'
+import { Route as PortofolioRouteImport } from './routes/portofolio'
 import { Route as ProfilPerusahaanRouteImport } from './routes/profil-perusahaan'
 import { Route as ErpIndexRouteImport } from './routes/erp/index'
 import { Route as ErpKlienRouteImport } from './routes/erp/klien'
@@ -19,6 +22,7 @@ import { Route as ErpLeadsRouteImport } from './routes/erp/leads'
 import { Route as ErpMaterialRouteImport } from './routes/erp/material'
 import { Route as ErpPenawaranRouteImport } from './routes/erp/penawaran'
 import { Route as ErpProyekRouteImport } from './routes/erp/proyek'
+import { Route as LayananIndexRouteImport } from './routes/layanan.index'
 import { Route as LayananSlugRouteImport } from './routes/layanan.$slug'
 import { Route as ProyekIdRouteImport } from './routes/proyek.$id'
 import { Route as ErpProyekIndexRouteImport } from './routes/erp/proyek/index'
@@ -34,12 +38,27 @@ const ErpRoute = ErpRouteImport.update({
   path: '/erp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GaleriRoute = GaleriRouteImport.update({
+  id: '/galeri',
+  path: '/galeri',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KampanyeInstalasiListrikRoute =
   KampanyeInstalasiListrikRouteImport.update({
     id: '/kampanye-instalasi-listrik',
     path: '/kampanye-instalasi-listrik',
     getParentRoute: () => rootRouteImport,
   } as any)
+const KontakRoute = KontakRouteImport.update({
+  id: '/kontak',
+  path: '/kontak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortofolioRoute = PortofolioRouteImport.update({
+  id: '/portofolio',
+  path: '/portofolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfilPerusahaanRoute = ProfilPerusahaanRouteImport.update({
   id: '/profil-perusahaan',
   path: '/profil-perusahaan',
@@ -75,6 +94,11 @@ const ErpProyekRoute = ErpProyekRouteImport.update({
   path: '/proyek',
   getParentRoute: () => ErpRoute,
 } as any)
+const LayananIndexRoute = LayananIndexRouteImport.update({
+  id: '/layanan/',
+  path: '/layanan/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LayananSlugRoute = LayananSlugRouteImport.update({
   id: '/layanan/$slug',
   path: '/layanan/$slug',
@@ -99,7 +123,10 @@ const ErpProyekIdRoute = ErpProyekIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/erp': typeof ErpRouteWithChildren
+  '/galeri': typeof GaleriRoute
   '/kampanye-instalasi-listrik': typeof KampanyeInstalasiListrikRoute
+  '/kontak': typeof KontakRoute
+  '/portofolio': typeof PortofolioRoute
   '/profil-perusahaan': typeof ProfilPerusahaanRoute
   '/erp/klien': typeof ErpKlienRoute
   '/erp/leads': typeof ErpLeadsRoute
@@ -109,12 +136,16 @@ export interface FileRoutesByFullPath {
   '/layanan/$slug': typeof LayananSlugRoute
   '/proyek/$id': typeof ProyekIdRoute
   '/erp/': typeof ErpIndexRoute
+  '/layanan/': typeof LayananIndexRoute
   '/erp/proyek/$id': typeof ErpProyekIdRoute
   '/erp/proyek/': typeof ErpProyekIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/galeri': typeof GaleriRoute
   '/kampanye-instalasi-listrik': typeof KampanyeInstalasiListrikRoute
+  '/kontak': typeof KontakRoute
+  '/portofolio': typeof PortofolioRoute
   '/profil-perusahaan': typeof ProfilPerusahaanRoute
   '/erp/klien': typeof ErpKlienRoute
   '/erp/leads': typeof ErpLeadsRoute
@@ -123,6 +154,7 @@ export interface FileRoutesByTo {
   '/layanan/$slug': typeof LayananSlugRoute
   '/proyek/$id': typeof ProyekIdRoute
   '/erp': typeof ErpIndexRoute
+  '/layanan': typeof LayananIndexRoute
   '/erp/proyek/$id': typeof ErpProyekIdRoute
   '/erp/proyek': typeof ErpProyekIndexRoute
 }
@@ -130,7 +162,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/erp': typeof ErpRouteWithChildren
+  '/galeri': typeof GaleriRoute
   '/kampanye-instalasi-listrik': typeof KampanyeInstalasiListrikRoute
+  '/kontak': typeof KontakRoute
+  '/portofolio': typeof PortofolioRoute
   '/profil-perusahaan': typeof ProfilPerusahaanRoute
   '/erp/klien': typeof ErpKlienRoute
   '/erp/leads': typeof ErpLeadsRoute
@@ -140,6 +175,7 @@ export interface FileRoutesById {
   '/layanan/$slug': typeof LayananSlugRoute
   '/proyek/$id': typeof ProyekIdRoute
   '/erp/': typeof ErpIndexRoute
+  '/layanan/': typeof LayananIndexRoute
   '/erp/proyek/$id': typeof ErpProyekIdRoute
   '/erp/proyek/': typeof ErpProyekIndexRoute
 }
@@ -148,7 +184,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/erp'
+    | '/galeri'
     | '/kampanye-instalasi-listrik'
+    | '/kontak'
+    | '/portofolio'
     | '/profil-perusahaan'
     | '/erp/klien'
     | '/erp/leads'
@@ -158,12 +197,16 @@ export interface FileRouteTypes {
     | '/layanan/$slug'
     | '/proyek/$id'
     | '/erp/'
+    | '/layanan/'
     | '/erp/proyek/$id'
     | '/erp/proyek/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/galeri'
     | '/kampanye-instalasi-listrik'
+    | '/kontak'
+    | '/portofolio'
     | '/profil-perusahaan'
     | '/erp/klien'
     | '/erp/leads'
@@ -172,13 +215,17 @@ export interface FileRouteTypes {
     | '/layanan/$slug'
     | '/proyek/$id'
     | '/erp'
+    | '/layanan'
     | '/erp/proyek/$id'
     | '/erp/proyek'
   id:
     | '__root__'
     | '/'
     | '/erp'
+    | '/galeri'
     | '/kampanye-instalasi-listrik'
+    | '/kontak'
+    | '/portofolio'
     | '/profil-perusahaan'
     | '/erp/klien'
     | '/erp/leads'
@@ -188,6 +235,7 @@ export interface FileRouteTypes {
     | '/layanan/$slug'
     | '/proyek/$id'
     | '/erp/'
+    | '/layanan/'
     | '/erp/proyek/$id'
     | '/erp/proyek/'
   fileRoutesById: FileRoutesById
@@ -195,10 +243,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ErpRoute: typeof ErpRouteWithChildren
+  GaleriRoute: typeof GaleriRoute
   KampanyeInstalasiListrikRoute: typeof KampanyeInstalasiListrikRoute
+  KontakRoute: typeof KontakRoute
+  PortofolioRoute: typeof PortofolioRoute
   ProfilPerusahaanRoute: typeof ProfilPerusahaanRoute
   LayananSlugRoute: typeof LayananSlugRoute
   ProyekIdRoute: typeof ProyekIdRoute
+  LayananIndexRoute: typeof LayananIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -217,11 +269,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ErpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/galeri': {
+      id: '/galeri'
+      path: '/galeri'
+      fullPath: '/galeri'
+      preLoaderRoute: typeof GaleriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kampanye-instalasi-listrik': {
       id: '/kampanye-instalasi-listrik'
       path: '/kampanye-instalasi-listrik'
       fullPath: '/kampanye-instalasi-listrik'
       preLoaderRoute: typeof KampanyeInstalasiListrikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontak': {
+      id: '/kontak'
+      path: '/kontak'
+      fullPath: '/kontak'
+      preLoaderRoute: typeof KontakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portofolio': {
+      id: '/portofolio'
+      path: '/portofolio'
+      fullPath: '/portofolio'
+      preLoaderRoute: typeof PortofolioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profil-perusahaan': {
@@ -272,6 +345,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/erp/proyek'
       preLoaderRoute: typeof ErpProyekRouteImport
       parentRoute: typeof ErpRoute
+    }
+    '/layanan/': {
+      id: '/layanan/'
+      path: '/layanan'
+      fullPath: '/layanan/'
+      preLoaderRoute: typeof LayananIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/layanan/$slug': {
       id: '/layanan/$slug'
@@ -341,10 +421,14 @@ const ErpRouteWithChildren = ErpRoute._addFileChildren(ErpRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ErpRoute: ErpRouteWithChildren,
+  GaleriRoute: GaleriRoute,
   KampanyeInstalasiListrikRoute: KampanyeInstalasiListrikRoute,
+  KontakRoute: KontakRoute,
+  PortofolioRoute: PortofolioRoute,
   ProfilPerusahaanRoute: ProfilPerusahaanRoute,
   LayananSlugRoute: LayananSlugRoute,
   ProyekIdRoute: ProyekIdRoute,
+  LayananIndexRoute: LayananIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

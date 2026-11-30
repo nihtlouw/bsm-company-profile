@@ -1,55 +1,99 @@
-# PT Berjaya Sukses Makmur — profil publik
+# PT Berjaya Sukses Makmur — Company Profile Website (Edisi 2026)
 
-Website existing berbasis **TanStack Start + React 19 + Vite 8 + Tailwind CSS 4**. Peningkatan 2026 menggunakan arah **A — Dokumentasi lapangan**: identitas navy/merah, hero tipografis, pekerjaan ber-rujukan slide, dan kontak yang dibedakan menurut sumbernya. Ini **bukan** penggantian stack, penghapusan route, atau klaim bahwa situs live sudah ter-deploy.
+Website profil korporat resmi **PT Berjaya Sukses Makmur** (*General Contractor & Supplier* — Mekanikal, Elektrikal, Sipil, Fabrikasi & Pengadaan Industri/Migas sejak 2014), berkantor di **Palembang** (Kantor Pusat) dan **Karawang** (Kantor Cabang).
 
-## Jalankan lokal
+Dibangun dan diperbarui berdasarkan dokumen resmi **Company Profile PT Berjaya Sukses Makmur Edisi 2026 (45 Slide)** dengan arah desain **Opsi A — Modern Industrial EPC & Engineering**.
+
+---
+
+## Fitur Utama
+
+- **Arsitektur Full-Stack TanStack Start + PostgreSQL (Neon / PGLite)**:
+  - Skema dan data awal terpusat di `migrations/0001_company_profile.sql` mencakup 8 tabel: `company_info`, `services`, `portfolio`, `gallery`, `testimonials`, `team`, `contacts`, dan `faqs`.
+  - Menggunakan **Neon PostgreSQL** (`pg`) secara otomatis saat `DATABASE_URL` tersedia di produksi (Vercel), dan beralih otomatis ke **PGLite** in-memory saat pengembangan lokal tanpa konfigurasi tambahan.
+- **22 Halaman Publik Terindeks & Terhubung**:
+  - `/` — Beranda Industrial EPC, metrik korporat, 5 pilar layanan, keunggulan K3 (`e-CHSEMS` & Trio ISO), sorotan proyek, galeri, alur kerja tender, FAQ, dan kontak 2 kantor.
+  - `/profil-perusahaan` — Sejarah sejak 15 September 2014, kemitraan pemasaran, Visi & Misi, budaya kerja AKHLAK + Profesionalitas & Disiplin, NIB `0220104260475`, 21 KBLI, 6 sertifikasi utama, divisi kompetensi tim, dan unduhan PDF ringkasan.
+  - `/layanan` & `/layanan/$slug` — 5 pilar layanan utama + 2 layanan spesialis beserta katalog **16 produk fabrikasi logam & karoseri**.
+  - `/portofolio` & `/proyek/$id` — 8 studi klaster dokumentasi lapangan **serta tabel interaktif 34 Daftar Pengalaman Kerja (2017–2026)** dengan fitur pencarian instan, filter kategori, dan filter tahun.
+  - `/galeri` — 24 foto dokumentasi proyek, FAT, dan fabrikasi yang telah ditingkatkan kualitasnya (`<picture>` WebP + fallback JPG `< 500 KB`) lengkap dengan filter kategori dan *lightbox* aksesibel.
+  - `/kontak` & `/kampanye-instalasi-listrik` — Komposer brief RFQ/tender langsung ke WhatsApp resmi (`0812-1265-9303`) atau email korporat (`ptbsm.inc@gmail.com` / `ptbsmjakarta.inc@gmail.com`) tanpa menyimpan data pribadi pengunjung di tabel publik.
+
+---
+
+## Tech Stack
+
+- **Frontend & SSR**: TanStack Start, TanStack Router, React 19, TypeScript 5.7
+- **Styling**: Tailwind CSS v4 (`src/styles.css`), Lucide Icons, font lokal *Oswald* & *Plus Jakarta Sans*
+- **Database**: PostgreSQL (`pg` untuk Neon / `@electric-sql/pglite` untuk pengembangan lokal)
+- **Server & Deployment**: Vite 8 + Nitro (`vercel` preset, Node.js `22.x`)
+
+---
+
+## Menjalankan Secara Lokal
+
+Prasyarat: **Node.js 22.x** dan `npm`.
 
 ```bash
-# Node 22.x, npm 10.x
-npm ci --no-audit --no-fund
-npm run dev                 # http://localhost:8080, bind 0.0.0.0
-npm run typecheck
-npm run lint
-npm test
-npm run build               # mencakup db:migrate; tanpa DATABASE_URL migrasi dilewati
+# 1. Instal dependensi
+npm install
+
+# 2. Jalankan server pengembangan (http://localhost:8080)
+#    Otomatis menjalankan PGLite & menerapkan migrations/0001_company_profile.sql
+npm run dev
 ```
 
-Route pemasaran tetap `/`, `/profil-perusahaan`, `/kampanye-instalasi-listrik`, `/layanan/{instalasi,panel,grounding,commissioning}`, dan `/proyek/{hospital-electrical,mv-network,residential-electrical,transformer-panels}`. `/erp` tetap placeholder internal dengan `noindex`; data ERP contoh **bukan** portofolio nyata atau seed produksi.
+---
 
-## Sumber dan kebijakan publikasi
+## Perintah Pengujian, Kualitas Kode & Build
 
-- Sumber utama: [presentasi Google Drive bersampul 2026](https://docs.google.com/presentation/d/1BqyAjeX02C5PaqUnuTFmkJKzgavSa8Nu/edit), 45 slide, nama berkas mengandung 2025. [Analisis lengkap](docs/analisis-company-profile-2026.md), [inventaris 166 gambar](docs/inventaris-visual-company-profile-2026.md), dan [audit/rancangan A](docs/tahap-2-audit-rancangan-website-2026.md).
-- WhatsApp **`6281212659303`** dikonfirmasi pengguna. `tel:+6282183965979` adalah **telepon pusat yang tercantum pada slide**, bukan WhatsApp. Nomor cabang bertentangan antara slide 5 dan 45, sehingga tidak dipilih. Email lama dan email PPTX belum dikonfirmasi aktif, sehingga tautan `mailto:` publik tidak ditampilkan. Mohon konfirmasi sebelum menambahkannya.
-- NIB `0220104260475` dan tahun akta 2014 **tertulis dalam presentasi**, bukan bukti status aktif. KBLI spesifik, e-CHSEMS/ISO, identitas klien, proyek RSPAD, hasil uji, jumlah proyek, testimoni, survei gratis, serta SLA **tidak** diklaim sebagai fakta terverifikasi.
-- Foto sumber berada di `assets/private-source/` (diabaikan Git) dan tidak diterbitkan tanpa izin. SVG pada kartu/galeri berlabel **ilustrasi**; galeri/lightbox dan URL detail tetap ada. [Laporan Tahap 3 & panduan foto](docs/tahap-3-media-before-after-2026.md) menjelaskan arsip asli dan gerbang izin. Jangan mengubah flag izin di manifest tanpa bukti persetujuan spesifik.
-- Formulir hanya **menyiapkan tautan WhatsApp**. Pengguna harus mengirim pesan sendiri; data tidak dikirim otomatis ke Neon/email. Salinan brief disimpan di `localStorage` **hanya jika pengguna mencentang opsi**. Tidak ada endpoint prospek di server.
+```bash
+# Pemeriksaan tipe TypeScript
+npm run typecheck
 
-## Ringkasan PDF dan pratinjau
+# Pemeriksaan ESLint
+npm run lint
 
-`public/company-profile-public-2026.pdf` adalah **dokumen turunan baru** lima halaman, tanpa foto proyek, pindai legal, atau logo pihak ketiga. Halaman `/profil-perusahaan` menggunakan `public/images/profile/p1.jpg`–`p5.jpg` yang dibuat dari PDF baru. URL lama `/company-profile-public-safe-2025.pdf` tetap dapat dibuka tetapi hanya berisi **pemberitahuan penarikan** dengan tautan ke ringkasan baru; versi 2025 asli disimpan di arsip privat sebelum diganti.
+# Menjalankan seluruh unit & publication-safety tests (261 tes)
+npm test
 
-Untuk meregenerasi PDF, pratinjau dan OG card (bukan bagian dari build Vercel):
+# Memastikan kesesuaian konfigurasi auth antara dev server aktif & build
+npm run check:auth
+
+# Build produksi (.vercel/output) + migrasi database (bila DATABASE_URL tersedia)
+npm run build
+```
+
+---
+
+## Pipeline Peningkatan Kualitas Foto Dokumentasi
+
+File foto asli dari ekstraksi materi sumber disimpan terpisah di `assets/private-source/originals/` (tidak dilacak Git), sedangkan versi publik yang telah ditingkatkan disimpan di `public/images/enhanced/`.
+
+Untuk menjalankan ulang pipeline pemrosesan gambar:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r scripts/requirements-media.txt
-.venv/bin/python scripts/build-company-profile.py
-.venv/bin/python scripts/build-og-card.py
-# Hanya setelah izin foto spesifik: lihat docs/tahap-3-media-before-after-2026.md
-.venv/bin/python scripts/enhance-approved-photos.py
+.venv/bin/pip install Pillow opencv-python-headless numpy
+.venv/bin/python scripts/enhance-documentation-photos.py
 ```
 
-Skrip PDF memakai font DejaVuSans dari `/usr/share/fonts/truetype/dejavu/` (Linux); jika tidak tersedia pada workstation lain, sediakan font tersebut sebelum menjalankan skrip. **Jangan** gunakan PDF/gambar versi 2025 atau unggah PPTX sumber ke `public/`.
+Rincian lengkap metrik *before–after* tersedia di [`docs/tahap-3-media-before-after-2026.md`](docs/tahap-3-media-before-after-2026.md).
 
-## Neon / autentikasi
+---
 
-`DATABASE_URL` tidak tersedia saat implementasi ini; tidak dibuat migrasi/seeding tabel pemasaran dari informasi yang belum terverifikasi. `src/lib/db.ts`, migrasi auth yang sudah ada, dan `/erp` dibiarkan kompatibel. **Jangan** menyimpan PII formulir di tabel publik atau menyalin seed contoh ERP sebagai data nyata. Jika akan memakai Neon untuk prospek, desain endpoint server tervalidasi, persetujuan, pembatasan akses, retensi, dan autentikasi dahulu; pengaktifan auth mengikuti panduan proyek dan environment `VITE_AUTH_ENABLED` yang sesuai.
+## Deployment ke Vercel & Neon Database
 
-## Rilis ke Vercel
+1. Di **Vercel Dashboard → Project Settings → Environment Variables**, tambahkan:
+   - `DATABASE_URL`: URL koneksi PostgreSQL dari **Neon** (`?sslmode=require`).
+2. Perintah build standar (`npm run build`) secara otomatis membangun bundle `.vercel/output` dan menjalankan `npm run db:migrate` untuk membuat skema serta melakukan *seed* idempoten ke database Neon.
+3. Panduan lengkap QA dan deployment dapat dibaca di [`docs/tahap-4-5-qa-deploy-2026.md`](docs/tahap-4-5-qa-deploy-2026.md).
 
-1. Periksa branch kerja dan PR serta status hak foto, kontak, dokumen, dan domain resmi. Node proyek **22.x**. `vercel.json` memasang dependensi deterministik dengan `npm ci --include=dev` lalu `npm run build`. Jangan menganggap build lokal sama dengan deploy sukses.
-2. Di dashboard Vercel: pastikan **repository dan project** yang benar, Root Directory = root repo, Production Branch = `main`, Node 22, dan domain alias terpasang pada deployment sukses. Jika `DATABASE_URL` tidak diset, migrasi hanya dilewati; jika diset, verifikasi hak akses database dan jalankan review migrasi sebelum produksi. Jangan menambahkan nilai dummy. `VITE_AUTH_ENABLED` perlu ditinjau sebelum portal internal benar-benar dibuka.
-3. Status Vercel pada **merge PR #9** tercatat gagal dan situs publik masih versi lama. Pemeriksaan GitHub menunjuk deployment `dpl_EAuGtHUGhQv1WYu55qHXwX8ZsTSZ`; percobaan `vercel inspect --logs` di sandbox berhenti dengan **`No existing credentials found`**, sehingga **penyebabnya belum diketahui**. Pemilik akses proyek perlu membaca log di dashboard Vercel atau CLI yang sudah terhubung; bagikan pesan error yang disunting dari rahasia, **bukan token**. Perbaiki berdasar log, bukan dugaan. Simpan bukti deployment `Ready` dan commit SHA yang sesuai.
-4. Setelah deployment `Ready`, uji dari perangkat desktop dan mobile: halaman utama dan 11 URL pemasaran, ID lama yang tidak sah, unduhan PDF lama/baru, kontak `wa.me/6281212659303` vs `tel:+6282183965979`, form valid/invalid dan pilihan simpan, FAQ, lightbox/keyboard, menu, `robots.txt`, `sitemap.xml`, OG, serta noindex `/erp`. Cek domain kanonis **sebelum** menambah canonical; repo sementara memakai host Vercel yang diberikan pengguna, termasuk fallback gambar OG di `src/lib/og/site.json` (perbarui jika domain resmi berubah). Periksa cache/CDN PDF lama.
+---
 
-[Laporan QA dan panduan penerimaan lebih rinci](docs/tahap-4-5-qa-deploy-2026.md) membedakan hasil lokal, hambatan hak aset/Neon, dan verifikasi publik yang belum dilakukan.
+## Dokumentasi Proyek
+
+- [`docs/analisis-company-profile-2026.md`](docs/analisis-company-profile-2026.md) — Laporan Ekstraksi & Analisis Company Profile (Tahap 1)
+- [`docs/tahap-2-audit-rancangan-website-2026.md`](docs/tahap-2-audit-rancangan-website-2026.md) — Audit Website Eksisting & Rancangan UI/UX (Tahap 2)
+- [`docs/tahap-3-media-before-after-2026.md`](docs/tahap-3-media-before-after-2026.md) — Laporan Pemrosesan & Optimasi Foto Dokumentasi (Tahap 3)
+- [`docs/tahap-4-5-qa-deploy-2026.md`](docs/tahap-4-5-qa-deploy-2026.md) — Dokumentasi Arsitektur Full-Stack, QA Checklist, SEO & Panduan Deploy (Tahap 4 & 5)

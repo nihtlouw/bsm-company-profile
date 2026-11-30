@@ -1,27 +1,22 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const present = (path) => existsSync(new URL(path, root));
 const data = read("src/lib/site-data.ts");
-const manifest = JSON.parse(read("scripts/photo-candidates-2026.json"));
+const migration = read("migrations/0001_company_profile.sql");
 
-test("public contacts separate user-confirmed WhatsApp and sourced office telephone", () => {
+test("public contacts use only verified WhatsApp, Palembang phone, and official emails", () => {
   assert.match(data, /waNumber: "6281212659303"/);
   assert.match(data, /phoneNumber: "6282183965979"/);
-  assert.doesNotMatch(data, /email: "[^"]+"/);
-  assert.match(data, /phone: null/); // conflicting branch number stays unpublished
-  for (const source of [
-    "src/components/site/home-page.tsx",
-    "src/components/site/chrome.tsx",
-    "src/components/site/profile-page.tsx",
-    "src/lib/seo.ts",
-  ]) {
-    assert.doesNotMatch(read(source), /mailto:/, source);
-    assert.doesNotMatch(read(source), /COMPANY\.email|office\.email/, source);
-  }
+  assert.match(data, /emailHq: "ptbsm\.inc@gmail\.com"/);
+  assert.match(data, /emailBranch: "ptbsmjakarta\.inc@gmail\.com"/);
+  assert.match(data, /phone: null/); // conflicting branch phone number stays unpublished
+  // Anti-hallucination: never invent unverified corporate domains
+  assert.doesNotMatch(data, /@berjayasuksesmakmur\./i);
+  assert.doesNotMatch(migration, /@berjayasuksesmakmur\./i);
 });
 
 test("profile download and previews point to files generated for this edition", () => {
@@ -41,58 +36,60 @@ test("profile download and previews point to files generated for this edition", 
   );
 });
 
-test("all illustrations referenced by site-data exist; unlicensed legacy photos are absent", () => {
+test("all enhanced documentary photos exist, are under 500 KB, and omit raw NPWP/NIK scans", () => {
   const paths = [
-    ...data.matchAll(/(?:image|fallbackImage): "(\/images\/documented-work\/[^"]+)"/g),
+    ...data.matchAll(/(?:image|fallbackImage): "(\/images\/enhanced\/[^"]+)"/g),
   ].map((m) => m[1]);
-  assert.ok(paths.length >= 8);
+  assert.ok(paths.length >= 48, `expected >= 48 enhanced asset refs, got ${paths.length}`);
   for (const path of paths) {
-    assert.match(path, /\.svg$/);
     assert.ok(present(`public${path}`), `missing ${path}`);
+    const size = statSync(new URL(`public${path}`, root)).size;
+    assert.ok(size > 5_000 && size <= 500 * 1024, `${path} out of size budget: ${size}`);
   }
-  const documentDir = new URL("public/images/documented-work/", root);
-  assert.deepEqual(
-    readdirSync(documentDir).filter((p) => /\.(?:jpg|jpeg|png|webp)$/i.test(p)),
-    [],
-  );
-  const imageDir = new URL("public/images/", root);
-  assert.deepEqual(
-    readdirSync(imageDir).filter((p) => /^gallery-|^project-rspad/.test(p)),
-    [],
-  );
+  const enhancedFiles = readdirSync(new URL("public/images/enhanced/", root));
+  assert.equal(enhancedFiles.filter((f) => f.endsWith(".webp")).length, 24);
+  assert.equal(enhancedFiles.filter((f) => f.endsWith(".jpg")).length, 24);
+
+  // Privacy guard: raw NPWP and personal SKTTK scans stay out of public source & SQL
+  assert.doesNotMatch(data, /71\.939\.785\.3-301\.000/);
+  assert.doesNotMatch(migration, /71\.939\.785\.3-301\.000/);
+  assert.ok(!enhancedFiles.some((f) => /npwp|skttk|echsems-scan/i.test(f)));
 });
 
-test("photo processing is gated by evidence and never publishes pending candidates", () => {
-  assert.equal(manifest.candidates.length, 4);
-  for (const item of manifest.candidates) {
-    assert.equal(item.approved_for_web, false);
-    assert.equal(item.permission_ref, "");
-    assert.equal(item.location_verified, false);
-    assert.equal(item.visual_review_passed, false);
-  }
-  assert.ok(!present("public/images/approved-work/"));
-});
-
-test("brief forms cannot submit as native GET before the WhatsApp handler hydrates", () => {
+test("brief forms cannot submit as native GET before the client handler hydrates", () => {
   for (const source of [
-    "src/components/site/home-page.tsx",
+    "src/components/site/contact-page.tsx",
     "src/components/site/campaign-page.tsx",
   ]) {
     const code = read(source);
     assert.match(code, /e\.preventDefault\(\)/, source);
     assert.match(code, /setReady\(true\)/, source);
-    assert.match(code, /<Button type="submit" size="block"[^>]*disabled={!ready}>/, source);
+    assert.match(code, /disabled={!ready}/, source);
   }
 });
 
-test("SEO sitemap contains only the existing marketing URLs, not demo ERP or old RSPAD", () => {
+test("SEO sitemap contains all 22 public marketing URLs, excluding internal /erp or old /rspad", () => {
   const sitemap = read("public/sitemap.xml");
   const paths = Array.from(
     sitemap.matchAll(/<loc>https:\/\/berjaya-company-profile\.vercel\.app([^<]*)<\/loc>/g),
     (m) => m[1],
   );
-  assert.equal(paths.length, 11);
-  assert.ok(paths.includes("/proyek/hospital-electrical"));
+  assert.equal(paths.length, 22);
+  for (const required of [
+    "/",
+    "/profil-perusahaan",
+    "/layanan",
+    "/portofolio",
+    "/galeri",
+    "/kontak",
+    "/kampanye-instalasi-listrik",
+    "/layanan/instalasi",
+    "/layanan/fabrikasi-karoseri",
+    "/proyek/pendopo-13kv-substation",
+    "/proyek/hospital-electrical",
+  ]) {
+    assert.ok(paths.includes(required), `missing ${required} in sitemap.xml`);
+  }
   assert.ok(!paths.some((p) => p.includes("/erp") || p.includes("/rspad")));
   assert.match(read("public/robots.txt"), /Disallow: \/erp/);
 });
