@@ -27,9 +27,9 @@ export function PortfolioPage({ bundle }: { bundle: SiteBundle }) {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="Rekam Jejak Proyek & Pengadaan • 2017–2026"
-        title="Portofolio Dokumentasi Lapangan & 34 Riwayat Pekerjaan"
-        lead="Menghimpun klaster dokumentasi teknis (gardu 13,8 kV, jaringan MV, instalasi rumah sakit, perpipaan air injeksi migas, sistem hydrant, dan FAT) beserta seluruh 34 kontrak pengalaman kerja yang tercatat pada Company Profile 2026."
+        eyebrow="Bab 08 & 10 • Rekam Jejak Proyek & Pengadaan (2017–2026)"
+        title="9 Klaster Dokumentasi Lapangan & 34 Riwayat Pekerjaan"
+        lead="Menghimpun 9 klaster dokumentasi teknis (gardu 13,8 kV, jaringan MV, instalasi rumah sakit, perpipaan air injeksi migas, transmisi RIG Ramba Field, sistem hydrant, dan FAT) beserta seluruh 34 kontrak pengalaman kerja yang tercatat pada Company Profile 2026."
         breadcrumb={{ label: "Portofolio" }}
         image="/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.webp"
         fallbackImage="/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.jpg"
@@ -135,10 +135,13 @@ export function PortfolioPage({ bundle }: { bundle: SiteBundle }) {
       </section>
 
       {/* SECTION 2: INTERACTIVE 34 EXPERIENCE RECORDS TABLE */}
-      <section className="border-t border-line bg-page py-16 md:py-22">
+      <section
+        id="daftar-pengalaman"
+        className="scroll-mt-24 border-t border-line bg-page py-16 md:py-22"
+      >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Arsip Kontrak & Pengalaman Kerja"
+            eyebrow="Bab 08 • Daftar Pengalaman Kerja"
             title="34 Daftar Pengalaman Jasa Konstruksi & Pengadaan (2017–2026)"
             description="Gunakan kotak pencarian atau filter tahun dan kategori untuk menelusuri riwayat kontrak kerja PT Berjaya Sukses Makmur."
           />

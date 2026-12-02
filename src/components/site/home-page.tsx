@@ -20,10 +20,15 @@ import { EnhancedPicture } from "@/components/site/enhanced-picture";
 import { SectionHeading } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
 import {
+  ABOUT_FACTS,
   CATEGORY_LABEL,
   COMPANY,
+  COMPANY_CHAPTERS,
+  FOREWORD_PARAGRAPHS,
   GALLERY_CATEGORY_LABEL,
   HOW_IT_WORKS,
+  OUR_PRODUCT_SHOWCASE,
+  PARTNERSHIP_SUPPORT_NOTE,
   PROFILE_FILENAME,
   PROFILE_PDF,
   STATS,
@@ -184,6 +189,176 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
               <p className="mt-0.5 text-xs text-muted">{item.note}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* SECTION 2B: RINGKASAN EKSEKUTIF COMPANY PROFILE (BAB 01–07 DAFTAR ISI) */}
+      <section id="ringkasan-profil" className="border-b border-line bg-paper py-16 md:py-22">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <SectionHeading
+            eyebrow="Company Profile Edisi 2026 • Bab 01–07"
+            title="Kata Pengantar, Profil, Visi Misi, Nilai AKHLAK & Legalitas Korporasi"
+            description="Rangkuman eksekutif seluruh bab utama buku Company Profile PT Berjaya Sukses Makmur untuk memudahkan evaluasi awal oleh tim pengadaan, engineering, dan pemberi kerja."
+            rightSlot={
+              <div className="flex flex-wrap gap-2.5">
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/profil-perusahaan">
+                    Profil & Legalitas Lengkap
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+                <Button asChild size="sm">
+                  <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
+                    <Download className="size-4" />
+                    Buku Profil PDF (10 Hal.)
+                  </a>
+                </Button>
+              </div>
+            }
+          />
+
+          {/* Bab 01: Interactive 10-Chapter Daftar Isi Strip */}
+          <div className="mt-8 border border-line bg-page p-5 md:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
+              <p className="text-xs font-extrabold tracking-[0.14em] text-navy uppercase">
+                Bab 01 • Indeks 10 Bab Resmi Company Profile
+              </p>
+              <span className="text-xs text-muted">
+                Klik bab untuk menelusuri bagian terkait secara langsung
+              </span>
+            </div>
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              {COMPANY_CHAPTERS.map((chap) => (
+                <a
+                  key={chap.code}
+                  href={chap.href}
+                  className="group flex items-start gap-2.5 border border-line bg-paper p-3 transition-colors hover:border-brand"
+                >
+                  <span className="flex size-6 shrink-0 items-center justify-center bg-navy text-[0.68rem] font-extrabold text-paper tabular group-hover:bg-brand">
+                    {chap.code}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold text-navy group-hover:text-brand">
+                      {chap.title}
+                    </p>
+                    <p className="mt-0.5 line-clamp-2 text-[0.68rem] leading-snug text-muted">
+                      {chap.desc}
+                    </p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Bab 02-03 (Kata Pengantar & Profil) + Bab 06-07 (Data & Dokumen Perusahaan) */}
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.12fr_0.88fr]">
+            <div className="border border-line bg-page-warm p-6 shadow-card md:p-8">
+              <span className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
+                Bab 02 & 03 • Kata Pengantar & Profil Perusahaan
+              </span>
+              <h3 className="display mt-2 text-2xl text-navy">
+                Komitmen Manajemen Konstruksi, K3 & Kemitraan Terintegrasi
+              </h3>
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
+                <p>{FOREWORD_PARAGRAPHS[0]}</p>
+                <p>{FOREWORD_PARAGRAPHS[2]}</p>
+                <p>{bundle.identity.summary}</p>
+              </div>
+              <div className="mt-5 border-l-4 border-brand bg-paper p-4 text-xs leading-relaxed text-ink">
+                <strong className="font-extrabold text-navy">
+                  Sinergi Prinsipal & Dukungan Workshop:{" "}
+                </strong>
+                {PARTNERSHIP_SUPPORT_NOTE}
+              </div>
+            </div>
+
+            <div className="border border-line bg-page p-6 shadow-card md:p-8">
+              <span className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
+                Bab 06 & 07 • Data & Dokumen Perusahaan
+              </span>
+              <h3 className="display mt-2 text-2xl text-navy">
+                Identitas Badan Hukum & Kualifikasi K3
+              </h3>
+              <dl className="mt-4 divide-y divide-line">
+                {ABOUT_FACTS.map((fact) => (
+                  <div key={fact.label} className="py-2.5">
+                    <dt className="text-[0.68rem] font-bold tracking-wider text-muted uppercase">
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-0.5 text-xs font-extrabold text-ink md:text-sm">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4">
+                {["ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018", "SIUJPTL / IUJPTL", "4 SKTTK APEI"].map(
+                  (badge) => (
+                    <span
+                      key={badge}
+                      className="border border-line-strong bg-paper px-2.5 py-1 text-[0.68rem] font-extrabold text-navy"
+                    >
+                      {badge}
+                    </span>
+                  ),
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Bab 04 (Visi & Misi) + Bab 05 (Nilai Perusahaan AKHLAK) */}
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+            <div className="blueprint flex flex-col justify-between p-7 text-on-navy shadow-card md:p-8">
+              <div>
+                <span className="inline-block bg-brand px-2.5 py-1 text-[0.68rem] font-extrabold tracking-widest text-paper uppercase">
+                  Bab 04 • Visi Perusahaan
+                </span>
+                <p className="display-quote mt-4 text-lg text-paper md:text-xl">
+                  “{bundle.visionMission.vision}”
+                </p>
+                <ul className="mt-5 space-y-2.5 border-t border-paper/15 pt-4 text-xs leading-relaxed text-on-navy-muted md:text-sm">
+                  {bundle.visionMission.missions.map((mission, idx) => (
+                    <li key={mission} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 font-extrabold text-hero-accent tabular">
+                        0{idx + 1}.
+                      </span>
+                      <span>{mission}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-5 border-t border-paper/15 pt-4">
+                <p className="text-[0.68rem] font-extrabold tracking-wider text-hero-accent uppercase">
+                  Prinsip Operasional
+                </p>
+                <p className="mt-1 text-xs font-semibold text-paper md:text-sm">
+                  {bundle.visionMission.workPrinciple}
+                </p>
+              </div>
+            </div>
+
+            <div className="border border-line bg-paper p-7 shadow-card md:p-8">
+              <span className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
+                Bab 05 • Nilai Inti Perusahaan
+              </span>
+              <h3 className="display mt-2 text-2xl text-navy">
+                Budaya Kerja AKHLAK, Profesionalitas & Disiplin
+              </h3>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {bundle.coreValues.map((val) => (
+                  <div key={val.name} className="border border-line bg-page-warm p-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex size-7 shrink-0 items-center justify-center bg-brand text-xs font-extrabold text-paper">
+                        {val.code}
+                      </span>
+                      <p className="text-sm font-extrabold text-navy">{val.name}</p>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-soft">{val.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -505,17 +680,61 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
         </div>
       </section>
 
+      {/* SECTION 5B: BAB 09 OUR PRODUCT — 16 PRODUK FABRIKASI & KAROSERI */}
+      <section className="border-b border-line bg-page py-16 md:py-22">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <SectionHeading
+            eyebrow="Bab 09 • Our Product (Katalog Bengkel)"
+            title="16 Produk Fabrikasi Logam, Tangki Industri, Mesin Pabrik & Karoseri"
+            description="Selain layanan kontraktor lapangan, bengkel fabrikasi PT Berjaya Sukses Makmur memproduksi tangki kapasitas 7.000–10.000 L, karoseri armada, komponen pabrik kelapa sawit, rekondisi bucket alat berat, hingga cetakan U-Ditch."
+            rightSlot={
+              <Button asChild variant="outline">
+                <a href="/layanan#our-product">
+                  Lihat Katalog 16 Produk
+                  <ArrowRight className="size-4" />
+                </a>
+              </Button>
+            }
+          />
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {OUR_PRODUCT_SHOWCASE.map((prod) => (
+              <article
+                key={prod.name}
+                className="group flex flex-col overflow-hidden border border-line bg-paper shadow-card transition-shadow hover:shadow-lift"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-navy">
+                  <EnhancedPicture
+                    webp={prod.image}
+                    jpg={prod.fallbackImage}
+                    alt={prod.name}
+                    imgClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute top-3 left-3 bg-navy/92 px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase">
+                    {prod.category}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-base font-extrabold text-navy">{prod.name}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-soft">{prod.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 6: GALLERY & FABRICATION PREVIEW */}
       <section className="bg-paper py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Galeri Dokumentasi & Bengkel"
-            title="Bukti Visual Lapangan, FAT & Produk Fabrikasi"
+            eyebrow="Bab 10 • Dokumentasi Pekerjaan & FAT"
+            title="Bukti Visual Lapangan, Transmisi RIG, FAT & Produk Fabrikasi"
             description="Seluruh foto merupakan dokumentasi asli dari Company Profile PT Berjaya Sukses Makmur yang telah ditingkatkan kejernihannya."
             rightSlot={
               <Button asChild variant="outline">
                 <Link to="/galeri">
-                  Buka Galeri 24 Foto
+                  Buka Galeri {bundle.gallery.length} Foto
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>

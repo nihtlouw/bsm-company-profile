@@ -206,16 +206,136 @@ export const COMPANY = {
   emailHq: "ptbsm.inc@gmail.com",
   emailBranch: "ptbsmjakarta.inc@gmail.com",
   nib: "0220104260475",
+  ahuNo: "AHU-10.04738.PENDIRIAN-PT.2014",
+  sppkpNo: "S-2743PKP/WPJ.03/KP.0203/2015",
   echsemsNo: "9179/PEP/2026",
 } as const;
 
 export const NAV = [
   { id: "home", label: "Beranda", to: "/" as const },
-  { id: "company", label: "Tentang Kami", to: "/profil-perusahaan" as const },
+  { id: "company", label: "Profil & Visi Misi", to: "/profil-perusahaan" as const },
   { id: "services", label: "Layanan", to: "/layanan" as const },
   { id: "work", label: "Portofolio", to: "/portofolio" as const },
   { id: "gallery", label: "Galeri", to: "/galeri" as const },
   { id: "contact", label: "Kontak", to: "/kontak" as const },
+] as const;
+
+export const COMPANY_CHAPTERS = [
+  {
+    code: "01",
+    title: "Daftar Isi",
+    desc: "Struktur 10 bab resmi buku Company Profile PT Berjaya Sukses Makmur",
+    href: "/profil-perusahaan#daftar-isi",
+  },
+  {
+    code: "02",
+    title: "Kata Pengantar",
+    desc: "Komitmen manajemen konstruksi efektif-efisien, K3, lingkungan kerja & sinergi mitra",
+    href: "/profil-perusahaan#pengantar",
+  },
+  {
+    code: "03",
+    title: "Profil Perusahaan",
+    desc: "Identitas korporasi, fokus elektrikal & sipil, kemitraan PT Triguna Mandala & 2 kantor",
+    href: "/profil-perusahaan#profil",
+  },
+  {
+    code: "04",
+    title: "Visi dan Misi",
+    desc: "Visi perusahaan nasional beretika bisnis & 4 fokus misi untuk dunia migas dan industri",
+    href: "/profil-perusahaan#visi-misi",
+  },
+  {
+    code: "05",
+    title: "Nilai Perusahaan",
+    desc: "Teknologi Industri 4.5, nilai inti AKHLAK, Profesionalitas & Disiplin tepat waktu",
+    href: "/profil-perusahaan#nilai-perusahaan",
+  },
+  {
+    code: "06",
+    title: "Data Perusahaan",
+    desc: "Akta 2014 & 2020, SK AHU, NIB, SPPKP, 21 Kode KBLI, jangkauan & relasi pemberi kerja",
+    href: "/profil-perusahaan#data-perusahaan",
+  },
+  {
+    code: "07",
+    title: "Dokumen Perusahaan",
+    desc: "Sertifikat e-CHSEMS Pertamina EP, ISO 9001/14001/45001, SIUJPTL/IUJPTL & SKTTK APEI",
+    href: "/profil-perusahaan#dokumen-perusahaan",
+  },
+  {
+    code: "08",
+    title: "Daftar Pengalaman",
+    desc: "34 catatan kontrak konstruksi & pengadaan terverifikasi periode 2017–Februari 2026",
+    href: "/portofolio#daftar-pengalaman",
+  },
+  {
+    code: "09",
+    title: "Our Product",
+    desc: "Katalog 16 produk fabrikasi tangki, karoseri armada, mesin pabrik, alat berat & sipil",
+    href: "/layanan#our-product",
+  },
+  {
+    code: "10",
+    title: "Dokumentasi Pekerjaan",
+    desc: "9 klaster studi proyek lapangan (gardu MV, RS, pipa, RIG, hydrant) & 25 foto FAT/proyek",
+    href: "/galeri",
+  },
+] as const;
+
+export const FOREWORD_PARAGRAPHS = [
+  "PT Berjaya Sukses Makmur merupakan perusahaan yang terus bertumbuh dan berperan aktif dalam pembangunan di tanah air melalui pengalaman serta proses pembelajaran berkelanjutan dari tahun ke tahun sesuai rencana strategis perusahaan.",
+  "Melayani kebutuhan barang dan jasa konstruksi terbaik dicapai melalui komitmen penuh manajemen PT Berjaya Sukses Makmur, penerapan manajemen serta teknologi konstruksi yang efektif dan efisien, serta dukungan seluruh mitra kerja perusahaan.",
+  "Komitmen BSM dalam menuntaskan setiap karya konstruksi yang dipercayakan bertumpu pada ketelitian perencanaan, pelaksanaan, dan pengendalian proyek, dengan mengutamakan standar Keselamatan dan Kesehatan Kerja (K3) serta kelestarian Lingkungan Kerja.",
+  "Keberhasilan penyelesaian setiap pekerjaan juga dibangun melalui kerja sama harmonis dengan seluruh ekosistem mitra perusahaan — mulai dari penyuplai material, sub-kontraktor spesialis, dukungan perbankan, hingga Sumber Daya Manusia (SDM) berkompetensi tinggi.",
+] as const;
+
+export const PARTNERSHIP_SUPPORT_NOTE =
+  "Selain eksekusi konstruksi mandiri, PT Berjaya Sukses Makmur ditunjuk sebagai local partner PT Triguna Mandala (Jakarta) untuk wilayah Sumatera Selatan hingga Jambi guna memasarkan produk merek global serta memperluas akses dukungan teknis workshop, peralatan berputar, dan sistem pembangkit industri.";
+
+export const OUR_PRODUCT_SHOWCASE = [
+  {
+    name: "Tangki Gandeng & Tangki Industri (7.000 – 10.000 L)",
+    category: "Tangki & Bejana",
+    desc: "Fabrikasi tangki kapasitas 7.000 L, 10.000 L, tangki mobil CPO, serta unit tangki gandeng bergerak lengkap sasis dan pompa.",
+    image: "/images/enhanced/produk-tangki-gandeng-industri-enhanced.webp",
+    fallbackImage: "/images/enhanced/produk-tangki-gandeng-industri-enhanced.jpg",
+  },
+  {
+    name: "Karoseri Tangki Truk, Bak Mobil & Bak Dump",
+    category: "Karoseri Armada",
+    desc: "Pengerjaan karoseri baru maupun rekondisi tangki armada operasional, perbaikan bak truk, dan penguatan struktur bak dump.",
+    image: "/images/enhanced/produk-karoseri-tangki-truk-enhanced.webp",
+    fallbackImage: "/images/enhanced/produk-karoseri-tangki-truk-enhanced.jpg",
+  },
+  {
+    name: "Body Screw Conveyor & Thrusher Drum",
+    category: "Mesin Proses Pabrik",
+    desc: "Perakitan komponen mekanis pabrik kelapa sawit dan manufaktur meliputi body conveyor presisi serta silinder thrusher drum.",
+    image: "/images/enhanced/produk-body-screw-conveyor-enhanced.webp",
+    fallbackImage: "/images/enhanced/produk-body-screw-conveyor-enhanced.jpg",
+  },
+  {
+    name: "ID Fan Blower & Komponen Shell Cyclone",
+    category: "Ventilasi & Pemisah Industri",
+    desc: "Fabrikasi rumah keong & impeller kipas sentrifugal industri (ID Fan Blower) serta kerucut/silinder baja Shell Cyclone.",
+    image: "/images/enhanced/produk-id-fan-blower-enhanced.webp",
+    fallbackImage: "/images/enhanced/produk-id-fan-blower-enhanced.jpg",
+  },
+  {
+    name: "Rekondisi Bucket SK 200, Bucket Chipping & Lori 2,75 Ton",
+    category: "Alat Berat & Peralatan Khusus",
+    desc: "Penguatan struktur aus bucket excavator SK 200 Kobelco, bucket chipping, lori rel 2,75 ton, dan trailer gandeng UCB.",
+    image: "/images/enhanced/produk-bucket-alat-berat-enhanced.webp",
+    fallbackImage: "/images/enhanced/produk-bucket-alat-berat-enhanced.jpg",
+  },
+  {
+    name: "Cetakan Baja U-Ditch / Mal Saluran Beton",
+    category: "Konstruksi Sipil",
+    desc: "Pembuatan mal/cetakan baja U-Ditch dan gorong-gorong presisi tinggi untuk produksi beton pracetak infrastruktur sipil.",
+    image: "/images/enhanced/produk-cetakan-uditch-sipil-enhanced.webp",
+    fallbackImage: "/images/enhanced/produk-cetakan-uditch-sipil-enhanced.jpg",
+  },
 ] as const;
 
 export const STATS = [
@@ -802,6 +922,33 @@ export const PROJECTS: PortfolioCluster[] = [
     fallbackImage: "/images/enhanced/proyek-distribusi-listrik-perumahan-enhanced.jpg",
     isFeatured: false,
   },
+  {
+    id: "rig-transmission-ramba",
+    sortOrder: 9,
+    title: "Instalasi Transmisi RIG Pertamina EP Ramba Field",
+    category: "migas-energi",
+    workType: "Mekanikal & Perpipaan",
+    clientOrLocation: "PT Pertamina EP Ramba Field",
+    dateLabel: "Arsip Dokumentasi Lapangan",
+    year: 2024,
+    sourceRef: "Dokumentasi Mekanikal & Sistem Transmisi RIG Ramba Field",
+    subtitle: "Perakitan, rekondisi & instalasi unit transmisi penggerak RIG beserta sistem hidromatik",
+    background:
+      "Pekerjaan mekanikal pada fasilitas pemboran/workover rig di wilayah kerja PT Pertamina EP Ramba Field, mencakup pemeriksaan komponen transmisi di bengkel hingga instalasi pada sasis carrier RIG lapangan.",
+    scope: [
+      "Pemeriksaan & rekondisi unit transmisi mekanis penggerak RIG",
+      "Instalasi mesin penggerak, jalur hidrolik & konektor sistem transmisi",
+      "Integrasi tangki pendukung (Hydraulic & Hydromatic Tank) pada unit carrier",
+      "Uji fungsi kesiapan mekanis unit RIG sebelum mobilisasi operasi lapangan",
+    ],
+    solution:
+      "Mengombinasikan pengerjaan pemeriksaan komponen transmisi berat di area workshop dengan pemasangan presisi pada unit mobile rig sesuai standar keselamatan operasi hulu migas.",
+    result:
+      "Unit transmisi penggerak beserta sistem hidrolik dan tangki pendukung terpasang pada armada mobile RIG untuk mendukung keandalan operasi lapangan Ramba Field.",
+    image: "/images/enhanced/proyek-transmisi-rig-ramba-enhanced.webp",
+    fallbackImage: "/images/enhanced/proyek-transmisi-rig-ramba-enhanced.jpg",
+    isFeatured: false,
+  },
 ];
 
 export const EXPERIENCE_RECORDS: ExperienceRecord[] = [
@@ -883,6 +1030,7 @@ export const GALLERY: GalleryItem[] = [
   { id: "gal-22", sortOrder: 22, category: "fabrikasi-produk", title: "Fabrikasi Komponen Shell Cyclone Baja", caption: "Pengerjaan kerucut dan silinder baja Shell Cyclone untuk fasilitas pengolahan industri.", sourceSlide: 37, image: "/images/enhanced/produk-shell-cyclone-fabrikasi-enhanced.webp", fallbackImage: "/images/enhanced/produk-shell-cyclone-fabrikasi-enhanced.jpg", width: 1590, height: 984, isFeatured: false },
   { id: "gal-23", sortOrder: 23, category: "fabrikasi-produk", title: "Cetakan U-Ditch / Mal Saluran Beton Pracetak", caption: "Fabrikasi cetakan baja U-Ditch presisi untuk kebutuhan konstruksi saluran sipil.", sourceSlide: 37, image: "/images/enhanced/produk-cetakan-uditch-sipil-enhanced.webp", fallbackImage: "/images/enhanced/produk-cetakan-uditch-sipil-enhanced.jpg", width: 1440, height: 1304, isFeatured: false },
   { id: "gal-24", sortOrder: 24, category: "fabrikasi-produk", title: "Rekondisi & Fabrikasi Bucket Alat Berat", caption: "Pekerjaan fabrikasi ulang dan penguatan struktur aus pada bucket excavator SK 200.", sourceSlide: 33, image: "/images/enhanced/produk-bucket-alat-berat-enhanced.webp", fallbackImage: "/images/enhanced/produk-bucket-alat-berat-enhanced.jpg", width: 1728, height: 1277, isFeatured: false },
+  { id: "gal-25", sortOrder: 25, category: "mekanikal-hydrant", title: "Instalasi Transmisi & Sistem Hidromatik RIG Ramba Field", caption: "Instalasi unit transmisi mekanis, jalur hidrolik, dan tangki hidromatik pada mobile RIG Pertamina EP Ramba Field.", sourceSlide: 27, image: "/images/enhanced/proyek-transmisi-rig-ramba-enhanced.webp", fallbackImage: "/images/enhanced/proyek-transmisi-rig-ramba-enhanced.jpg", width: 1280, height: 557, isFeatured: false },
 ];
 
 export const CERTIFICATIONS: CertificateItem[] = [
@@ -1031,9 +1179,11 @@ export const TEAM_CAPABILITIES: TeamCapability[] = [
 
 export const ABOUT_FACTS = [
   { label: "Akta Pendirian", value: "No. 33 · 15 September 2014 (Notaris Juhaedi, SH.)" },
+  { label: "SK Badan Hukum (Kemenkumham)", value: "AHU-10.04738.PENDIRIAN-PT.2014" },
   { label: "Akta Perubahan", value: "No. 24.- · 09 Oktober 2020 (Notaris Bambang Ariawan, SH.)" },
-  { label: "Nomor Induk Berusaha (NIB)", value: "0220104260475 · 21 Kode KBLI Tercantum" },
-  { label: "Kualifikasi K3 Migas", value: "e-CHSEMS Pertamina EP No. 9179/PEP/2026 (s.d. Des 2027)" },
+  { label: "Nomor Induk Berusaha (NIB)", value: "0220104260475 · 21 Kode KBLI Terdaftar" },
+  { label: "Surat Pengukuhan PKP (SPPKP)", value: "S-2743PKP/WPJ.03/KP.0203/2015" },
+  { label: "Kualifikasi K3 Hulu Migas", value: "e-CHSEMS Pertamina EP No. 9179/PEP/2026 (s.d. Des 2027)" },
 ] as const;
 
 export const OFFICES: OfficeContact[] = [
@@ -1100,11 +1250,11 @@ export const CONTACT_INTENTS = [
 export const PROFILE_PDF = "/company-profile-public-2026.pdf";
 export const PROFILE_FILENAME = "BSM_Profil_Publik_2026.pdf";
 export const PROFILE_PAGES = [
-  { src: "/images/profile/p1.jpg", title: "Sampul", note: "Ringkasan publik · edisi 2026" },
-  { src: "/images/profile/p2.jpg", title: "Perusahaan", note: "Identitas & fokus usaha" },
-  { src: "/images/profile/p3.jpg", title: "Lingkup", note: "Elektrikal, mekanikal & pengadaan" },
-  { src: "/images/profile/p4.jpg", title: "Pekerjaan", note: "Kategori dokumentasi sumber" },
-  { src: "/images/profile/p5.jpg", title: "Kontak", note: "Kantor Palembang & Karawang" },
+  { src: "/images/profile/p1.jpg", title: "Sampul Resmi", note: "Company Profile Edisi 2026 (10 Halaman)" },
+  { src: "/images/profile/p2.jpg", title: "Daftar Isi & Pengantar", note: "10 Bab Resmi & Komitmen Manajemen" },
+  { src: "/images/profile/p3.jpg", title: "Visi, Misi & Nilai", note: "Visi Nasional, 4 Misi & Budaya AKHLAK" },
+  { src: "/images/profile/p4.jpg", title: "Data & Sertifikasi", note: "Akta, AHU, NIB, 21 KBLI, ISO & e-CHSEMS" },
+  { src: "/images/profile/p5.jpg", title: "Our Product & Proyek", note: "16 Produk Fabrikasi & 34 Rekam Kontrak" },
 ] as const;
 
 export const FAQ: FaqItem[] = [

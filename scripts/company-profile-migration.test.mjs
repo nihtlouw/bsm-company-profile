@@ -11,6 +11,10 @@ const polishMigrationSql = readFileSync(
   new URL("../migrations/0002_ui_copy_polish.sql", import.meta.url),
   "utf8",
 );
+const daftarIsiMigrationSql = readFileSync(
+  new URL("../migrations/0003_complete_daftar_isi.sql", import.meta.url),
+  "utf8",
+);
 
 test("0001_company_profile.sql applies cleanly alongside legacy public.services tables", async () => {
   const db = new PGlite();
@@ -34,9 +38,13 @@ test("0001_company_profile.sql applies cleanly alongside legacy public.services 
     await db.exec(migrationSql);
     await db.exec("COMMIT");
 
-    // Apply 0002_ui_copy_polish.sql to verify clean executive B2B copy & dates.
+    // Apply 0002_ui_copy_polish.sql and 0003_complete_daftar_isi.sql.
     await db.exec("BEGIN");
     await db.exec(polishMigrationSql);
+    await db.exec("COMMIT");
+
+    await db.exec("BEGIN");
+    await db.exec(daftarIsiMigrationSql);
     await db.exec("COMMIT");
 
     const legacy = await db.query("SELECT name FROM public.services");
@@ -53,12 +61,14 @@ test("0001_company_profile.sql applies cleanly alongside legacy public.services 
     const portfolio = await db.query(
       "SELECT id, date_label, source_ref, result_note FROM bsm_profile.portfolio",
     );
-    assert.equal(portfolio.rows.length, 42);
+    assert.equal(portfolio.rows.length, 43);
+    assert.ok(portfolio.rows.some((r) => r.id === "rig-transmission-ramba"));
     assert.ok(portfolio.rows.every((r) => !/Slide \d+/i.test(r.source_ref)));
     assert.ok(portfolio.rows.every((r) => !r.result_note || !/Slide \d+/i.test(r.result_note)));
 
-    const gallery = await db.query("SELECT caption FROM bsm_profile.gallery");
-    assert.equal(gallery.rows.length, 24);
+    const gallery = await db.query("SELECT id, caption FROM bsm_profile.gallery");
+    assert.equal(gallery.rows.length, 25);
+    assert.ok(gallery.rows.some((r) => r.id === "gal-25"));
     assert.ok(gallery.rows.every((r) => !/Slide \d+/i.test(r.caption)));
   } finally {
     await db.close();

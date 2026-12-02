@@ -15,7 +15,10 @@ import { PageHero, SectionHeading } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
 import {
   ABOUT_FACTS,
+  COMPANY_CHAPTERS,
+  FOREWORD_PARAGRAPHS,
   KBLI_GROUPS,
+  PARTNERSHIP_SUPPORT_NOTE,
   PROFILE_FILENAME,
   PROFILE_HERO_LEAD,
   PROFILE_PAGES,
@@ -27,43 +30,106 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="Tentang Perusahaan • Sejak 15 September 2014"
-        title="Profil, Visi Misi & Legalitas PT Berjaya Sukses Makmur"
+        eyebrow="Company Profile Edisi 2026 • Sejak 15 September 2014"
+        title="Profil, Kata Pengantar, Visi Misi & Legalitas PT Berjaya Sukses Makmur"
         lead={PROFILE_HERO_LEAD}
-        breadcrumb={{ label: "Tentang Kami" }}
+        breadcrumb={{ label: "Profil & Visi Misi" }}
         image="/images/enhanced/proyek-fat-panel-mv-pendopo-enhanced.webp"
         fallbackImage="/images/enhanced/proyek-fat-panel-mv-pendopo-enhanced.jpg"
         imageAlt="Factory Acceptance Test (FAT) Panel MV oleh tim PT Berjaya Sukses Makmur"
         imageBadge="Factory Acceptance Test (FAT) Panel MV — Pendopo Field"
       />
 
-      {/* SECTION 1: SEJARAH, PENDEKATAN & FAKTA LEGALITAS */}
-      <section className="bg-paper py-16 md:py-22">
+      {/* BAB 01: DAFTAR ISI BUKU COMPANY PROFILE */}
+      <section id="daftar-isi" className="scroll-mt-24 border-b border-line bg-page py-12 md:py-14">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
+                Bab 01 • Daftar Isi Resmi
+              </p>
+              <h2 className="display mt-1.5 text-2xl text-navy md:text-3xl">
+                Struktur 10 Bab Company Profile PT Berjaya Sukses Makmur
+              </h2>
+            </div>
+            <Button asChild size="sm">
+              <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
+                <Download className="size-4" />
+                Unduh Buku Profil PDF (10 Hal.)
+              </a>
+            </Button>
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {COMPANY_CHAPTERS.map((chap) => (
+              <a
+                key={chap.code}
+                href={chap.href}
+                className="group flex flex-col justify-between border border-line bg-paper p-4 shadow-card transition-colors hover:border-brand"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="bg-navy px-2 py-0.5 text-xs font-extrabold text-paper tabular group-hover:bg-brand">
+                      BAB {chap.code}
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 text-sm font-extrabold text-navy group-hover:text-brand">
+                    {chap.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">{chap.desc}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BAB 02 KATA PENGANTAR, BAB 03 PROFIL & BAB 06 DATA PERUSAHAAN */}
+      <section id="pengantar" className="scroll-mt-24 bg-paper py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <SectionHeading
-                eyebrow="Latar Belakang & Komitmen"
-                title="Mitra Konstruksi Teknik & Pengadaan untuk Dunia Migas dan Industri"
+                eyebrow="Bab 02 • Kata Pengantar Manajemen"
+                title="Komitmen Manajemen Konstruksi, Standar K3 & Sinergi Kemitraan"
               />
               <div className="mt-6 space-y-4 text-sm leading-relaxed text-ink-soft md:text-base">
-                <p>{bundle.identity.summary}</p>
-                <p>{bundle.identity.operationalApproach}</p>
-                <div className="flex items-start gap-3 border-l-4 border-brand bg-page-warm p-4 text-sm text-ink">
-                  <Handshake className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
-                  <p>
-                    <strong className="font-extrabold text-navy">Kemitraan Pemasaran: </strong>
-                    {bundle.identity.strategicPartner}
-                  </p>
+                {FOREWORD_PARAGRAPHS.map((para) => (
+                  <p key={para.slice(0, 32)}>{para}</p>
+                ))}
+              </div>
+
+              <div id="profil" className="mt-10 scroll-mt-24 border-t border-line pt-8">
+                <p className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
+                  Bab 03 • Profil Perusahaan & Kemitraan Prinsipal
+                </p>
+                <h3 className="display mt-2 text-2xl text-navy">
+                  General Supplier & Kontraktor Teknik untuk Sektor Swasta, BUMN & Pemerintah
+                </h3>
+                <div className="mt-4 space-y-4 text-sm leading-relaxed text-ink-soft md:text-base">
+                  <p>{bundle.identity.summary}</p>
+                  <p>{bundle.identity.operationalApproach}</p>
+                  <div className="flex items-start gap-3 border-l-4 border-brand bg-page-warm p-4 text-sm text-ink">
+                    <Handshake className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+                    <p>
+                      <strong className="font-extrabold text-navy">
+                        Kemitraan Pemasaran & Dukungan Workshop (PT Triguna Mandala):{" "}
+                      </strong>
+                      {PARTNERSHIP_SUPPORT_NOTE}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="border border-line bg-page p-6 shadow-card md:p-8">
+            <div
+              id="data-perusahaan"
+              className="scroll-mt-24 self-start border border-line bg-page p-6 shadow-card md:p-8"
+            >
               <p className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
-                Data Pokok Korporasi
+                Bab 06 • Data Pokok Perusahaan
               </p>
-              <h3 className="display mt-2 text-2xl text-navy">Identitas & Akta Perusahaan</h3>
+              <h3 className="display mt-2 text-2xl text-navy">Identitas & Akta Badan Hukum</h3>
               <dl className="mt-6 divide-y divide-line">
                 {ABOUT_FACTS.map((fact) => (
                   <div key={fact.label} className="py-3.5">
@@ -87,15 +153,18 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
         </div>
       </section>
 
-      {/* SECTION 2: VISI, MISI & PRINSIP KERJA */}
-      <section className="border-y border-line bg-page py-16 md:py-22">
+      {/* BAB 04 VISI & MISI + BAB 05 NILAI PERUSAHAAN */}
+      <section
+        id="visi-misi"
+        className="scroll-mt-24 border-y border-line bg-page py-16 md:py-22"
+      >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="grid gap-8 lg:grid-cols-2">
             {/* Visi & Prinsip */}
             <div className="blueprint flex flex-col justify-between p-8 text-on-navy shadow-card md:p-10">
               <div>
                 <span className="inline-block bg-brand px-2.5 py-1 text-[0.68rem] font-extrabold tracking-widest text-paper uppercase">
-                  Visi Perusahaan
+                  Bab 04 • Visi Perusahaan
                 </span>
                 <h2 className="display-quote mt-5 text-xl text-paper md:text-2xl">
                   “{bundle.visionMission.vision}”
@@ -115,7 +184,7 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
             {/* Misi */}
             <div className="border border-line bg-paper p-8 shadow-card md:p-10">
               <p className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
-                Misi Perusahaan
+                Bab 04 • Misi Perusahaan
               </p>
               <h2 className="display mt-2 text-2xl text-navy md:text-3xl">
                 Empat Fokus Pertumbuhan & Pelayanan
@@ -134,9 +203,9 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
           </div>
 
           {/* Nilai Budaya Kerja AKHLAK + Profesionalitas & Disiplin */}
-          <div className="mt-14">
+          <div id="nilai-perusahaan" className="mt-14 scroll-mt-24">
             <SectionHeading
-              eyebrow="Budaya & Etika Kerja"
+              eyebrow="Bab 05 • Nilai Perusahaan"
               title="Nilai Inti AKHLAK, Profesionalitas & Disiplin"
               description="Nilai kerja yang menjadi pedoman tim manajemen, engineering, dan pelaksana lapangan dalam setiap kontrak kerja."
             />
@@ -158,11 +227,11 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
         </div>
       </section>
 
-      {/* SECTION 3: SERTIFIKAT, LEGALITAS & 21 KBLI */}
-      <section className="bg-paper py-16 md:py-22">
+      {/* BAB 07: DOKUMEN PERUSAHAAN, SERTIFIKAT & 21 KBLI */}
+      <section id="dokumen-perusahaan" className="scroll-mt-24 bg-paper py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Sertifikasi, K3 & Perizinan Usaha"
+            eyebrow="Bab 07 • Dokumen Perusahaan, K3 & Perizinan"
             title="Kualifikasi e-CHSEMS Hulu Migas, Sistem Manajemen ISO & Izin Usaha"
             description="Dirangkum dari dokumen legalitas resmi PT Berjaya Sukses Makmur dengan tetap menjaga kerahasiaan data pribadi personel di ruang publik."
           />
@@ -280,8 +349,8 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
             eyebrow="Unduhan Dokumen Publik"
-            title="Ringkasan Company Profile Edisi 2026 (PDF)"
-            description="Unduh dokumen ringkas 5 halaman untuk dibagikan secara cepat kepada tim teknis atau manajemen pengadaan."
+            title="Buku Company Profile Edisi 2026 (10 Halaman PDF)"
+            description="Unduh dokumen Company Profile 10 halaman lengkap yang mencakup seluruh 10 bab resmi (Daftar Isi, Kata Pengantar, Profil, Visi-Misi, Nilai AKHLAK, Data & Sertifikasi, Pengalaman, Our Product, serta Dokumentasi Proyek)."
             rightSlot={
               <Button asChild>
                 <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
