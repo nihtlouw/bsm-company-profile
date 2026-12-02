@@ -2,16 +2,20 @@
 -- Migration: 0001_company_profile.sql
 -- PT Berjaya Sukses Makmur — Company Profile Schema & Seed Data (2026 Edition)
 -- Compatible with Neon PostgreSQL (`pg`) and embedded PGLite.
+-- Uses dedicated `bsm_profile` schema to avoid colliding with pre-existing
+-- tables (such as legacy `public.services`) in shared Neon databases.
 -- ============================================================================
 
-CREATE TABLE IF NOT EXISTS company_info (
+CREATE SCHEMA IF NOT EXISTS bsm_profile;
+
+CREATE TABLE IF NOT EXISTS bsm_profile.company_info (
   key TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   content JSONB NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS services (
+CREATE TABLE IF NOT EXISTS bsm_profile.services (
   id TEXT PRIMARY KEY,
   slug TEXT UNIQUE NOT NULL,
   sort_order INTEGER NOT NULL,
@@ -29,7 +33,7 @@ CREATE TABLE IF NOT EXISTS services (
   fabrication_items JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
-CREATE TABLE IF NOT EXISTS portfolio (
+CREATE TABLE IF NOT EXISTS bsm_profile.portfolio (
   id TEXT PRIMARY KEY,
   record_type TEXT NOT NULL CHECK (record_type IN ('cluster', 'experience')),
   sort_order INTEGER NOT NULL,
@@ -50,7 +54,7 @@ CREATE TABLE IF NOT EXISTS portfolio (
   is_featured BOOLEAN NOT NULL DEFAULT false
 );
 
-CREATE TABLE IF NOT EXISTS gallery (
+CREATE TABLE IF NOT EXISTS bsm_profile.gallery (
   id TEXT PRIMARY KEY,
   sort_order INTEGER NOT NULL,
   category TEXT NOT NULL,
@@ -64,7 +68,7 @@ CREATE TABLE IF NOT EXISTS gallery (
   is_featured BOOLEAN NOT NULL DEFAULT false
 );
 
-CREATE TABLE IF NOT EXISTS testimonials (
+CREATE TABLE IF NOT EXISTS bsm_profile.testimonials (
   id TEXT PRIMARY KEY,
   sort_order INTEGER NOT NULL DEFAULT 0,
   author_name TEXT NOT NULL,
@@ -75,7 +79,7 @@ CREATE TABLE IF NOT EXISTS testimonials (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS team (
+CREATE TABLE IF NOT EXISTS bsm_profile.team (
   id TEXT PRIMARY KEY,
   sort_order INTEGER NOT NULL,
   name TEXT NOT NULL,
@@ -85,7 +89,7 @@ CREATE TABLE IF NOT EXISTS team (
   note TEXT
 );
 
-CREATE TABLE IF NOT EXISTS contacts (
+CREATE TABLE IF NOT EXISTS bsm_profile.contacts (
   id TEXT PRIMARY KEY,
   sort_order INTEGER NOT NULL,
   office_type TEXT NOT NULL,
@@ -101,7 +105,7 @@ CREATE TABLE IF NOT EXISTS contacts (
   notes TEXT
 );
 
-CREATE TABLE IF NOT EXISTS faqs (
+CREATE TABLE IF NOT EXISTS bsm_profile.faqs (
   id TEXT PRIMARY KEY,
   sort_order INTEGER NOT NULL,
   category TEXT NOT NULL,
@@ -113,7 +117,7 @@ CREATE TABLE IF NOT EXISTS faqs (
 -- 1. SEED: company_info
 -- ============================================================================
 
-INSERT INTO company_info (key, title, content) VALUES
+INSERT INTO bsm_profile.company_info (key, title, content) VALUES
 (
   'identity',
   'Identitas & Profil PT Berjaya Sukses Makmur',
@@ -271,7 +275,7 @@ ON CONFLICT (key) DO UPDATE SET
 -- 2. SEED: services (7 slugs — 4 legacy preserved + 3 full profile pillars)
 -- ============================================================================
 
-INSERT INTO services (
+INSERT INTO bsm_profile.services (
   id, slug, sort_order, pillar_code, title, subtitle, eyebrow, lead, description,
   image_webp, image_jpg, highlights, paragraphs, steps, fabrication_items
 ) VALUES
@@ -431,7 +435,7 @@ ON CONFLICT (id) DO UPDATE SET
 -- 3. SEED: portfolio — Part A: 8 Documentary Project Clusters (incl. 4 legacy IDs)
 -- ============================================================================
 
-INSERT INTO portfolio (
+INSERT INTO bsm_profile.portfolio (
   id, record_type, sort_order, title, category, work_type, client_or_location,
   date_label, year, source_ref, subtitle, summary, scope, solution, result_note,
   image_webp, image_jpg, is_featured
@@ -619,7 +623,7 @@ ON CONFLICT (id) DO UPDATE SET
 -- 3. SEED: portfolio — Part B: All 34 Experience Table Records (Slide 17–18)
 -- ============================================================================
 
-INSERT INTO portfolio (
+INSERT INTO bsm_profile.portfolio (
   id, record_type, sort_order, title, category, work_type, client_or_location,
   date_label, year, source_ref, summary, is_featured
 ) VALUES
@@ -674,7 +678,7 @@ ON CONFLICT (id) DO UPDATE SET
 -- 4. SEED: gallery (24 Enhanced Documentary & Fabrication Photos)
 -- ============================================================================
 
-INSERT INTO gallery (
+INSERT INTO bsm_profile.gallery (
   id, sort_order, category, title, caption, source_slide,
   image_webp, image_jpg, width, height, is_featured
 ) VALUES
@@ -718,7 +722,7 @@ ON CONFLICT (id) DO UPDATE SET
 -- 5. SEED: team (Factual Capability Divisions from Slide 4, 14–15 — Privacy Safe)
 -- ============================================================================
 
-INSERT INTO team (id, sort_order, name, role, qualification, category, note) VALUES
+INSERT INTO bsm_profile.team (id, sort_order, name, role, qualification, category, note) VALUES
 (
   'team-01',
   1,
@@ -758,7 +762,7 @@ ON CONFLICT (id) DO UPDATE SET
 -- 6. SEED: contacts (Head Office Palembang & Branch Office Karawang)
 -- ============================================================================
 
-INSERT INTO contacts (
+INSERT INTO bsm_profile.contacts (
   id, sort_order, office_type, city, label, address,
   phone_display, phone_number, whatsapp_display, whatsapp_number,
   email, maps_query, notes
@@ -811,7 +815,7 @@ ON CONFLICT (id) DO UPDATE SET
 -- 7. SEED: faqs
 -- ============================================================================
 
-INSERT INTO faqs (id, sort_order, category, question, answer) VALUES
+INSERT INTO bsm_profile.faqs (id, sort_order, category, question, answer) VALUES
 (
   'faq-01',
   1,

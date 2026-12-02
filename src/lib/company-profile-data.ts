@@ -51,7 +51,7 @@ export const getCompanyProfileBundle = createServerFn({ method: "GET" }).handler
         contactRows,
         faqRows,
       ] = await Promise.all([
-        sql<{ key: string; content: unknown }>`SELECT key, content FROM company_info`,
+        sql<{ key: string; content: unknown }>`SELECT key, content FROM bsm_profile.company_info`,
         sql<{
           id: string;
           slug: string;
@@ -68,7 +68,7 @@ export const getCompanyProfileBundle = createServerFn({ method: "GET" }).handler
           paragraphs: unknown;
           steps: unknown;
           fabrication_items: unknown;
-        }>`SELECT * FROM services ORDER BY sort_order ASC`,
+        }>`SELECT * FROM bsm_profile.services ORDER BY sort_order ASC`,
         sql<{
           id: string;
           record_type: string;
@@ -88,7 +88,7 @@ export const getCompanyProfileBundle = createServerFn({ method: "GET" }).handler
           image_webp: string | null;
           image_jpg: string | null;
           is_featured: boolean;
-        }>`SELECT * FROM portfolio ORDER BY sort_order ASC`,
+        }>`SELECT * FROM bsm_profile.portfolio ORDER BY sort_order ASC`,
         sql<{
           id: string;
           sort_order: number;
@@ -101,14 +101,14 @@ export const getCompanyProfileBundle = createServerFn({ method: "GET" }).handler
           width: number;
           height: number;
           is_featured: boolean;
-        }>`SELECT * FROM gallery ORDER BY sort_order ASC`,
+        }>`SELECT * FROM bsm_profile.gallery ORDER BY sort_order ASC`,
         sql<{
           id: string;
           author_name: string;
           author_role: string | null;
           company: string | null;
           quote: string;
-        }>`SELECT id, author_name, author_role, company, quote FROM testimonials WHERE is_published = true ORDER BY sort_order ASC`,
+        }>`SELECT id, author_name, author_role, company, quote FROM bsm_profile.testimonials WHERE is_published = true ORDER BY sort_order ASC`,
         sql<{
           id: string;
           sort_order: number;
@@ -117,7 +117,7 @@ export const getCompanyProfileBundle = createServerFn({ method: "GET" }).handler
           qualification: string;
           category: string;
           note: string | null;
-        }>`SELECT * FROM team ORDER BY sort_order ASC`,
+        }>`SELECT * FROM bsm_profile.team ORDER BY sort_order ASC`,
         sql<{
           id: string;
           sort_order: number;
@@ -132,14 +132,14 @@ export const getCompanyProfileBundle = createServerFn({ method: "GET" }).handler
           email: string | null;
           maps_query: string | null;
           notes: string | null;
-        }>`SELECT * FROM contacts ORDER BY sort_order ASC`,
+        }>`SELECT * FROM bsm_profile.contacts ORDER BY sort_order ASC`,
         sql<{
           id: string;
           sort_order: number;
           category: string;
           question: string;
           answer: string;
-        }>`SELECT * FROM faqs ORDER BY sort_order ASC`,
+        }>`SELECT * FROM bsm_profile.faqs ORDER BY sort_order ASC`,
       ]);
 
       if (!serviceRows.length || !portfolioRows.length) {
