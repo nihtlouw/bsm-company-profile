@@ -5,7 +5,7 @@ import { CtaBand } from "@/components/site/cta";
 import { EnhancedPicture } from "@/components/site/enhanced-picture";
 import { PageHero, SectionHeading } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
-import { FABRICATION_ITEMS, type SiteBundle } from "@/lib/site-data";
+import { FABRICATION_ITEMS, OUR_PRODUCT_SHOWCASE, type SiteBundle } from "@/lib/site-data";
 
 export function ServicesPage({ bundle }: { bundle: SiteBundle }) {
   const fabItems =
@@ -105,13 +105,13 @@ export function ServicesPage({ bundle }: { bundle: SiteBundle }) {
         </div>
       </section>
 
-      {/* 16 FABRICATION & KAROSERI CATALOG */}
-      <section className="border-t border-line bg-page py-16 md:py-22">
+      {/* BAB 09 OUR PRODUCT: 16 FABRICATION & KAROSERI CATALOG */}
+      <section id="our-product" className="scroll-mt-24 border-t border-line bg-page py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Katalog Bengkel Fabrikasi & Karoseri"
+            eyebrow="Bab 09 • Our Product (Katalog Bengkel & Karoseri)"
             title="16 Produk Fabrikasi Logam, Tangki, Peralatan Pabrik & Cetakan Sipil"
-            description="Daftar produk hasil pengerjaan fabrikasi presisi dan rekondisi karoseri di bengkel operasional PT Berjaya Sukses Makmur."
+            description="Daftar lengkap produk hasil pengerjaan fabrikasi presisi dan rekondisi karoseri di bengkel operasional PT Berjaya Sukses Makmur."
             rightSlot={
               <Button asChild variant="outline">
                 <Link to="/galeri">Lihat Foto Produk di Galeri →</Link>
@@ -119,7 +119,30 @@ export function ServicesPage({ bundle }: { bundle: SiteBundle }) {
             }
           />
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {OUR_PRODUCT_SHOWCASE.map((prod) => (
+              <article
+                key={prod.name}
+                className="flex flex-col overflow-hidden border border-line bg-paper shadow-card"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-navy">
+                  <EnhancedPicture webp={prod.image} jpg={prod.fallbackImage} alt={prod.name} />
+                  <span className="absolute top-3 left-3 bg-navy/92 px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase">
+                    {prod.category}
+                  </span>
+                </div>
+                <div className="p-5">
+                  <h3 className="text-base font-extrabold text-navy">{prod.name}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-soft">{prod.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-10 text-xs font-extrabold tracking-[0.14em] text-navy uppercase">
+            Indeks Lengkap 16 Item Katalog Our Product
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {fabItems.map((item, idx) => (
               <div
                 key={item.name}

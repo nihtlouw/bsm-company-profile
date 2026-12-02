@@ -47,8 +47,8 @@ test("all enhanced documentary photos exist, are under 500 KB, and omit raw NPWP
     assert.ok(size > 5_000 && size <= 500 * 1024, `${path} out of size budget: ${size}`);
   }
   const enhancedFiles = readdirSync(new URL("public/images/enhanced/", root));
-  assert.equal(enhancedFiles.filter((f) => f.endsWith(".webp")).length, 24);
-  assert.equal(enhancedFiles.filter((f) => f.endsWith(".jpg")).length, 24);
+  assert.equal(enhancedFiles.filter((f) => f.endsWith(".webp")).length, 25);
+  assert.equal(enhancedFiles.filter((f) => f.endsWith(".jpg")).length, 25);
 
   // Privacy guard: raw NPWP and personal SKTTK scans stay out of public source & SQL
   assert.doesNotMatch(data, /71\.939\.785\.3-301\.000/);
@@ -68,13 +68,13 @@ test("brief forms cannot submit as native GET before the client handler hydrates
   }
 });
 
-test("SEO sitemap contains all 22 public marketing URLs, excluding internal /erp or old /rspad", () => {
+test("SEO sitemap contains all 23 public marketing URLs, excluding internal /erp or old /rspad", () => {
   const sitemap = read("public/sitemap.xml");
   const paths = Array.from(
     sitemap.matchAll(/<loc>https:\/\/berjaya-company-profile\.vercel\.app([^<]*)<\/loc>/g),
     (m) => m[1],
   );
-  assert.equal(paths.length, 22);
+  assert.equal(paths.length, 23);
   for (const required of [
     "/",
     "/profil-perusahaan",
@@ -87,11 +87,13 @@ test("SEO sitemap contains all 22 public marketing URLs, excluding internal /erp
     "/layanan/fabrikasi-karoseri",
     "/proyek/pendopo-13kv-substation",
     "/proyek/hospital-electrical",
+    "/proyek/rig-transmission-ramba",
   ]) {
     assert.ok(paths.includes(required), `missing ${required} in sitemap.xml`);
   }
   assert.ok(!paths.some((p) => p.includes("/erp") || p.includes("/rspad")));
   assert.match(read("public/robots.txt"), /Disallow: \/erp/);
+  assert.ok(present("docs/PRD-company-profile-bsm-2026.md"));
 });
 
 test("UI/CSS tokens, skip-link accessibility, z-index scale, and executive copywriting stay clean", () => {
