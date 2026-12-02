@@ -99,10 +99,10 @@ function ServiceRoute() {
             {page.fabricationItems.length > 0 ? (
               <div className="mt-10">
                 <h2 className="display text-2xl text-navy">
-                  16 Produk Fabrikasi & Karoseri Tercatat (Slide 33–37)
+                  16 Produk Fabrikasi & Karoseri Bengkel BSM
                 </h2>
                 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                  {page.fabricationItems.map((item) => (
+                  {page.fabricationItems.map((item, idx) => (
                     <div
                       key={item.name}
                       className="flex items-center justify-between gap-3 border border-line bg-page p-3 text-xs"
@@ -112,7 +112,7 @@ function ServiceRoute() {
                         {item.name}
                       </span>
                       <span className="shrink-0 font-semibold text-muted tabular">
-                        Slide {item.slide}
+                        #{String(idx + 1).padStart(2, "0")} · {item.category}
                       </span>
                     </div>
                   ))}

@@ -15,7 +15,9 @@ import { PageHero, SectionHeading } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
 import {
   ABOUT_FACTS,
+  KBLI_GROUPS,
   PROFILE_FILENAME,
+  PROFILE_HERO_LEAD,
   PROFILE_PAGES,
   PROFILE_PDF,
   type SiteBundle,
@@ -27,12 +29,12 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
       <PageHero
         eyebrow="Tentang Perusahaan • Sejak 15 September 2014"
         title="Profil, Visi Misi & Legalitas PT Berjaya Sukses Makmur"
-        lead={bundle.identity.summary}
+        lead={PROFILE_HERO_LEAD}
         breadcrumb={{ label: "Tentang Kami" }}
         image="/images/enhanced/proyek-fat-panel-mv-pendopo-enhanced.webp"
         fallbackImage="/images/enhanced/proyek-fat-panel-mv-pendopo-enhanced.jpg"
         imageAlt="Factory Acceptance Test (FAT) Panel MV oleh tim PT Berjaya Sukses Makmur"
-        imageBadge="Dokumentasi FAT Panel MV — Company Profile Slide 39"
+        imageBadge="Factory Acceptance Test (FAT) Panel MV — Pendopo Field"
       />
 
       {/* SECTION 1: SEJARAH, PENDEKATAN & FAKTA LEGALITAS */}
@@ -93,15 +95,15 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
             <div className="blueprint flex flex-col justify-between p-8 text-on-navy shadow-card md:p-10">
               <div>
                 <span className="inline-block bg-brand px-2.5 py-1 text-[0.68rem] font-extrabold tracking-widest text-paper uppercase">
-                  Visi Perusahaan • Slide 6 & 8
+                  Visi Perusahaan
                 </span>
-                <h2 className="display mt-5 text-2xl leading-snug text-paper md:text-3xl">
+                <h2 className="display-quote mt-5 text-xl text-paper md:text-2xl">
                   “{bundle.visionMission.vision}”
                 </h2>
               </div>
 
               <div className="mt-8 border-t border-paper/16 pt-5">
-                <p className="text-xs font-extrabold tracking-wider text-brand-soft uppercase">
+                <p className="text-xs font-extrabold tracking-wider text-hero-accent uppercase">
                   Prinsip Kerja Operasional
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-paper">
@@ -113,7 +115,7 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
             {/* Misi */}
             <div className="border border-line bg-paper p-8 shadow-card md:p-10">
               <p className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
-                Misi Perusahaan • Slide 6 & 8
+                Misi Perusahaan
               </p>
               <h2 className="display mt-2 text-2xl text-navy md:text-3xl">
                 Empat Fokus Pertumbuhan & Pelayanan
@@ -134,7 +136,7 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
           {/* Nilai Budaya Kerja AKHLAK + Profesionalitas & Disiplin */}
           <div className="mt-14">
             <SectionHeading
-              eyebrow="Budaya & Etika Kerja • Slide 8 & 9"
+              eyebrow="Budaya & Etika Kerja"
               title="Nilai Inti AKHLAK, Profesionalitas & Disiplin"
               description="Nilai kerja yang menjadi pedoman tim manajemen, engineering, dan pelaksana lapangan dalam setiap kontrak kerja."
             />
@@ -160,9 +162,9 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
       <section className="bg-paper py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Sertifikasi, K3 & Perizinan • Slide 10–15"
+            eyebrow="Sertifikasi, K3 & Perizinan Usaha"
             title="Kualifikasi e-CHSEMS Hulu Migas, Sistem Manajemen ISO & Izin Usaha"
-            description="Dirangkum dari dokumen legalitas yang terlampir pada Company Profile resmi PT Berjaya Sukses Makmur tanpa menampilkan nomor identitas pribadi personel di ruang publik."
+            description="Dirangkum dari dokumen legalitas resmi PT Berjaya Sukses Makmur dengan tetap menjaga kerahasiaan data pribadi personel di ruang publik."
           />
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -200,8 +202,8 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
                     21 Kode KBLI Terdaftar pada Lampiran NIB ({bundle.legal.nib})
                   </h3>
                   <p className="text-xs text-muted">
-                    Mencakup instalasi listrik, reparasi mesin/transformator, konstruksi jaringan
-                    elektrikal/sipil, dan perdagangan besar peralatan teknik (Slide 11).
+                    Dikelompokkan berdasarkan cakupan izin operasional untuk memudahkan verifikasi
+                    tim pengadaan & registrasi vendor.
                   </p>
                 </div>
               </div>
@@ -213,14 +215,27 @@ export function ProfilePage({ bundle }: { bundle: SiteBundle }) {
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2">
-              {bundle.legal.kbliCodes.map((code) => (
-                <span
-                  key={code}
-                  className="border border-line-strong bg-paper px-3 py-1 text-xs font-extrabold text-navy tabular"
+            <div className="mt-6 grid gap-4 lg:grid-cols-3">
+              {KBLI_GROUPS.map((group) => (
+                <div
+                  key={group.title}
+                  className="flex flex-col justify-between border border-line bg-paper p-5"
                 >
-                  KBLI {code}
-                </span>
+                  <div>
+                    <h4 className="text-sm font-extrabold text-navy">{group.title}</h4>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-soft">{group.subtitle}</p>
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3.5">
+                    {group.codes.map((code) => (
+                      <span
+                        key={code}
+                        className="border border-line-strong bg-page px-2.5 py-1 text-[0.72rem] font-extrabold text-navy tabular"
+                      >
+                        KBLI {code}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>

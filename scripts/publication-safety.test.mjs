@@ -93,3 +93,32 @@ test("SEO sitemap contains all 22 public marketing URLs, excluding internal /erp
   assert.ok(!paths.some((p) => p.includes("/erp") || p.includes("/rspad")));
   assert.match(read("public/robots.txt"), /Disallow: \/erp/);
 });
+
+test("UI/CSS tokens, skip-link accessibility, z-index scale, and executive copywriting stay clean", () => {
+  const css = read("src/styles.css");
+  assert.match(css, /--color-hero-accent:/);
+  assert.match(css, /--color-wa-hover:/);
+  assert.match(css, /--color-ok:/);
+  assert.match(css, /--shadow-lift:/);
+  assert.match(css, /\.skip-link\s*\{[\s\S]*clip:\s*rect\(0,\s*0,\s*0,\s*0\)/);
+  assert.match(css, /\.z-nav\s*\{\s*z-index:\s*40;/);
+  assert.match(css, /\.z-cta\s*\{\s*z-index:\s*45;/);
+  assert.match(css, /\.z-modal\s*\{\s*z-index:\s*100;/);
+
+  for (const uiFile of [
+    "src/components/site/home-page.tsx",
+    "src/components/site/profile-page.tsx",
+    "src/components/site/services-page.tsx",
+    "src/components/site/portfolio-page.tsx",
+    "src/components/site/gallery-page.tsx",
+    "src/components/site/experience-table.tsx",
+    "src/components/site/campaign-page.tsx",
+    "src/routes/layanan.$slug.tsx",
+    "src/routes/proyek.$id.tsx",
+  ]) {
+    const content = read(uiFile);
+    assert.doesNotMatch(content, /Slide \d+/i, `${uiFile} should not expose raw Slide numbers`);
+    assert.doesNotMatch(content, /status perlu verifikasi/i, uiFile);
+  }
+});
+

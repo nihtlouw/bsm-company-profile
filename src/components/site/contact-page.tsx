@@ -260,21 +260,28 @@ export function ContactPage({ bundle }: { bundle: SiteBundle }) {
                   />
                 </div>
 
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <Button type="submit" variant="wa" size="lg" disabled={!ready}>
+                <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                  <Button type="submit" variant="wa" size="lg" className="w-full" disabled={!ready}>
                     <MessageCircle className="size-4" />
-                    Kirim via WhatsApp ({COMPANY.waDisplay})
+                    Kirim Brief via WhatsApp
                   </Button>
                   <Button
                     type="button"
                     variant="outline"
                     size="lg"
+                    className="w-full"
                     onClick={handleSendEmail}
                   >
                     <Send className="size-4" />
-                    Kirim via Email ({selectedOffice.email})
+                    Kirim Brief via Email
                   </Button>
                 </div>
+                <p className="text-[0.72rem] leading-relaxed text-muted tabular">
+                  Tujuan pengiriman otomatis:{" "}
+                  <strong className="font-bold text-ink">WhatsApp {COMPANY.waDisplay}</strong> atau{" "}
+                  <strong className="font-bold text-ink">{selectedOffice.email}</strong> (
+                  {selectedOffice.city}).
+                </p>
 
                 {feedback ? (
                   <p

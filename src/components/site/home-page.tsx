@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import {
   CATEGORY_LABEL,
   COMPANY,
+  GALLERY_CATEGORY_LABEL,
   HOW_IT_WORKS,
   PROFILE_FILENAME,
   PROFILE_PDF,
@@ -48,9 +49,9 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                 General Contractor & Supplier • Sejak {bundle.identity.foundedYear}
               </div>
 
-              <h1 className="display mt-5 text-[clamp(2.15rem,4.7vw,3.65rem)] leading-[1.06] text-paper">
+              <h1 className="display mt-5 text-[clamp(2.15rem,4.7vw,3.65rem)] leading-[1.08] text-paper">
                 Solusi Elektrikal, Mekanikal, Sipil & Pengadaan untuk{" "}
-                <span className="text-brand-soft">Industri & Migas.</span>
+                <span className="text-hero-accent">Industri & Migas.</span>
               </h1>
 
               <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-on-navy-muted md:text-[1.06rem]">
@@ -128,7 +129,7 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                       Upgrading Gardu Listrik 13,8 kV — Pendopo Field
                     </p>
                     <p className="text-[0.7rem] text-on-navy-muted">
-                      Dokumentasi Lapangan Company Profile Slide 24
+                      PT Pertamina EP Pendopo Field • Gardu Distribusi & Kubikel MV
                     </p>
                   </div>
                   <span className="shrink-0 bg-brand px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase">
@@ -150,7 +151,7 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                     />
                   </div>
                   <p className="px-3 py-2 text-[0.7rem] font-bold text-paper">
-                    Switchgear & Kubikel MV (Slide 23)
+                    Switchgear & Kubikel MV
                   </p>
                 </div>
                 <div className="overflow-hidden border border-paper/16 bg-navy-deep">
@@ -164,7 +165,7 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                     />
                   </div>
                   <p className="px-3 py-2 text-[0.7rem] font-bold text-paper">
-                    Heater Treater & FAT (Slide 43)
+                    Panel Kontrol & Heater Treater FAT
                   </p>
                 </div>
               </div>
@@ -334,8 +335,8 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                 </h3>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                Disajikan secara transparan berdasarkan Daftar Pengalaman Kerja (Slide 17–18) dan
-                Daftar Mitra/Relasi pada Company Profile 2026 (Slide 5 & 44).
+                Disajikan secara transparan berdasarkan rekam kontrak proyek terverifikasi
+                (2017–2026) serta daftar relasi korporasi dan kemitraan pemasaran resmi perusahaan.
               </p>
 
               <div className="mt-6">
@@ -401,7 +402,30 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
             }
           />
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Sector Quick Links */}
+          <div className="mt-7 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-extrabold tracking-wider text-muted uppercase">
+              Fokus Sektor:
+            </span>
+            {(
+              [
+                ["migas-energi", "Migas & Energi"],
+                ["industri-jaringan", "Industri & Jaringan MV"],
+                ["rumah-sakit", "Fasilitas Kesehatan"],
+                ["perumahan-gedung", "Perumahan & Kawasan"],
+              ] as const
+            ).map(([code, label]) => (
+              <Link
+                key={code}
+                to="/portofolio"
+                className="border border-line-strong bg-paper px-3 py-1.5 text-xs font-bold text-navy transition-colors hover:border-brand hover:text-brand"
+              >
+                {label} →
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredClusters.map((project) => (
               <article
                 key={project.id}
@@ -515,7 +539,7 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                 </div>
                 <div className="border-t border-line bg-paper p-4">
                   <div className="flex items-center justify-between gap-2 text-[0.68rem] font-bold tracking-wider text-brand uppercase">
-                    <span>Slide {item.sourceSlide}</span>
+                    <span>{GALLERY_CATEGORY_LABEL[item.category]}</span>
                     <span>Lihat Detail →</span>
                   </div>
                   <p className="mt-1 text-sm font-extrabold text-navy">{item.title}</p>

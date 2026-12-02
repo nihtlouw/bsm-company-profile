@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Download, FileText, MessageCircle, Phone } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ export function CtaBand({
     <section className="bg-page px-5 py-14 md:px-8 md:py-20">
       <div className="blueprint mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 border-l-4 border-brand px-6 py-10 text-on-navy shadow-lift md:flex-row md:items-center md:px-12 md:py-12">
         <div className="max-w-2xl">
-          <p className="text-xs font-extrabold tracking-[0.16em] text-brand-soft uppercase">
+          <p className="text-xs font-extrabold tracking-[0.16em] text-hero-accent uppercase">
             Undangan Tender • Prakualifikasi Vendor • RFQ
           </p>
           <h2 className="display mt-2.5 text-[clamp(1.55rem,2.8vw,2.25rem)] text-paper">
@@ -36,6 +36,9 @@ export function CtaBand({
 
 export function StickyCta() {
   const [show, setShow] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isFormRoute =
+    pathname.startsWith("/kontak") || pathname.startsWith("/kampanye-instalasi-listrik");
 
   useEffect(() => {
     const onScroll = () => {
@@ -82,16 +85,18 @@ export function StickyCta() {
         )}
       >
         <div className="mx-auto flex max-w-6xl gap-2 px-4">
-          <Button asChild size="sm" className="flex-1">
-            <Link to="/kontak">
-              <FileText className="size-4" />
-              RFQ / Tender
-            </Link>
-          </Button>
+          {!isFormRoute ? (
+            <Button asChild size="sm" className="flex-1">
+              <Link to="/kontak">
+                <FileText className="size-4" />
+                RFQ / Tender
+              </Link>
+            </Button>
+          ) : null}
           <Button asChild size="sm" variant="outline-light" className="flex-1">
             <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
               <Download className="size-4" />
-              PDF
+              Profil PDF
             </a>
           </Button>
           <Button asChild size="sm" variant="wa" className="flex-1">
