@@ -1,19 +1,43 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Download, Hammer, MessageCircle } from "lucide-react";
 import { CtaBand } from "@/components/site/cta";
+import { EnhancedPicture } from "@/components/site/enhanced-picture";
 import { MarketingShell, PageHero } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
 import { getCompanyProfileBundle } from "@/lib/company-profile-data";
 import { JsonLd } from "@/lib/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
-import { COMPANY, PROFILE_FILENAME, PROFILE_PDF, SERVICE_PAGES } from "@/lib/site-data";
+import {
+  CATEGORY_LABEL,
+  COMPANY,
+  OUR_PRODUCT_SHOWCASE,
+  PROFILE_FILENAME,
+  PROFILE_PDF,
+  SERVICE_PAGES,
+} from "@/lib/site-data";
+
+const SERVICE_CLUSTER_MAP: Record<string, string[]> = {
+  instalasi: ["pendopo-13kv-substation", "mv-network", "hospital-electrical", "residential-electrical"],
+  panel: ["pendopo-13kv-substation", "transformer-panels", "mv-network"],
+  "mekanikal-perpipaan": ["water-injection-piping", "rig-transmission-ramba", "hydrant-compressor-system"],
+  "general-supplier": ["water-injection-piping", "rig-transmission-ramba", "fat-heater-treater"],
+  "fabrikasi-karoseri": ["fat-heater-treater", "rig-transmission-ramba"],
+  commissioning: ["fat-heater-treater", "pendopo-13kv-substation", "transformer-panels"],
+  grounding: ["mv-network", "pendopo-13kv-substation", "residential-electrical"],
+};
 
 export const Route = createFileRoute("/layanan/$slug")({
   loader: async ({ params }) => {
     const bundle = await getCompanyProfileBundle();
     const service = bundle.services.find((s) => s.slug === params.slug);
     if (!service) throw notFound();
-    return { service, allServices: bundle.services };
+
+    const clusterIds = SERVICE_CLUSTER_MAP[service.slug] ?? [];
+    const relatedClusters = clusterIds
+      .map((cid) => bundle.clusters.find((c) => c.id === cid))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+    return { service, allServices: bundle.services, relatedClusters };
   },
   notFoundComponent: () => (
     <MarketingShell>
@@ -45,7 +69,7 @@ export const Route = createFileRoute("/layanan/$slug")({
 });
 
 function ServiceRoute() {
-  const { service: page, allServices } = Route.useLoaderData();
+  const { service: page, allServices, relatedClusters } = Route.useLoaderData();
 
   return (
     <MarketingShell>
@@ -97,11 +121,42 @@ function ServiceRoute() {
             </div>
 
             {page.fabricationItems.length > 0 ? (
-              <div className="mt-10">
-                <h2 className="display text-2xl text-navy">
-                  16 Produk Fabrikasi & Karoseri Bengkel BSM
+              <div className="mt-10 border-t border-line pt-8">
+                <p className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
+                  Bab 09 • Our Product (Dokumentasi Bengkel)
+                </p>
+                <h2 className="display mt-1.5 text-2xl text-navy">
+                  Showcase Visual & 16 Produk Fabrikasi / Karoseri BSM
                 </h2>
-                <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {OUR_PRODUCT_SHOWCASE.map((prod) => (
+                    <div
+                      key={prod.name}
+                      className="overflow-hidden border border-line bg-page shadow-card"
+                    >
+                      <div className="relative aspect-[16/10] overflow-hidden bg-navy">
+                        <EnhancedPicture
+                          webp={prod.image}
+                          jpg={prod.fallbackImage}
+                          alt={prod.name}
+                        />
+                        <span className="absolute top-2.5 left-2.5 bg-navy/92 px-2 py-0.5 text-[0.65rem] font-extrabold tracking-wider text-paper uppercase">
+                          {prod.category}
+                        </span>
+                      </div>
+                      <div className="p-4">
+                        <h3 className="text-sm font-extrabold text-navy">{prod.name}</h3>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-soft">{prod.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <h3 className="mt-7 text-xs font-extrabold tracking-[0.14em] text-navy uppercase">
+                  Daftar Lengkap 16 Item Katalog Our Product
+                </h3>
+                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {page.fabricationItems.map((item, idx) => (
                     <div
                       key={item.name}
@@ -131,6 +186,43 @@ function ServiceRoute() {
                 </li>
               ))}
             </ol>
+
+            {/* Related Project Case Studies */}
+            {relatedClusters.length > 0 ? (
+              <div className="mt-10 border-t border-line pt-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="display text-2xl text-navy">Studi Proyek Lapangan Terkait</h2>
+                  <Link
+                    to="/portofolio"
+                    className="text-xs font-extrabold text-brand hover:underline"
+                  >
+                    Buka Semua Portofolio →
+                  </Link>
+                </div>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {relatedClusters.map((c) => (
+                    <Link
+                      key={c.id}
+                      to="/proyek/$id"
+                      params={{ id: c.id }}
+                      className="group overflow-hidden border border-line bg-page shadow-card transition-colors hover:border-navy"
+                    >
+                      <div className="aspect-[16/10] overflow-hidden bg-navy">
+                        <EnhancedPicture webp={c.image} jpg={c.fallbackImage} alt={c.title} />
+                      </div>
+                      <div className="p-4">
+                        <span className="text-[0.65rem] font-extrabold tracking-wider text-brand uppercase">
+                          {CATEGORY_LABEL[c.category]} • {c.clientOrLocation}
+                        </span>
+                        <p className="mt-1 text-sm font-extrabold text-navy group-hover:text-brand">
+                          {c.title}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </article>
 
           <aside className="h-fit lg:sticky lg:top-28">
@@ -163,7 +255,7 @@ function ServiceRoute() {
                 <Button asChild variant="outline" className="w-full">
                   <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
                     <Download className="size-4" />
-                    Unduh Company Profile
+                    Buku Profil PDF (10 Hal.)
                   </a>
                 </Button>
               </div>

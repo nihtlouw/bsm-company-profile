@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Download, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, FileCheck2, Images, MessageCircle } from "lucide-react";
 import { CtaBand } from "@/components/site/cta";
 import { EnhancedPicture } from "@/components/site/enhanced-picture";
 import { MarketingShell, PageHero } from "@/components/site/inner-page";
@@ -10,11 +10,36 @@ import { breadcrumbJsonLd, projectJsonLd } from "@/lib/seo";
 import {
   CATEGORY_LABEL,
   COMPANY,
+  GALLERY_CATEGORY_LABEL,
   PROFILE_FILENAME,
   PROFILE_PDF,
   PROJECTS,
   WORK_FOOTNOTE,
 } from "@/lib/site-data";
+
+const CLUSTER_GALLERY_MAP: Record<string, string[]> = {
+  "pendopo-13kv-substation": ["gal-07", "gal-01", "gal-10"],
+  "mv-network": ["gal-06", "gal-11", "gal-02"],
+  "transformer-panels": ["gal-06", "gal-10", "gal-09"],
+  "hospital-electrical": ["gal-12", "gal-13"],
+  "water-injection-piping": ["gal-05", "gal-25", "gal-04"],
+  "fat-heater-treater": ["gal-04", "gal-07"],
+  "hydrant-compressor-system": ["gal-16", "gal-17"],
+  "residential-electrical": ["gal-11", "gal-09"],
+  "rig-transmission-ramba": ["gal-08", "gal-05"],
+};
+
+const CLUSTER_EXPERIENCE_MAP: Record<string, string[]> = {
+  "pendopo-13kv-substation": ["exp-24", "exp-10", "exp-05"],
+  "mv-network": ["exp-34", "exp-33", "exp-30", "exp-05"],
+  "transformer-panels": ["exp-26", "exp-28", "exp-23", "exp-29"],
+  "hospital-electrical": ["exp-31", "exp-27"],
+  "water-injection-piping": ["exp-16", "exp-01", "exp-15"],
+  "fat-heater-treater": ["exp-08", "exp-24", "exp-13"],
+  "hydrant-compressor-system": ["exp-02", "exp-06"],
+  "residential-electrical": ["exp-31", "exp-32"],
+  "rig-transmission-ramba": ["exp-05", "exp-25", "exp-21"],
+};
 
 export const Route = createFileRoute("/proyek/$id")({
   loader: async ({ params }) => {
@@ -22,7 +47,18 @@ export const Route = createFileRoute("/proyek/$id")({
     const project = bundle.clusters.find((c) => c.id === params.id);
     if (!project) throw notFound();
     const related = bundle.clusters.filter((c) => c.id !== params.id).slice(0, 3);
-    return { project, related };
+
+    const galleryIds = CLUSTER_GALLERY_MAP[project.id] ?? [];
+    const supportingPhotos = galleryIds
+      .map((gid) => bundle.gallery.find((g) => g.id === gid))
+      .filter((g): g is NonNullable<typeof g> => g !== undefined && g.image !== project.image);
+
+    const expIds = CLUSTER_EXPERIENCE_MAP[project.id] ?? [];
+    const relatedExperiences = expIds
+      .map((eid) => bundle.experiences.find((e) => e.id === eid))
+      .filter((e): e is NonNullable<typeof e> => e !== undefined);
+
+    return { project, related, supportingPhotos, relatedExperiences };
   },
   notFoundComponent: () => (
     <MarketingShell>
@@ -60,7 +96,7 @@ export const Route = createFileRoute("/proyek/$id")({
 });
 
 function ProjectRoute() {
-  const { project: p, related } = Route.useLoaderData();
+  const { project: p, related, supportingPhotos, relatedExperiences } = Route.useLoaderData();
 
   return (
     <MarketingShell>
@@ -96,24 +132,32 @@ function ProjectRoute() {
       <section className="bg-paper py-16 md:py-22">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <article>
-            <figure className="overflow-hidden border border-line bg-navy shadow-card">
-              <div className="aspect-[16/10] overflow-hidden">
-                <EnhancedPicture
-                  webp={p.image}
-                  jpg={p.fallbackImage}
-                  alt={p.title}
-                  width={1920}
-                  height={1080}
-                  priority
-                />
+            {/* Scope Breakdown Cards */}
+            <div>
+              <p className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
+                Rincian Lingkup Teknis
+              </p>
+              <h2 className="display mt-1.5 text-2xl text-navy">
+                Tahapan & Cakupan Pelaksanaan Pekerjaan
+              </h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {p.scope.map((item, idx) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 border border-line bg-page-warm p-4"
+                  >
+                    <span className="flex size-6 shrink-0 items-center justify-center bg-navy text-[0.7rem] font-extrabold text-paper tabular">
+                      0{idx + 1}
+                    </span>
+                    <p className="text-xs leading-relaxed font-semibold text-ink md:text-sm">
+                      {item}
+                    </p>
+                  </div>
+                ))}
               </div>
-              <figcaption className="border-t border-line bg-page-warm px-4 py-3 text-xs text-muted">
-                Dokumentasi Proyek PT Berjaya Sukses Makmur • Arsip:{" "}
-                <strong className="font-semibold text-ink">{p.sourceRef}</strong>
-              </figcaption>
-            </figure>
+            </div>
 
-            <h2 className="display mt-9 text-2xl text-navy">Pendekatan Teknis & Eksekusi</h2>
+            <h2 className="display mt-10 text-2xl text-navy">Pendekatan Teknis & Eksekusi</h2>
             <p className="mt-3 max-w-[64ch] text-[0.96rem] leading-relaxed text-ink-soft">
               {p.solution}
             </p>
@@ -123,8 +167,88 @@ function ProjectRoute() {
               {p.result}
             </p>
 
+            {/* Complementary Field & FAT Photos (no duplicate hero image) */}
+            {supportingPhotos.length > 0 ? (
+              <div className="mt-10 border-t border-line pt-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Images className="size-4 text-brand" aria-hidden="true" />
+                    <h3 className="text-sm font-extrabold tracking-wider text-navy uppercase">
+                      Dokumentasi Lapangan & FAT Terkait
+                    </h3>
+                  </div>
+                  <Link
+                    to="/galeri"
+                    className="text-xs font-extrabold text-brand hover:underline"
+                  >
+                    Buka Galeri 25 Foto →
+                  </Link>
+                </div>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {supportingPhotos.map((photo) => (
+                    <figure
+                      key={photo.id}
+                      className="overflow-hidden border border-line bg-page shadow-card"
+                    >
+                      <div className="aspect-[16/10] overflow-hidden bg-navy">
+                        <EnhancedPicture
+                          webp={photo.image}
+                          jpg={photo.fallbackImage}
+                          alt={photo.title}
+                          width={photo.width}
+                          height={photo.height}
+                        />
+                      </div>
+                      <figcaption className="p-3.5">
+                        <span className="text-[0.65rem] font-extrabold tracking-wider text-brand uppercase">
+                          {GALLERY_CATEGORY_LABEL[photo.category]}
+                        </span>
+                        <p className="mt-0.5 text-xs font-extrabold text-navy">{photo.title}</p>
+                        <p className="mt-1 text-[0.72rem] leading-relaxed text-ink-soft">
+                          {photo.caption}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {/* Matching Contracts from Experience Table */}
+            {relatedExperiences.length > 0 ? (
+              <div className="mt-10 border-t border-line pt-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <FileCheck2 className="size-4 text-brand" aria-hidden="true" />
+                    <h3 className="text-sm font-extrabold tracking-wider text-navy uppercase">
+                      Referensi Kontrak Sejenis pada Daftar Pengalaman
+                    </h3>
+                  </div>
+                  <a
+                    href="/portofolio#daftar-pengalaman"
+                    className="text-xs font-extrabold text-brand hover:underline"
+                  >
+                    Lihat Semua 34 Kontrak →
+                  </a>
+                </div>
+                <div className="mt-4 divide-y divide-line border border-line bg-page">
+                  {relatedExperiences.map((exp) => (
+                    <div key={exp.id} className="p-4 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-extrabold text-brand">{exp.clientOrLocation}</span>
+                        <span className="font-semibold text-muted tabular">
+                          {exp.dateLabel} • {exp.sourceRef}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-bold text-ink">{exp.title}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
             {/* Related Clusters */}
-            <div className="mt-12 border-t border-line pt-8">
+            <div className="mt-10 border-t border-line pt-8">
               <h3 className="text-sm font-extrabold tracking-wider text-navy uppercase">
                 Studi Proyek Lainnya
               </h3>
@@ -195,7 +319,7 @@ function ProjectRoute() {
               <Button asChild variant="ghost" className="w-full">
                 <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
                   <Download className="size-4" />
-                  Unduh Ringkasan PDF
+                  Buku Profil PDF (10 Hal.)
                 </a>
               </Button>
             </div>

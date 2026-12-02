@@ -15,6 +15,10 @@ const daftarIsiMigrationSql = readFileSync(
   new URL("../migrations/0003_complete_daftar_isi.sql", import.meta.url),
   "utf8",
 );
+const detailPolishMigrationSql = readFileSync(
+  new URL("../migrations/0004_detail_pages_polish.sql", import.meta.url),
+  "utf8",
+);
 
 test("0001_company_profile.sql applies cleanly alongside legacy public.services tables", async () => {
   const db = new PGlite();
@@ -45,6 +49,10 @@ test("0001_company_profile.sql applies cleanly alongside legacy public.services 
 
     await db.exec("BEGIN");
     await db.exec(daftarIsiMigrationSql);
+    await db.exec("COMMIT");
+
+    await db.exec("BEGIN");
+    await db.exec(detailPolishMigrationSql);
     await db.exec("COMMIT");
 
     const legacy = await db.query("SELECT name FROM public.services");

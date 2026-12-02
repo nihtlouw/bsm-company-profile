@@ -53,9 +53,9 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="Dokumentasi Visual Lapangan & Bengkel"
+        eyebrow="Bab 10 • Dokumentasi Visual Lapangan & Bengkel"
         title="Galeri Dokumentasi Proyek, Pengujian FAT & Produk Fabrikasi"
-        lead="24 dokumentasi foto pilihan dari kegiatan instalasi lapangan, ruang panel tegangan menengah, pengujian FAT bersama klien, hingga produk bengkel fabrikasi dan karoseri PT Berjaya Sukses Makmur."
+        lead={`${bundle.gallery.length} dokumentasi foto pilihan dari kegiatan instalasi gardu 13,8 kV, ruang kubikel tegangan menengah, perpipaan migas, transmisi RIG Ramba Field, pengujian FAT bersama klien, hingga produk bengkel fabrikasi dan karoseri PT Berjaya Sukses Makmur.`}
         breadcrumb={{ label: "Galeri" }}
         image="/images/enhanced/proyek-inspeksi-heater-treater-enhanced.webp"
         fallbackImage="/images/enhanced/proyek-inspeksi-heater-treater-enhanced.jpg"
