@@ -1292,7 +1292,7 @@ export const FAQ: FaqItem[] = [
     id: "faq-06",
     category: "Vendor",
     q: "Bagaimana cara mendapatkan dokumen legalitas lengkap untuk registrasi vendor (prakualifikasi)?",
-    a: "Ringkasan publik Company Profile 2026 dapat langsung diunduh dalam format PDF melalui halaman Tentang Kami. Untuk salinan dokumen prakualifikasi lengkap (Akta, NIB & lampiran KBLI, NPWP/SPPKP, sertifikat ISO, SIUJPTL, dan e-CHSEMS), silakan hubungi tim admin tender kami.",
+    a: "Buku Company Profile Edisi 2026 (10 halaman lengkap sesuai struktur 10 Bab Daftar Isi) dapat langsung diunduh dalam format PDF melalui Beranda maupun halaman Profil & Visi Misi. Untuk salinan dokumen prakualifikasi lengkap (Akta, SK AHU, NIB & lampiran 21 KBLI, NPWP/SPPKP, sertifikat ISO, SIUJPTL, dan e-CHSEMS), silakan hubungi tim admin tender kami.",
   },
 ];
 
@@ -1323,18 +1323,18 @@ export const SEO = {
   homeTitle: "PT Berjaya Sukses Makmur | Kontraktor Elektrikal, Mekanikal, Sipil & General Supplier",
   homeDescription:
     "PT Berjaya Sukses Makmur (BSM) — General Contractor & Supplier sejak 2014 di Palembang & Karawang. Spesialis jaringan listrik 6–20 kV, panel/trafo, perpipaan migas, hydrant, fabrikasi logam & pengadaan industri. Tersertifikasi ISO & e-CHSEMS Pertamina EP.",
-  profileTitle: "Tentang Kami, Visi Misi & Legalitas | PT Berjaya Sukses Makmur",
+  profileTitle: "Profil, Kata Pengantar, Visi Misi & Legalitas | PT Berjaya Sukses Makmur",
   profileDescription:
-    "Profil lengkap PT Berjaya Sukses Makmur sejak 2014: Visi, Misi, Nilai AKHLAK, NIB 0220104260475, 21 KBLI, sertifikasi ISO 9001/14001/45001, dan e-CHSEMS PT Pertamina EP.",
+    "Profil lengkap PT Berjaya Sukses Makmur sejak 2014: Kata Pengantar, Visi, Misi, Nilai AKHLAK, SK AHU, NIB 0220104260475, SPPKP, 21 KBLI, sertifikasi ISO 9001/14001/45001, dan e-CHSEMS PT Pertamina EP.",
   servicesTitle: "Layanan Kontraktor Elektrikal, Mekanikal, Fabrikasi & Supplier | PT BSM",
   servicesDescription:
-    "Lima pilar layanan PT Berjaya Sukses Makmur: Kontraktor Elektrikal 6–20 kV & SLO, Panel/RMU/Trafo, Mekanikal Perpipaan & Hydrant, General Supplier Migas, serta Fabrikasi & Karoseri.",
-  portfolioTitle: "Portofolio Proyek & 34 Rekam Pengalaman Kerja (2017–2026) | PT BSM",
+    "Lima pilar layanan PT Berjaya Sukses Makmur: Kontraktor Elektrikal 6–20 kV & SLO, Panel/RMU/Trafo, Mekanikal Perpipaan & Hydrant, General Supplier Migas, serta Katalog 16 Our Product Fabrikasi & Karoseri.",
+  portfolioTitle: "9 Klaster Proyek & 34 Rekam Pengalaman Kerja (2017–2026) | PT BSM",
   portfolioDescription:
-    "Dokumentasi proyek dan daftar 34 pengalaman kerja PT Berjaya Sukses Makmur pada sektor hulu migas (Pertamina EP), industri manufaktur, rumah sakit, dan kawasan industri.",
-  galleryTitle: "Galeri Dokumentasi Proyek, FAT & Fabrikasi | PT Berjaya Sukses Makmur",
+    "9 klaster dokumentasi proyek dan daftar 34 pengalaman kerja PT Berjaya Sukses Makmur pada sektor hulu migas (Pertamina EP), industri manufaktur, rumah sakit, dan kawasan industri.",
+  galleryTitle: "Galeri 25 Dokumentasi Proyek, FAT & Fabrikasi | PT Berjaya Sukses Makmur",
   galleryDescription:
-    "Galeri foto dokumentasi lapangan PT Berjaya Sukses Makmur: gardu 13,8 kV, kubikel MV, instalasi rumah sakit, perpipaan migas, sistem hydrant, FAT, dan produk fabrikasi.",
+    "25 foto dokumentasi lapangan PT Berjaya Sukses Makmur: gardu 13,8 kV, kubikel MV, instalasi rumah sakit, perpipaan migas, transmisi RIG Ramba Field, sistem hydrant, FAT, dan produk fabrikasi.",
   contactTitle: "Hubungi Kantor Palembang & Karawang | PT Berjaya Sukses Makmur",
   contactDescription:
     "Kontak resmi PT Berjaya Sukses Makmur untuk undangan tender, registrasi vendor, dan permintaan penawaran proyek elektrikal, mekanikal, sipil, serta pengadaan.",

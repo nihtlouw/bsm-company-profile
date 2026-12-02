@@ -25,7 +25,7 @@ function ProfileRoute() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Beranda", path: "/" },
-          { name: "Tentang Kami", path: "/profil-perusahaan" },
+          { name: "Profil & Visi Misi", path: "/profil-perusahaan" },
         ])}
       />
       <ProfilePage bundle={bundle} />

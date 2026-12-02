@@ -235,7 +235,7 @@ export function SiteHeader() {
               <Button asChild variant="outline" className="w-full">
                 <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
                   <Download className="size-4" />
-                  Unduh Ringkasan PDF
+                  Buku Profil PDF (10 Hal.)
                 </a>
               </Button>
             </div>
@@ -273,7 +273,10 @@ export function SiteFooter() {
               ))}
             </div>
             <p className="mt-4 text-xs text-on-navy-muted tabular">
-              NIB: {COMPANY.nib} • e-CHSEMS: {COMPANY.echsemsNo}
+              NIB: {COMPANY.nib} • AHU: {COMPANY.ahuNo}
+            </p>
+            <p className="mt-1 text-xs text-on-navy-muted tabular">
+              e-CHSEMS: {COMPANY.echsemsNo} • 21 KBLI Aktif
             </p>
           </div>
 
@@ -285,7 +288,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-on-navy-muted">
               <li>
                 <Link to="/profil-perusahaan" className="hover:text-paper">
-                  Tentang Kami & Legalitas
+                  Profil, Visi Misi & Legalitas
                 </Link>
               </li>
               <li>
@@ -293,7 +296,12 @@ export function SiteFooter() {
                   5 Pilar Layanan Utama
                 </Link>
               </li>
-              {SERVICES.slice(0, 4).map((s) => (
+              <li>
+                <a href="/layanan#our-product" className="hover:text-paper">
+                  Katalog 16 Our Product
+                </a>
+              </li>
+              {SERVICES.slice(0, 3).map((s) => (
                 <li key={s.slug}>
                   <Link
                     to="/layanan/$slug"
@@ -306,12 +314,12 @@ export function SiteFooter() {
               ))}
               <li>
                 <Link to="/portofolio" className="hover:text-paper">
-                  Portofolio & 34 Rekam Proyek
+                  9 Klaster & 34 Rekam Proyek
                 </Link>
               </li>
               <li>
                 <Link to="/galeri" className="hover:text-paper">
-                  Galeri Dokumentasi
+                  Galeri 25 Dokumentasi
                 </Link>
               </li>
               <li>
