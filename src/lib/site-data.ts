@@ -213,11 +213,98 @@ export const COMPANY = {
 
 export const NAV = [
   { id: "home", label: "Beranda", to: "/" as const },
-  { id: "company", label: "Profil & Visi Misi", to: "/profil-perusahaan" as const },
-  { id: "services", label: "Layanan", to: "/layanan" as const },
+  { id: "company", label: "Tentang Kami", to: "/profil-perusahaan" as const },
+  { id: "services", label: "Layanan & Produk", to: "/layanan" as const },
   { id: "work", label: "Portofolio", to: "/portofolio" as const },
   { id: "gallery", label: "Galeri", to: "/galeri" as const },
   { id: "contact", label: "Kontak", to: "/kontak" as const },
+] as const;
+
+export const SECTOR_SOLUTIONS = [
+  {
+    id: "industri",
+    label: "Pabrik & Kawasan Industri",
+    badge: "Manufaktur • Cikarang • Karawang • Sumatera",
+    headline: "Upgrade Daya Listrik Pabrik, Panel Distribusi & Utilitas Mekanikal Tanpa Mengganggu Target Produksi",
+    painPoint:
+      "Ekspansi lini produksi membutuhkan penambahan kapasitas daya MVA, penarikan kabel primer 20 kV, panel SDP/kubikel baru, hingga pengurusan SLO yang cepat dan sesuai regulasi.",
+    deliverables: [
+      "Upgrade daya listrik hingga 10.390 kVA lengkap perizinan & terbit SLO",
+      "Instalasi kabel primer 20 kV single-core, trafo distribusi & treatment oil trafo",
+      "Perakitan panel SDP, COS, Capacitor Bank, jalur cable tray & sistem grounding",
+      "Instalasi pompa hydrant pemadam, panel MCFA fire alarm & jaringan pipa kompresor",
+    ],
+    proofLabel: "Bukti Proyek Terkini (Februari 2026)",
+    proofText:
+      "PT Yili Indonesia Dairy — Upgrade daya 7.500 kVA ke 10.390 kVA, instalasi kabel primer 20 kV trafo 3.150 kVA & penerbitan SLO; serta proyek di GIIC, KITIC Deltamas & PT Motive Mulia.",
+    image: "/images/enhanced/proyek-panel-kubikel-mv-enhanced.webp",
+    fallbackImage: "/images/enhanced/proyek-panel-kubikel-mv-enhanced.jpg",
+    serviceSlug: "instalasi",
+    rfqScope: "Instalasi / Upgrade Daya & Jaringan MV (6–20 kV)",
+  },
+  {
+    id: "migas",
+    label: "Lapangan Hulu Migas & Energi",
+    badge: "e-CHSEMS Risiko Tinggi • Pertamina EP & PHR",
+    headline: "Eksekusi Elektrikal Gardu MV, Perpipaan Injeksi & Fasilitas Produksi Berstandar K3 Hulu Migas",
+    painPoint:
+      "Pekerjaan di wilayah kerja migas aktif menuntut kontraktor bersertifikat CSMS risiko tinggi, disiplin APD ketat, serta pengalaman menangani fasilitas kritikal di lapangan.",
+    deliverables: [
+      "Upgrading gardu distribusi 13,8 kV, pemasangan RMU & proteksi Auto Recloser",
+      "Konstruksi pipa air injeksi bertekanan, penyisipan trunkline & booster station",
+      "Rekondisi transmisi mekanis RIG, fabrikasi fire tube & perbaikan Heater Treater",
+      "Suplai suku cadang kontrol instrumen, BigJoe Fisher, valve & material WOWS",
+    ],
+    proofLabel: "Rekam Jejak Terverifikasi (2017–2024)",
+    proofText:
+      "25+ kontrak di PT Pertamina EP (Pendopo, Prabumulih, Jambi / PHR Zona 1, Ramba, Limau) didukung kualifikasi e-CHSEMS No. 9179/PEP/2026.",
+    image: "/images/enhanced/proyek-perpipaan-injeksi-migas-enhanced.webp",
+    fallbackImage: "/images/enhanced/proyek-perpipaan-injeksi-migas-enhanced.jpg",
+    serviceSlug: "mekanikal-perpipaan",
+    rfqScope: "Mekanikal, Perpipaan Migas & Sistem Hydrant",
+  },
+  {
+    id: "gedung-rs",
+    label: "Rumah Sakit & Kawasan Hunian",
+    badge: "Fasilitas Medis • Gedung • Infrastruktur Kawasan",
+    headline: "Distribusi Kelistrikan Andal, Rapi & Aman untuk Fasilitas Layanan Kesehatan serta Kawasan",
+    painPoint:
+      "Rumah sakit dan gedung pelayanan publik membutuhkan distribusi daya tanpa kedip, penataan jalur konduit plafon yang bersih, serta keamanan instalasi ruang rawat inap.",
+    deliverables: [
+      "Instalasi panel distribusi utama/sub-panel, kabel feeder & konduit fasilitas medis",
+      "Kelistrikan ruang rawat inap, koridor pelayanan, lobi & pencahayaan arsitektural",
+      "Pemasangan outdoor feeder pillar & jaringan distribusi kawasan perumahan",
+      "Instalasi tiang Penerangan Jalan Umum (PJU) & sistem proteksi petir/grounding",
+    ],
+    proofLabel: "Bukti Dokumentasi Lapangan",
+    proofText:
+      "Penyelesaian instalasi kelistrikan fasilitas rumah sakit (ruang rawat, koridor & lobi utama), gedung instansi Kemenkumham Jakarta, serta distribusi listrik perumahan.",
+    image: "/images/enhanced/proyek-instalasi-rs-lobi-enhanced.webp",
+    fallbackImage: "/images/enhanced/proyek-instalasi-rs-lobi-enhanced.jpg",
+    serviceSlug: "panel",
+    rfqScope: "Panel Switchgear, RMU & Transformator",
+  },
+  {
+    id: "fabrikasi",
+    label: "Fabrikasi Logam & Karoseri",
+    badge: "Workshop BSM • Custom Build & Rekondisi",
+    headline: "Produksi Tangki Industri, Komponen Mesin Pabrik, Karoseri Armada & Cetakan Sipil Presisi",
+    painPoint:
+      "Kebutuhan fabrikasi tangki, penggantian komponen conveyor/blower pabrik yang aus, maupun rekondisi karoseri truk dan bucket alat berat dengan spesifikasi custom.",
+    deliverables: [
+      "Fabrikasi tangki solar/air/CPO kapasitas 7.000 L – 10.000 L & tangki gandeng",
+      "Pembuatan & rekondisi karoseri tangki mobil, bak truk operasional & bak dump",
+      "Perakitan body screw conveyor, thrusher drum, ID fan blower & shell cyclone",
+      "Rekondisi bucket excavator SK 200, lori 2,75 ton & cetakan baja U-Ditch",
+    ],
+    proofLabel: "16 Lini Produk Bengkel Siap Pesan",
+    proofText:
+      "Dikerjakan oleh tim pengelasan dan fabrikasi berpengalaman dengan kontrol dimensi presisi serta opsi inspeksi bersama (FAT) sebelum pengiriman.",
+    image: "/images/enhanced/produk-tangki-gandeng-industri-enhanced.webp",
+    fallbackImage: "/images/enhanced/produk-tangki-gandeng-industri-enhanced.jpg",
+    serviceSlug: "fabrikasi-karoseri",
+    rfqScope: "Fabrikasi Logam, Tangki & Karoseri",
+  },
 ] as const;
 
 export const COMPANY_CHAPTERS = [

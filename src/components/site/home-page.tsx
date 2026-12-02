@@ -4,66 +4,74 @@ import {
   Award,
   Building2,
   CheckCircle2,
-  ChevronDown,
   Download,
   ExternalLink,
-  Mail,
+  Factory,
+  Flame,
+  Hammer,
+  Hospital,
   MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
-  Wrench,
 } from "lucide-react";
+import { useState } from "react";
 import { SiteShell } from "@/components/site/chrome";
-import { CtaBand } from "@/components/site/cta";
 import { EnhancedPicture } from "@/components/site/enhanced-picture";
 import { SectionHeading } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
 import {
-  ABOUT_FACTS,
   CATEGORY_LABEL,
   COMPANY,
-  COMPANY_CHAPTERS,
-  FOREWORD_PARAGRAPHS,
-  GALLERY_CATEGORY_LABEL,
   HOW_IT_WORKS,
-  OUR_PRODUCT_SHOWCASE,
-  PARTNERSHIP_SUPPORT_NOTE,
   PROFILE_FILENAME,
   PROFILE_PDF,
-  STATS,
+  SECTOR_SOLUTIONS,
   type SiteBundle,
 } from "@/lib/site-data";
-import { waLink } from "@/lib/utils";
+import { cn, waLink } from "@/lib/utils";
+
+const SECTOR_ICONS = {
+  industri: Factory,
+  migas: Flame,
+  "gedung-rs": Hospital,
+  fabrikasi: Hammer,
+} as const;
 
 export function HomePage({ bundle }: { bundle: SiteBundle }) {
-  const primaryPillars = bundle.services.slice(0, 5);
-  const featuredClusters = bundle.clusters.filter((c) => c.isFeatured).slice(0, 6);
-  const recentExperiences = bundle.experiences.slice(0, 6);
-  const featuredGallery = bundle.gallery.slice(0, 6);
+  const [activeSectorId, setActiveSectorId] = useState<string>(SECTOR_SOLUTIONS[0].id);
+
+  const activeSector =
+    SECTOR_SOLUTIONS.find((s) => s.id === activeSectorId) ?? SECTOR_SOLUTIONS[0];
+
+  const flagship =
+    bundle.clusters.find((c) => c.id === "pendopo-13kv-substation") ?? bundle.clusters[0];
+  const secondaryWins = bundle.clusters
+    .filter((c) => c.id === "mv-network" || c.id === "water-injection-piping")
+    .slice(0, 2);
 
   return (
     <SiteShell>
-      {/* SECTION 1: OPSI A NAVY INDUSTRIAL EPC HERO */}
+      {/* ACT 1: EXECUTIVE B2B PITCH HERO */}
       <section className="blueprint relative overflow-hidden border-b border-paper/10 pt-12 pb-16 text-on-navy md:pt-18 md:pb-24">
         <div className="relative mx-auto max-w-6xl px-5 md:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
             <div>
               <div className="inline-flex items-center gap-2.5 border border-paper/18 bg-paper/6 px-3.5 py-1.5 text-[0.72rem] font-extrabold tracking-[0.14em] text-paper uppercase">
                 <span className="size-2 bg-brand" />
-                General Contractor & Supplier • Sejak {bundle.identity.foundedYear}
+                Mitra Kontraktor & Pengadaan B2B • Sejak {bundle.identity.foundedYear}
               </div>
 
               <h1 className="display mt-5 text-[clamp(2.15rem,4.7vw,3.65rem)] leading-[1.08] text-paper">
-                Solusi Elektrikal, Mekanikal, Sipil & Pengadaan untuk{" "}
-                <span className="text-hero-accent">Industri & Migas.</span>
+                Eksekusi Elektrikal 6–20 kV, Mekanikal Migas & Fabrikasi{" "}
+                <span className="text-hero-accent">Siap Tender & Tepat Jadwal.</span>
               </h1>
 
-              <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-on-navy-muted md:text-[1.06rem]">
-                {bundle.identity.name} menangani konstruksi jaringan listrik 6–20 kV & SLO, gardu
-                panel/trafo, perpipaan lapangan migas, sistem hydrant, fabrikasi logam, hingga
-                suplai suku cadang operasional dengan dukungan kantor di{" "}
-                <strong className="font-semibold text-paper">Palembang</strong> dan{" "}
+              <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-on-navy-muted md:text-[1.06rem]">
+                Kami membantu pabrik manufaktur, lapangan hulu migas, dan pengelola fasilitas
+                menuntaskan instalasi gardu & jaringan MV, perpipaan bertekanan, fabrikasi bengkel,
+                hingga pengurusan SLO melalui tim bersertifikat di{" "}
+                <strong className="font-semibold text-paper">Palembang</strong> &{" "}
                 <strong className="font-semibold text-paper">Karawang</strong>.
               </p>
 
@@ -71,33 +79,27 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                 <Button asChild size="lg">
                   <Link to="/kontak">
                     <MessageCircle className="size-4" />
-                    Ajukan Penawaran / RFQ
+                    Konsultasi & Minta Penawaran
                   </Link>
                 </Button>
                 <Button asChild variant="outline-light" size="lg">
                   <Link to="/portofolio">
-                    Lihat 34+ Rekam Proyek
+                    Telusuri Bukti Proyek
                     <ArrowRight className="size-4" />
                   </Link>
                 </Button>
-                <Button asChild variant="ghost" size="lg" className="text-on-navy-muted hover:bg-paper/10 hover:text-paper">
-                  <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
-                    <Download className="size-4" />
-                    Profil PDF
-                  </a>
-                </Button>
               </div>
 
-              {/* HSE & ISO Trust Badges */}
+              {/* Instant Qualification Strip */}
               <div className="mt-9 grid gap-3 border-t border-paper/14 pt-6 sm:grid-cols-2">
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-extrabold tracking-wide text-paper uppercase">
-                      Lulus e-CHSEMS Pertamina EP
+                      Kualifikasi K3 Risiko Tinggi
                     </p>
                     <p className="mt-0.5 text-xs text-on-navy-muted">
-                      No. {COMPANY.echsemsNo} • Kategori Risiko Sedang & Tinggi (s.d. Des 2027)
+                      e-CHSEMS Pertamina EP ({COMPANY.echsemsNo}) • Berlaku s.d. Des 2027
                     </p>
                   </div>
                 </div>
@@ -105,17 +107,17 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                   <Award className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-extrabold tracking-wide text-paper uppercase">
-                      Standar Manajemen Terintegrasi
+                      Tersertifikasi & Siap Prakualifikasi
                     </p>
                     <p className="mt-0.5 text-xs text-on-navy-muted">
-                      ISO 9001:2015 • ISO 14001:2015 • ISO 45001:2018 & Personel SKTTK
+                      ISO 9001 • 14001 • 45001, SIUJPTL, SKTTK & 21 Kode KBLI
                     </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Hero Visual Showcase */}
+            {/* Hero Flagship Composition */}
             <div className="relative">
               <div className="overflow-hidden border border-paper/20 bg-navy-deep shadow-lift">
                 <div className="aspect-[16/10] w-full overflow-hidden">
@@ -134,7 +136,7 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                       Upgrading Gardu Listrik 13,8 kV — Pendopo Field
                     </p>
                     <p className="text-[0.7rem] text-on-navy-muted">
-                      PT Pertamina EP Pendopo Field • Gardu Distribusi & Kubikel MV
+                      PT Pertamina EP • Konstruksi Gardu, Kubikel MV & Uji FAT
                     </p>
                   </div>
                   <span className="shrink-0 bg-brand px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase">
@@ -143,34 +145,24 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
                 </div>
               </div>
 
-              {/* Secondary inset card */}
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                <div className="overflow-hidden border border-paper/16 bg-navy-deep">
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <EnhancedPicture
-                      webp="/images/enhanced/proyek-panel-kubikel-mv-enhanced.webp"
-                      jpg="/images/enhanced/proyek-panel-kubikel-mv-enhanced.jpg"
-                      alt="Instalasi Panel & Kubikel Medium Voltage Switchgear"
-                      width={960}
-                      height={633}
-                    />
-                  </div>
-                  <p className="px-3 py-2 text-[0.7rem] font-bold text-paper">
-                    Switchgear & Kubikel MV
+              {/* Key Numbers Floating Strip */}
+              <div className="mt-3 grid grid-cols-3 gap-2.5 text-center">
+                <div className="border border-paper/16 bg-navy-deep px-3 py-3">
+                  <p className="display text-2xl font-extrabold text-hero-accent tabular">34+</p>
+                  <p className="mt-0.5 text-[0.68rem] font-bold text-on-navy-muted uppercase">
+                    Kontrak Tercatat
                   </p>
                 </div>
-                <div className="overflow-hidden border border-paper/16 bg-navy-deep">
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <EnhancedPicture
-                      webp="/images/enhanced/proyek-inspeksi-heater-treater-enhanced.webp"
-                      jpg="/images/enhanced/proyek-inspeksi-heater-treater-enhanced.jpg"
-                      alt="Inspeksi Panel Kontrol & Heater Treater Migas"
-                      width={960}
-                      height={540}
-                    />
-                  </div>
-                  <p className="px-3 py-2 text-[0.7rem] font-bold text-paper">
-                    Panel Kontrol & Heater Treater FAT
+                <div className="border border-paper/16 bg-navy-deep px-3 py-3">
+                  <p className="display text-2xl font-extrabold text-paper tabular">10,39 MVA</p>
+                  <p className="mt-0.5 text-[0.68rem] font-bold text-on-navy-muted uppercase">
+                    Rekor Upgrade & SLO
+                  </p>
+                </div>
+                <div className="border border-paper/16 bg-navy-deep px-3 py-3">
+                  <p className="display text-2xl font-extrabold text-paper tabular">2 Wilayah</p>
+                  <p className="mt-0.5 text-[0.68rem] font-bold text-on-navy-muted uppercase">
+                    Sumatera & Jawa
                   </p>
                 </div>
               </div>
@@ -179,738 +171,447 @@ export function HomePage({ bundle }: { bundle: SiteBundle }) {
         </div>
       </section>
 
-      {/* SECTION 2: METRICS STRIP (CLEAN WHITE) */}
-      <section aria-label="Ringkasan capaian perusahaan" className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {STATS.map((item) => (
-            <div key={item.label} className="px-6 py-7 md:px-8">
-              <p className="display text-4xl font-extrabold text-navy tabular">{item.value}</p>
-              <p className="mt-1.5 text-sm font-extrabold text-ink">{item.label}</p>
-              <p className="mt-0.5 text-xs text-muted">{item.note}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 2B: RINGKASAN EKSEKUTIF COMPANY PROFILE (BAB 01–07 DAFTAR ISI) */}
-      <section id="ringkasan-profil" className="border-b border-line bg-paper py-16 md:py-22">
+      {/* ACT 2: TRUSTED CLIENT ROSTER RIBBON */}
+      <section aria-label="Pemberi kerja terverifikasi" className="border-b border-line bg-paper py-6">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <SectionHeading
-            eyebrow="Company Profile Edisi 2026 • Bab 01–07"
-            title="Kata Pengantar, Profil, Visi Misi, Nilai AKHLAK & Legalitas Korporasi"
-            description="Rangkuman eksekutif seluruh bab utama buku Company Profile PT Berjaya Sukses Makmur untuk memudahkan evaluasi awal oleh tim pengadaan, engineering, dan pemberi kerja."
-            rightSlot={
-              <div className="flex flex-wrap gap-2.5">
-                <Button asChild variant="outline" size="sm">
-                  <Link to="/profil-perusahaan">
-                    Profil & Legalitas Lengkap
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
-                <Button asChild size="sm">
-                  <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
-                    <Download className="size-4" />
-                    Buku Profil PDF (10 Hal.)
-                  </a>
-                </Button>
-              </div>
-            }
-          />
-
-          {/* Bab 01: Interactive 10-Chapter Daftar Isi Strip */}
-          <div className="mt-8 border border-line bg-page p-5 md:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
-              <p className="text-xs font-extrabold tracking-[0.14em] text-navy uppercase">
-                Bab 01 • Indeks 10 Bab Resmi Company Profile
-              </p>
-              <span className="text-xs text-muted">
-                Klik bab untuk menelusuri bagian terkait secara langsung
-              </span>
-            </div>
-            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-              {COMPANY_CHAPTERS.map((chap) => (
-                <a
-                  key={chap.code}
-                  href={chap.href}
-                  className="group flex items-start gap-2.5 border border-line bg-paper p-3 transition-colors hover:border-brand"
-                >
-                  <span className="flex size-6 shrink-0 items-center justify-center bg-navy text-[0.68rem] font-extrabold text-paper tabular group-hover:bg-brand">
-                    {chap.code}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-extrabold text-navy group-hover:text-brand">
-                      {chap.title}
-                    </p>
-                    <p className="mt-0.5 line-clamp-2 text-[0.68rem] leading-snug text-muted">
-                      {chap.desc}
-                    </p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Bab 02-03 (Kata Pengantar & Profil) + Bab 06-07 (Data & Dokumen Perusahaan) */}
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1.12fr_0.88fr]">
-            <div className="border border-line bg-page-warm p-6 shadow-card md:p-8">
-              <span className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
-                Bab 02 & 03 • Kata Pengantar & Profil Perusahaan
-              </span>
-              <h3 className="display mt-2 text-2xl text-navy">
-                Komitmen Manajemen Konstruksi, K3 & Kemitraan Terintegrasi
-              </h3>
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
-                <p>{FOREWORD_PARAGRAPHS[0]}</p>
-                <p>{FOREWORD_PARAGRAPHS[2]}</p>
-                <p>{bundle.identity.summary}</p>
-              </div>
-              <div className="mt-5 border-l-4 border-brand bg-paper p-4 text-xs leading-relaxed text-ink">
-                <strong className="font-extrabold text-navy">
-                  Sinergi Prinsipal & Dukungan Workshop:{" "}
-                </strong>
-                {PARTNERSHIP_SUPPORT_NOTE}
-              </div>
-            </div>
-
-            <div className="border border-line bg-page p-6 shadow-card md:p-8">
-              <span className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
-                Bab 06 & 07 • Data & Dokumen Perusahaan
-              </span>
-              <h3 className="display mt-2 text-2xl text-navy">
-                Identitas Badan Hukum & Kualifikasi K3
-              </h3>
-              <dl className="mt-4 divide-y divide-line">
-                {ABOUT_FACTS.map((fact) => (
-                  <div key={fact.label} className="py-2.5">
-                    <dt className="text-[0.68rem] font-bold tracking-wider text-muted uppercase">
-                      {fact.label}
-                    </dt>
-                    <dd className="mt-0.5 text-xs font-extrabold text-ink md:text-sm">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-4">
-                {["ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018", "SIUJPTL / IUJPTL", "4 SKTTK APEI"].map(
-                  (badge) => (
-                    <span
-                      key={badge}
-                      className="border border-line-strong bg-paper px-2.5 py-1 text-[0.68rem] font-extrabold text-navy"
-                    >
-                      {badge}
-                    </span>
-                  ),
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Bab 04 (Visi & Misi) + Bab 05 (Nilai Perusahaan AKHLAK) */}
-          <div className="mt-8 grid gap-8 lg:grid-cols-2">
-            <div className="blueprint flex flex-col justify-between p-7 text-on-navy shadow-card md:p-8">
-              <div>
-                <span className="inline-block bg-brand px-2.5 py-1 text-[0.68rem] font-extrabold tracking-widest text-paper uppercase">
-                  Bab 04 • Visi Perusahaan
-                </span>
-                <p className="display-quote mt-4 text-lg text-paper md:text-xl">
-                  “{bundle.visionMission.vision}”
-                </p>
-                <ul className="mt-5 space-y-2.5 border-t border-paper/15 pt-4 text-xs leading-relaxed text-on-navy-muted md:text-sm">
-                  {bundle.visionMission.missions.map((mission, idx) => (
-                    <li key={mission} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 font-extrabold text-hero-accent tabular">
-                        0{idx + 1}.
-                      </span>
-                      <span>{mission}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-5 border-t border-paper/15 pt-4">
-                <p className="text-[0.68rem] font-extrabold tracking-wider text-hero-accent uppercase">
-                  Prinsip Operasional
-                </p>
-                <p className="mt-1 text-xs font-semibold text-paper md:text-sm">
-                  {bundle.visionMission.workPrinciple}
-                </p>
-              </div>
-            </div>
-
-            <div className="border border-line bg-paper p-7 shadow-card md:p-8">
-              <span className="text-xs font-extrabold tracking-[0.14em] text-brand uppercase">
-                Bab 05 • Nilai Inti Perusahaan
-              </span>
-              <h3 className="display mt-2 text-2xl text-navy">
-                Budaya Kerja AKHLAK, Profesionalitas & Disiplin
-              </h3>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {bundle.coreValues.map((val) => (
-                  <div key={val.name} className="border border-line bg-page-warm p-3.5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex size-7 shrink-0 items-center justify-center bg-brand text-xs font-extrabold text-paper">
-                        {val.code}
-                      </span>
-                      <p className="text-sm font-extrabold text-navy">{val.name}</p>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-ink-soft">{val.desc}</p>
-                  </div>
-                ))}
-              </div>
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <p className="shrink-0 text-xs font-extrabold tracking-[0.12em] text-muted uppercase">
+              Dipercaya pada Proyek & Pengadaan:
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-extrabold text-navy md:text-[0.8rem]">
+              <span>PT Pertamina EP (5 Field)</span>
+              <span className="text-line-strong">•</span>
+              <span>PHR Zona 1 Jambi</span>
+              <span className="text-line-strong">•</span>
+              <span>PT Yili Indonesia Dairy</span>
+              <span className="text-line-strong">•</span>
+              <span>PT Leighton Contractors</span>
+              <span className="text-line-strong">•</span>
+              <span>PT Motive Mulia</span>
+              <span className="text-line-strong">•</span>
+              <span>Kemenkumham</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: 5 PILAR LAYANAN TERINTEGRASI */}
+      {/* ACT 3: INTERACTIVE CLIENT-NEED SOLUTION SWITCHER (UNIQUE TO BERANDA!) */}
       <section className="bg-page py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Bidang Usaha & Kapabilitas"
-            title="Lima Pilar Layanan Konstruksi, Fabrikasi & Pengadaan"
-            description="Dirancang untuk memenuhi kebutuhan proyek hulu migas, pabrik manufaktur, kawasan industri, hingga fasilitas layanan kesehatan secara menyeluruh."
+            eyebrow="Solusi Berbasis Kebutuhan Klien"
+            title="Apa Tantangan Fasilitas yang Sedang Anda Siapkan?"
+            description="Pilih sektor fasilitas Anda untuk melihat cakupan teknis, deliverables nyata, dan bukti pekerjaan relevan yang langsung siap kami tangani."
+          />
+
+          {/* Interactive Sector Tabs */}
+          <div
+            role="tablist"
+            aria-label="Pilih sektor kebutuhan proyek"
+            className="mt-8 grid grid-cols-2 gap-2.5 lg:grid-cols-4"
+          >
+            {SECTOR_SOLUTIONS.map((sec) => {
+              const active = sec.id === activeSector.id;
+              const Icon = SECTOR_ICONS[sec.id];
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveSectorId(sec.id)}
+                  className={cn(
+                    "flex items-center gap-3 border p-4 text-left transition-all",
+                    active
+                      ? "border-navy bg-navy text-paper shadow-card"
+                      : "border-line-strong bg-paper text-navy hover:border-navy",
+                  )}
+                >
+                  <Icon
+                    className={cn("size-5 shrink-0", active ? "text-hero-accent" : "text-brand")}
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-extrabold tracking-wide uppercase md:text-[0.8rem]">
+                    {sec.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Solution Split Panel */}
+          <div
+            role="tabpanel"
+            className="mt-6 grid overflow-hidden border border-line bg-paper shadow-lift lg:grid-cols-12"
+          >
+            <div className="flex flex-col justify-between p-6 md:p-9 lg:col-span-7">
+              <div>
+                <span className="inline-block bg-page-warm px-3 py-1 text-[0.7rem] font-extrabold tracking-wider text-brand uppercase">
+                  {activeSector.badge}
+                </span>
+                <h3 className="display mt-3.5 text-2xl leading-snug text-navy md:text-[1.75rem]">
+                  {activeSector.headline}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                  {activeSector.painPoint}
+                </p>
+
+                <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                  {activeSector.deliverables.map((d) => (
+                    <div
+                      key={d}
+                      className="flex items-start gap-2.5 border border-line bg-page-warm p-3 text-xs font-semibold text-ink"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 size-4 shrink-0 text-brand"
+                        aria-hidden="true"
+                      />
+                      <span>{d}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-7 border-t border-line pt-5">
+                <p className="text-[0.7rem] font-extrabold tracking-wider text-navy uppercase">
+                  {activeSector.proofLabel}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                  {activeSector.proofText}
+                </p>
+
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <Button asChild>
+                    <a
+                      href={`/kontak?scope=${encodeURIComponent(activeSector.rfqScope)}`}
+                    >
+                      <MessageCircle className="size-4" />
+                      Minta Estimasi Sektor Ini
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link to="/layanan/$slug" params={{ slug: activeSector.serviceSlug }}>
+                      Spesifikasi Teknis Lengkap
+                      <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative min-h-[280px] bg-navy lg:col-span-5">
+              <EnhancedPicture
+                webp={activeSector.image}
+                jpg={activeSector.fallbackImage}
+                alt={activeSector.headline}
+                className="h-full w-full"
+                imgClassName="h-full w-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/70 to-transparent p-5 text-paper">
+                <p className="text-[0.68rem] font-extrabold tracking-widest text-hero-accent uppercase">
+                  Dokumentasi Asli BSM
+                </p>
+                <p className="mt-1 text-sm font-bold">{activeSector.label}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ACT 4: ASYMMETRIC EDITORIAL SPOTLIGHT — 3 BUKTI EKSEKUSI UTAMA */}
+      <section className="border-t border-line bg-paper py-16 md:py-22">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <SectionHeading
+            eyebrow="Bukti Nyata di Lapangan"
+            title="Tiga Sorotan Eksekusi Proyek Strategis"
+            description="Bukan sekadar daftar layanan — berikut contoh nyata penyelesaian konstruksi gardu tegangan menengah, ekspansi daya pabrik, dan perpipaan migas."
             rightSlot={
               <Button asChild variant="outline">
-                <Link to="/layanan">
-                  Lihat Semua Layanan
+                <Link to="/portofolio">
+                  Buka Semua 34 Rekam Kontrak
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>
             }
           />
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {primaryPillars.map((service) => (
-              <article
-                key={service.slug}
-                className="group flex flex-col overflow-hidden border border-line bg-card shadow-card transition-shadow hover:shadow-lift"
-              >
+          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+            {/* Primary Asymmetric Feature (7 cols) */}
+            {flagship ? (
+              <article className="group flex flex-col justify-between overflow-hidden border border-line bg-navy-deep text-on-navy shadow-card lg:col-span-7">
                 <div className="relative aspect-[16/10] overflow-hidden bg-navy">
                   <EnhancedPicture
-                    webp={service.image}
-                    jpg={service.fallbackImage}
-                    alt={service.title}
+                    webp={flagship.image}
+                    jpg={flagship.fallbackImage}
+                    alt={flagship.title}
                     imgClassName="transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute top-3 left-3 bg-navy/92 px-2.5 py-1 text-xs font-extrabold tracking-wider text-paper tabular">
-                    PILAR {service.pillarCode}
+                  <span className="absolute top-4 left-4 bg-brand px-3 py-1 text-xs font-extrabold tracking-wider text-paper uppercase">
+                    Studi Utama • {CATEGORY_LABEL[flagship.category]}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-extrabold leading-snug text-navy group-hover:text-brand">
-                    <Link to="/layanan/$slug" params={{ slug: service.slug }}>
-                      {service.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
-                    {service.description}
-                  </p>
+                <div className="flex flex-1 flex-col justify-between p-6 md:p-8">
+                  <div>
+                    <p className="text-xs font-extrabold tracking-wider text-hero-accent uppercase">
+                      {flagship.clientOrLocation} • {flagship.dateLabel}
+                    </p>
+                    <h3 className="display mt-2 text-2xl text-paper md:text-3xl">
+                      <Link
+                        to="/proyek/$id"
+                        params={{ id: flagship.id }}
+                        className="hover:text-hero-accent"
+                      >
+                        {flagship.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-on-navy-muted">
+                      {flagship.result}
+                    </p>
+                  </div>
 
-                  <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-xs text-ink-soft">
-                    {service.highlights.slice(0, 3).map((h) => (
-                      <li key={h} className="flex items-start gap-2">
-                        <CheckCircle2
-                          className="mt-0.5 size-3.5 shrink-0 text-brand"
-                          aria-hidden="true"
-                        />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto pt-5">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-paper/14 pt-5">
+                    <div className="flex flex-wrap gap-2">
+                      {["Gardu 13,8 kV", "Kubikel MV", "Lulus FAT"].map((tag) => (
+                        <span
+                          key={tag}
+                          className="border border-paper/20 bg-paper/8 px-2.5 py-1 text-[0.7rem] font-bold text-paper"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                     <Link
-                      to="/layanan/$slug"
-                      params={{ slug: service.slug }}
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-navy uppercase hover:text-brand"
+                      to="/proyek/$id"
+                      params={{ id: flagship.id }}
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-hero-accent uppercase hover:underline"
                     >
-                      Rincian Teknis Layanan
-                      <ArrowRight className="size-3.5" />
+                      Baca Studi Kasus <ArrowRight className="size-3.5" />
                     </Link>
                   </div>
                 </div>
               </article>
-            ))}
+            ) : null}
 
-            {/* Specialist Support Card */}
-            <div className="blueprint flex flex-col justify-between p-6 text-on-navy shadow-card">
-              <div>
-                <span className="inline-flex items-center gap-1.5 bg-brand px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase">
-                  <Wrench className="size-3.5" /> Layanan Spesialis
-                </span>
-                <h3 className="display mt-4 text-2xl text-paper">
-                  FAT, Commissioning, Proteksi & Pemeliharaan
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-on-navy-muted">
-                  Mendukung Factory Acceptance Test (FAT) panel MV/valve/heater treater, treatment
-                  oil trafo, normalisasi SKTM, hingga pemasangan proteksi Auto Recloser.
-                </p>
-                <div className="mt-5 space-y-2 border-t border-paper/14 pt-4 text-xs">
-                  <Link
-                    to="/layanan/$slug"
-                    params={{ slug: "commissioning" }}
-                    className="flex items-center justify-between py-1 font-bold text-paper hover:text-brand-soft"
-                  >
-                    <span>→ FAT, Pengujian & Pemeliharaan</span>
-                    <ArrowRight className="size-3.5" />
-                  </Link>
-                  <Link
-                    to="/layanan/$slug"
-                    params={{ slug: "grounding" }}
-                    className="flex items-center justify-between py-1 font-bold text-paper hover:text-brand-soft"
-                  >
-                    <span>→ Proteksi Jaringan & Grounding</span>
-                    <ArrowRight className="size-3.5" />
-                  </Link>
+            {/* Right Stacked Wins (5 cols) */}
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              {secondaryWins.map((win) => (
+                <article
+                  key={win.id}
+                  className="group flex flex-1 flex-col justify-between border border-line bg-page-warm p-6 shadow-card transition-colors hover:border-navy"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-extrabold text-brand uppercase">
+                        {CATEGORY_LABEL[win.category]}
+                      </span>
+                      <span className="font-semibold text-muted tabular">{win.dateLabel}</span>
+                    </div>
+                    <h3 className="display mt-2 text-xl text-navy group-hover:text-brand">
+                      <Link to="/proyek/$id" params={{ id: win.id }}>
+                        {win.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-soft">{win.result}</p>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs">
+                    <span className="font-bold text-navy">{win.clientOrLocation}</span>
+                    <Link
+                      to="/proyek/$id"
+                      params={{ id: win.id }}
+                      className="inline-flex items-center gap-1 font-extrabold text-brand uppercase hover:underline"
+                    >
+                      Detail <ArrowRight className="size-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+
+              {/* Visual Proof Prompt to Galeri */}
+              <Link
+                to="/galeri"
+                className="group flex items-center justify-between border border-navy bg-paper p-5 transition-colors hover:bg-navy hover:text-paper"
+              >
+                <div>
+                  <p className="text-[0.7rem] font-extrabold tracking-wider text-brand uppercase group-hover:text-hero-accent">
+                    Inspeksi Visual Tanpa Filter
+                  </p>
+                  <p className="mt-0.5 text-sm font-extrabold text-navy group-hover:text-paper">
+                    Lihat 25 Foto Lapangan, Ruang Panel & FAT →
+                  </p>
                 </div>
-              </div>
-
-              <Button asChild className="mt-6 w-full">
-                <Link to="/kontak">Konsultasikan Kebutuhan Teknis</Link>
-              </Button>
+                <ArrowRight className="size-5 shrink-0 text-navy group-hover:text-paper" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: WHY CHOOSE BSM & VERIFIED CLIENT ECOSYSTEM */}
-      <section className="bg-paper py-16 md:py-22">
+      {/* ACT 5: WHY CLIENTS CHOOSE BSM + 4-STEP EXECUTION WORKFLOW */}
+      <section className="blueprint border-y border-paper/10 py-16 text-on-navy md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div>
-              <SectionHeading
-                eyebrow="Mengapa PT Berjaya Sukses Makmur"
-                title="Standar Keselamatan Migas, Ketepatan Spesifikasi & Eksekusi Terukur"
-                description={bundle.identity.operationalApproach}
-              />
+              <div className="flex items-center gap-2.5">
+                <span className="h-[2.5px] w-7 bg-brand" />
+                <p className="eyebrow text-hero-accent">Keunggulan Kompetitif BSM</p>
+              </div>
+              <h2 className="display mt-2.5 text-[clamp(1.75rem,3.2vw,2.5rem)] text-paper">
+                Mengapa Tim Engineering & Procurement Memilih Kami?
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-on-navy-muted md:text-base">
+                Kami memangkas risiko keterlambatan proyek melalui integrasi pengadaan material,
+                fabrikasi bengkel, konstruksi lapangan berstandar K3 migas, hingga terbitnya izin
+                operasi (SLO).
+              </p>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {bundle.advantages.map((adv, idx) => (
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                {bundle.advantages.slice(0, 4).map((adv) => (
                   <div
                     key={adv.title}
-                    className="border border-line bg-page-warm p-5 transition-colors hover:border-navy/40"
+                    className="border border-paper/14 bg-navy-deep/75 p-4"
                   >
-                    <span className="text-xs font-extrabold tracking-widest text-brand tabular">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="mt-2 text-base font-extrabold text-navy">{adv.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-ink-soft">{adv.desc}</p>
+                    <h3 className="text-sm font-extrabold text-paper">{adv.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-on-navy-muted">{adv.desc}</p>
                   </div>
                 ))}
               </div>
-            </div>
 
-            {/* Verified Clients & Ecosystem Box */}
-            <div className="border border-line bg-page p-6 md:p-8">
-              <div className="flex items-center gap-2.5">
-                <Building2 className="size-5 text-brand" aria-hidden="true" />
-                <h3 className="text-lg font-extrabold text-navy">
-                  Rekam Jejak Pemberi Kerja & Kemitraan
-                </h3>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-muted">
-                Disajikan secara transparan berdasarkan rekam kontrak proyek terverifikasi
-                (2017–2026) serta daftar relasi korporasi dan kemitraan pemasaran resmi perusahaan.
-              </p>
-
-              <div className="mt-6">
-                <p className="text-[0.7rem] font-extrabold tracking-[0.12em] text-navy uppercase">
-                  Tercatat pada Tabel Pengalaman Proyek (2017–2026)
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {bundle.clientsPartners.verifiedFromExperienceTable.map((c) => (
-                    <span
-                      key={c}
-                      className="border border-line-strong bg-paper px-3 py-1.5 text-xs font-bold text-ink"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-line pt-5">
-                <p className="text-[0.7rem] font-extrabold tracking-[0.12em] text-muted uppercase">
-                  Entitas & Mitra Pemasaran Tercantum di Buku Profil
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {bundle.clientsPartners.listedInProfileBook.map((p) => (
-                    <span
-                      key={p}
-                      className="border border-line bg-paper/75 px-2.5 py-1 text-xs font-semibold text-ink-soft"
-                    >
-                      {p}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-line pt-5">
-                <Link
-                  to="/profil-perusahaan"
-                  className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-brand uppercase hover:underline"
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Button asChild variant="outline-light" size="sm">
+                  <Link to="/profil-perusahaan">
+                    <Building2 className="size-4" />
+                    Cek Legalitas, KBLI & Sertifikat Vendor
+                  </Link>
+                </Button>
+                <a
+                  href={PROFILE_PDF}
+                  download={PROFILE_FILENAME}
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-hero-accent uppercase hover:underline"
                 >
-                  Lihat Legalitas, NIB, 21 KBLI & Sertifikat Lengkap
-                  <ArrowRight className="size-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: FEATURED PORTFOLIO CLUSTERS & RECENT CONTRACTS */}
-      <section className="border-y border-line bg-page-warm py-16 md:py-22">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <SectionHeading
-            eyebrow="Portofolio & Bukti Lapangan"
-            title="Dokumentasi Proyek Utama & Kontrak Terbaru"
-            description="Rangkuman klaster dokumentasi lapangan beserta cuplikan kontrak kerja terbaru hingga tahun 2026."
-            rightSlot={
-              <Button asChild>
-                <Link to="/portofolio">
-                  Buka 34 Riwayat Pekerjaan
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-            }
-          />
-
-          {/* Sector Quick Links */}
-          <div className="mt-7 flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-extrabold tracking-wider text-muted uppercase">
-              Fokus Sektor:
-            </span>
-            {(
-              [
-                ["migas-energi", "Migas & Energi"],
-                ["industri-jaringan", "Industri & Jaringan MV"],
-                ["rumah-sakit", "Fasilitas Kesehatan"],
-                ["perumahan-gedung", "Perumahan & Kawasan"],
-              ] as const
-            ).map(([code, label]) => (
-              <Link
-                key={code}
-                to="/portofolio"
-                className="border border-line-strong bg-paper px-3 py-1.5 text-xs font-bold text-navy transition-colors hover:border-brand hover:text-brand"
-              >
-                {label} →
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredClusters.map((project) => (
-              <article
-                key={project.id}
-                className="group flex flex-col overflow-hidden border border-line bg-paper shadow-card transition-shadow hover:shadow-lift"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-navy">
-                  <EnhancedPicture
-                    webp={project.image}
-                    jpg={project.fallbackImage}
-                    alt={project.title}
-                    imgClassName="transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute top-3 left-3 bg-navy/92 px-2.5 py-1 text-[0.68rem] font-bold tracking-wider text-paper uppercase">
-                    {CATEGORY_LABEL[project.category]}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="text-xs font-bold text-brand">{project.clientOrLocation}</p>
-                  <h3 className="mt-1.5 text-lg font-extrabold leading-snug text-navy group-hover:text-brand">
-                    <Link to="/proyek/$id" params={{ id: project.id }}>
-                      {project.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-ink-soft">
-                    {project.background}
-                  </p>
-                  <div className="mt-auto flex items-center justify-between border-t border-line pt-4 text-xs">
-                    <span className="font-semibold text-muted tabular">{project.dateLabel}</span>
-                    <Link
-                      to="/proyek/$id"
-                      params={{ id: project.id }}
-                      className="inline-flex items-center gap-1 font-extrabold text-navy hover:text-brand"
-                    >
-                      Studi Proyek <ArrowRight className="size-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Recent Contracts Preview Strip */}
-          <div className="mt-10 border border-line bg-paper p-6 shadow-card">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-              <div>
-                <p className="text-xs font-extrabold tracking-wider text-brand uppercase">
-                  Rekam Kontrak Terkini (2024–2026)
-                </p>
-                <h3 className="mt-1 text-lg font-extrabold text-navy">
-                  Cuplikan Daftar Pengalaman Kerja Tercatat
-                </h3>
-              </div>
-              <Link
-                to="/portofolio"
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-navy uppercase hover:text-brand"
-              >
-                Cari & Filter Semua 34 Proyek <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
-
-            <div className="divide-y divide-line">
-              {recentExperiences.map((exp) => (
-                <div
-                  key={exp.id}
-                  className="grid gap-2 py-3.5 text-sm md:grid-cols-[110px_1fr_210px] md:items-center md:gap-4"
-                >
-                  <span className="text-xs font-bold text-muted tabular">{exp.dateLabel}</span>
-                  <span className="font-semibold text-ink">{exp.title}</span>
-                  <span className="text-xs font-extrabold text-navy md:text-right">
-                    {exp.clientOrLocation}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5B: BAB 09 OUR PRODUCT — 16 PRODUK FABRIKASI & KAROSERI */}
-      <section className="border-b border-line bg-page py-16 md:py-22">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <SectionHeading
-            eyebrow="Bab 09 • Our Product (Katalog Bengkel)"
-            title="16 Produk Fabrikasi Logam, Tangki Industri, Mesin Pabrik & Karoseri"
-            description="Selain layanan kontraktor lapangan, bengkel fabrikasi PT Berjaya Sukses Makmur memproduksi tangki kapasitas 7.000–10.000 L, karoseri armada, komponen pabrik kelapa sawit, rekondisi bucket alat berat, hingga cetakan U-Ditch."
-            rightSlot={
-              <Button asChild variant="outline">
-                <a href="/layanan#our-product">
-                  Lihat Katalog 16 Produk
-                  <ArrowRight className="size-4" />
+                  <Download className="size-3.5" />
+                  Unduh Company Profile PDF
                 </a>
-              </Button>
-            }
-          />
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {OUR_PRODUCT_SHOWCASE.map((prod) => (
-              <article
-                key={prod.name}
-                className="group flex flex-col overflow-hidden border border-line bg-paper shadow-card transition-shadow hover:shadow-lift"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-navy">
-                  <EnhancedPicture
-                    webp={prod.image}
-                    jpg={prod.fallbackImage}
-                    alt={prod.name}
-                    imgClassName="transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute top-3 left-3 bg-navy/92 px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase">
-                    {prod.category}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-base font-extrabold text-navy">{prod.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-soft">{prod.desc}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: GALLERY & FABRICATION PREVIEW */}
-      <section className="bg-paper py-16 md:py-22">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <SectionHeading
-            eyebrow="Bab 10 • Dokumentasi Pekerjaan & FAT"
-            title="Bukti Visual Lapangan, Transmisi RIG, FAT & Produk Fabrikasi"
-            description="Seluruh foto merupakan dokumentasi asli dari Company Profile PT Berjaya Sukses Makmur yang telah ditingkatkan kejernihannya."
-            rightSlot={
-              <Button asChild variant="outline">
-                <Link to="/galeri">
-                  Buka Galeri {bundle.gallery.length} Foto
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-            }
-          />
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredGallery.map((item) => (
-              <Link
-                key={item.id}
-                to="/galeri"
-                className="group relative overflow-hidden border border-line bg-navy"
-              >
-                <div className="aspect-[4/3] overflow-hidden">
-                  <EnhancedPicture
-                    webp={item.image}
-                    jpg={item.fallbackImage}
-                    alt={item.title}
-                    imgClassName="transition-transform duration-300 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="border-t border-line bg-paper p-4">
-                  <div className="flex items-center justify-between gap-2 text-[0.68rem] font-bold tracking-wider text-brand uppercase">
-                    <span>{GALLERY_CATEGORY_LABEL[item.category]}</span>
-                    <span>Lihat Detail →</span>
-                  </div>
-                  <p className="mt-1 text-sm font-extrabold text-navy">{item.title}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7: WORKFLOW & FAQ */}
-      <section className="border-t border-line bg-page py-16 md:py-22">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <SectionHeading
-            eyebrow="Alur Koordinasi Proyek"
-            title="Tahapan Kerja dari RFQ hingga Serah Terima"
-          />
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS.map((w) => (
-              <div key={w.step} className="border border-line bg-paper p-6 shadow-card">
-                <span className="display text-3xl font-extrabold text-brand tabular">{w.step}</span>
-                <h3 className="mt-3 text-base font-extrabold text-navy">{w.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-soft">{w.body}</p>
               </div>
-            ))}
-          </div>
+            </div>
 
-          {/* FAQ Accordion */}
-          <div className="mt-16 grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="eyebrow text-brand">Pertanyaan Umum (FAQ)</p>
-              <h2 className="display mt-2.5 text-2xl text-navy md:text-3xl">
-                Informasi Prakualifikasi, Lingkup Teknis & Wilayah Kerja
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                Jawaban ringkas bagi tim procurement, project engineer, dan pemilik fasilitas
-                sebelum mengirimkan dokumen undangan tender atau RFQ.
+            {/* 4-Step Execution Timeline */}
+            <div className="border border-paper/16 bg-navy-deep p-6 md:p-8">
+              <p className="text-xs font-extrabold tracking-[0.14em] text-hero-accent uppercase">
+                Alur Kerja B2B yang Transparan
               </p>
-            </div>
+              <h3 className="display mt-2 text-2xl text-paper">
+                Dari Pengiriman BoQ hingga Serah Terima & SLO
+              </h3>
 
-            <div className="divide-y divide-line border border-line bg-paper shadow-card">
-              {bundle.faqs.map((item) => (
-                <details key={item.id} className="group p-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-navy">
-                    <span>{item.q}</span>
-                    <ChevronDown
-                      className="size-4 shrink-0 text-brand transition-transform group-open:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{item.a}</p>
-                </details>
-              ))}
+              <ol className="mt-6 space-y-5">
+                {HOW_IT_WORKS.map((w) => (
+                  <li key={w.step} className="flex gap-4">
+                    <span className="flex size-9 shrink-0 items-center justify-center bg-brand text-sm font-extrabold text-paper tabular">
+                      {w.step}
+                    </span>
+                    <div>
+                      <h4 className="text-sm font-extrabold text-paper">{w.title}</h4>
+                      <p className="mt-1 text-xs leading-relaxed text-on-navy-muted">{w.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 8: DUAL OFFICE CONTACTS & FINAL CTA */}
-      <section id="contact" className="border-t border-line bg-paper py-16 md:py-22">
+      {/* ACT 6: REGIONAL FAST-TRACK DISPATCH (SUMATERA VS JAWA) */}
+      <section id="contact" className="bg-page-warm py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Kantor Operasional Resmi"
-            title="Hubungi Kantor Pusat Palembang & Cabang Karawang"
-            description="Siap melayani koordinasi tender, peninjauan lokasi proyek, dan pengadaan barang untuk wilayah Sumatera maupun Jawa."
+            eyebrow="Mulai Diskusi Proyek Anda"
+            title="Pilih Kantor Koordinasi Terdekat dengan Lokasi Proyek"
+            description="Tim estimasi dan engineering kami di Sumatera Selatan dan Jawa Barat siap merespons undangan tender, jadwal survei lokasi, maupun permintaan harga material."
           />
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {bundle.offices.map((office) => (
-              <div
-                key={office.id}
-                className="flex flex-col justify-between border border-line bg-page-warm p-6 shadow-card md:p-8"
-              >
-                <div>
-                  <span className="inline-block bg-navy px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase">
-                    {office.role}
-                  </span>
-                  <h3 className="display mt-3 text-2xl text-navy">{office.city}</h3>
-                  <p className="mt-3 flex items-start gap-2.5 text-sm leading-relaxed text-ink-soft">
-                    <MapPin className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-                    <span>{office.line}</span>
-                  </p>
-                  <p className="mt-3 text-xs text-muted">{office.notes}</p>
+          <div className="mt-9 grid gap-6 md:grid-cols-2">
+            {bundle.offices.map((office) => {
+              const isHq = office.officeType === "head_office";
+              return (
+                <div
+                  key={office.id}
+                  className="flex flex-col justify-between border border-line bg-paper p-6 shadow-card md:p-8"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={cn(
+                          "px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase",
+                          isHq ? "bg-navy" : "bg-brand",
+                        )}
+                      >
+                        {office.role}
+                      </span>
+                      <span className="text-xs font-bold text-muted">
+                        {isHq ? "Sumatera & Hulu Migas" : "Jawa Barat, Cikarang & Jakarta"}
+                      </span>
+                    </div>
 
-                  <div className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
-                    {office.phone && office.phoneNumber ? (
+                    <h3 className="display mt-3 text-2xl text-navy">Kantor {office.city}</h3>
+                    <p className="mt-2.5 flex items-start gap-2.5 text-sm leading-relaxed text-ink-soft">
+                      <MapPin className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                      <span>{office.line}</span>
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 text-xs font-bold text-ink">
+                      {office.phone && office.phoneNumber ? (
+                        <a
+                          href={`tel:+${office.phoneNumber}`}
+                          className="inline-flex items-center gap-1.5 tabular hover:text-brand"
+                        >
+                          <Phone className="size-3.5 text-brand" />
+                          {office.phone}
+                        </a>
+                      ) : null}
+                      {office.email ? (
+                        <a href={`mailto:${office.email}`} className="hover:text-brand">
+                          {office.email}
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <Button asChild size="sm">
                       <a
-                        href={`tel:+${office.phoneNumber}`}
-                        className="flex items-center gap-2.5 font-bold text-ink tabular hover:text-brand"
+                        href={`/kontak?region=${isHq ? "hq" : "branch"}`}
                       >
-                        <Phone className="size-4 text-brand" aria-hidden="true" />
-                        Telepon Kantor: {office.phone}
+                        Kirim RFQ ke {office.city}
                       </a>
-                    ) : null}
-                    <a
-                      href={waLink(
-                        `Halo PT Berjaya Sukses Makmur (${office.city}), saya ingin mendiskusikan kebutuhan proyek / pengadaan.`,
-                        office.whatsappNumber,
-                      )}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2.5 font-bold text-ink tabular hover:text-wa"
-                    >
-                      <MessageCircle className="size-4 text-wa" aria-hidden="true" />
-                      WhatsApp Proyek: {office.whatsappDisplay}
-                    </a>
-                    {office.email ? (
+                    </Button>
+                    <Button asChild variant="wa" size="sm">
                       <a
-                        href={`mailto:${office.email}`}
-                        className="flex items-center gap-2.5 font-bold text-ink hover:text-brand"
+                        href={waLink(
+                          `Halo PT Berjaya Sukses Makmur (${office.city}), saya ingin berkonsultasi mengenai rencana proyek / pengadaan.`,
+                          office.whatsappNumber,
+                        )}
+                        target="_blank"
+                        rel="noreferrer"
                       >
-                        <Mail className="size-4 text-brand" aria-hidden="true" />
-                        {office.email}
+                        <MessageCircle className="size-3.5" />
+                        WhatsApp Cepat
                       </a>
-                    ) : null}
+                    </Button>
+                    <Button asChild variant="ghost" size="sm">
+                      <a href={office.mapsUrl} target="_blank" rel="noreferrer">
+                        Peta <ExternalLink className="size-3.5" />
+                      </a>
+                    </Button>
                   </div>
                 </div>
-
-                <div className="mt-6 flex flex-wrap gap-3 pt-2">
-                  <Button asChild size="sm">
-                    <Link to="/kontak">Kirim Brief RFQ</Link>
-                  </Button>
-                  <Button asChild variant="outline" size="sm">
-                    <a href={office.mapsUrl} target="_blank" rel="noreferrer">
-                      Google Maps <ExternalLink className="size-3.5" />
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
-
-      <CtaBand
-        title="Siap Mengundang PT Berjaya Sukses Makmur untuk Tender atau Kebutuhan Proyek Anda?"
-        note="Kirimkan spesifikasi singkat, lokasi fasilitas, atau daftar material melalui halaman Kontak untuk ditindaklanjuti oleh tim engineering dan pengadaan kami."
-      >
-        <Button asChild size="lg">
-          <Link to="/kontak">
-            <MessageCircle className="size-4" />
-            Buka Formulir RFQ & Kontak
-          </Link>
-        </Button>
-        <Button asChild variant="outline-light" size="lg">
-          <a href={PROFILE_PDF} download={PROFILE_FILENAME}>
-            <Download className="size-4" />
-            Unduh Ringkasan PDF
-          </a>
-        </Button>
-      </CtaBand>
     </SiteShell>
   );
 }

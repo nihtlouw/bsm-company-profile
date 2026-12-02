@@ -1,10 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Maximize2, MessageCircle, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  MessageCircle,
+  X,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { SiteShell } from "@/components/site/chrome";
-import { CtaBand } from "@/components/site/cta";
 import { EnhancedPicture } from "@/components/site/enhanced-picture";
-import { PageHero, SectionHeading } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
 import {
   GALLERY_CATEGORIES,
@@ -52,28 +56,27 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
 
   return (
     <SiteShell>
-      <PageHero
-        eyebrow="Bab 10 • Dokumentasi Visual Lapangan & Bengkel"
-        title="Galeri Dokumentasi Proyek, Pengujian FAT & Produk Fabrikasi"
-        lead={`${bundle.gallery.length} dokumentasi foto pilihan dari kegiatan instalasi gardu 13,8 kV, ruang kubikel tegangan menengah, perpipaan migas, transmisi RIG Ramba Field, pengujian FAT bersama klien, hingga produk bengkel fabrikasi dan karoseri PT Berjaya Sukses Makmur.`}
-        breadcrumb={{ label: "Galeri" }}
-        image="/images/enhanced/proyek-inspeksi-heater-treater-enhanced.webp"
-        fallbackImage="/images/enhanced/proyek-inspeksi-heater-treater-enhanced.jpg"
-        imageAlt="Inspeksi Panel Kontrol & Heater Treater"
-        imageBadge="Inspeksi Panel Kontrol & Heater Treater — Workshop FAT"
-      />
-
-      <section className="bg-paper py-16 md:py-22">
+      {/* ABOVE-THE-FOLD COMPACT VISUAL HEADER + INSTANT FILTER BAR */}
+      <section className="border-b border-line bg-navy-deep pt-8 pb-7 text-on-navy md:pt-10 md:pb-8">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <SectionHeading
-            eyebrow="Arsip Dokumentasi Terkurasi"
-            title="Telusuri Berdasarkan Bidang Pekerjaan"
-            description="Klik pada foto mana pun untuk memperbesar tampilan beserta uraian kegiatan proyek dan hasil pekerjaan."
-          />
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow text-hero-accent">
+                Bukti Visual Lapangan, Ruang Panel & Workshop
+              </p>
+              <h1 className="display mt-1.5 text-[clamp(1.85rem,3.6vw,2.75rem)] text-paper">
+                Galeri Dokumentasi Proyek & FAT
+              </h1>
+            </div>
+            <p className="text-xs font-semibold text-on-navy-muted tabular">
+              Menampilkan <strong className="text-paper">{filtered.length}</strong> dari{" "}
+              {bundle.gallery.length} foto dokumentasi asli • Klik foto untuk inspeksi penuh
+            </p>
+          </div>
 
-          {/* Category Filter */}
+          {/* Instant Filter Pills */}
           <div
-            className="mt-7 flex flex-wrap gap-2"
+            className="mt-5 flex flex-wrap gap-2"
             role="group"
             aria-label="Filter kategori galeri"
           >
@@ -85,10 +88,10 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
                   type="button"
                   onClick={() => setCategory(cat.id)}
                   className={cn(
-                    "px-4 py-2 text-xs font-extrabold tracking-wider uppercase transition-colors",
+                    "px-3.5 py-2 text-xs font-extrabold tracking-wider uppercase transition-colors",
                     active
-                      ? "bg-navy text-paper"
-                      : "border border-line-strong bg-page text-ink-soft hover:border-navy hover:text-navy",
+                      ? "bg-brand text-paper"
+                      : "border border-paper/18 bg-paper/6 text-on-navy-muted hover:border-paper/40 hover:text-paper",
                   )}
                 >
                   {cat.label}
@@ -96,24 +99,25 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
               );
             })}
           </div>
+        </div>
+      </section>
 
-          <p className="mt-4 text-xs text-muted">
-            Menampilkan <strong className="text-ink tabular">{filtered.length}</strong> dokumentasi
-            foto
-          </p>
-
-          {/* Photo Grid */}
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((item, idx) => (
-              <figure
-                key={item.id}
-                className="group flex flex-col overflow-hidden border border-line bg-page-warm shadow-card transition-shadow hover:shadow-lift"
-              >
+      {/* PURE VISUAL ASYMMETRIC BENTO WALL (NO REPETITIVE WHITE CARD BOXES!) */}
+      <section className="bg-navy-deep pb-18">
+        <div className="mx-auto max-w-6xl px-5 pt-6 md:px-8 md:pt-8">
+          <div className="grid auto-rows-[220px] grid-cols-1 gap-3 sm:grid-cols-2 md:auto-rows-[235px] lg:grid-cols-3">
+            {filtered.map((item, idx) => {
+              const isSpotlight = category === "semua" && (idx === 0 || idx === 7 || idx === 15);
+              return (
                 <button
+                  key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Perbesar foto: ${item.title}`}
-                  className="relative aspect-[4/3] w-full overflow-hidden bg-navy text-left"
+                  className={cn(
+                    "group relative overflow-hidden border border-paper/14 bg-navy text-left focus:outline-2 focus:outline-hero-accent",
+                    isSpotlight ? "sm:col-span-2 sm:row-span-2" : "",
+                  )}
                 >
                   <EnhancedPicture
                     webp={item.image}
@@ -121,35 +125,71 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
                     alt={item.title}
                     width={item.width}
                     height={item.height}
-                    imgClassName="transition-transform duration-300 group-hover:scale-[1.04]"
+                    className="h-full w-full"
+                    imgClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
-                  <span className="absolute top-3 left-3 bg-navy/92 px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase tabular">
+
+                  {/* Sleek dark visual overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/92 via-navy-deep/20 to-transparent transition-opacity duration-200 group-hover:from-navy-deep/96" />
+
+                  <span className="absolute top-3 left-3 bg-navy-deep/88 px-2.5 py-1 text-[0.65rem] font-extrabold tracking-wider text-hero-accent uppercase">
                     {GALLERY_CATEGORY_LABEL[item.category]}
                   </span>
-                  <span className="absolute right-3 bottom-3 inline-flex size-8 items-center justify-center bg-navy/85 text-paper opacity-0 transition-opacity group-hover:opacity-100">
+
+                  <span className="absolute top-3 right-3 inline-flex size-8 items-center justify-center bg-brand text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <Maximize2 className="size-4" aria-hidden="true" />
                   </span>
-                </button>
 
-                <figcaption className="flex flex-1 flex-col justify-between p-4">
-                  <div>
-                    <h3 className="text-sm font-extrabold text-navy">{item.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{item.caption}</p>
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <p
+                      className={cn(
+                        "font-extrabold text-paper",
+                        isSpotlight ? "text-base md:text-lg" : "text-xs md:text-sm",
+                      )}
+                    >
+                      {item.title}
+                    </p>
+                    <p className="mt-1 line-clamp-1 text-[0.7rem] text-on-navy-muted opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      {item.caption}
+                    </p>
                   </div>
-                </figcaption>
-              </figure>
-            ))}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Bottom Cross-Link Bar */}
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 border border-paper/16 bg-navy p-6 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-extrabold text-paper">
+                Ingin melihat konteks kontrak, klien, dan hasil teknis dari dokumentasi di atas?
+              </p>
+              <p className="mt-0.5 text-xs text-on-navy-muted">
+                Buka halaman Portofolio untuk membaca studi kasus lengkap dan tabel 34 pengalaman kerja.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2.5">
+              <Button asChild variant="outline-light" size="sm">
+                <Link to="/portofolio">Buka Studi Kasus</Link>
+              </Button>
+              <Button asChild size="sm">
+                <Link to="/kontak">
+                  <MessageCircle className="size-3.5" />
+                  Konsultasi Proyek
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Accessible Lightbox Modal */}
+      {/* FULLSCREEN ACCESSIBLE LIGHTBOX INSPECTOR */}
       {currentItem && activeIndex !== null ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={currentItem.title}
-          className="fixed inset-0 z-modal flex items-center justify-center bg-navy-deep/92 p-4 backdrop-blur-sm md:p-8"
+          className="fixed inset-0 z-modal flex items-center justify-center bg-navy-deep/95 p-4 backdrop-blur-sm md:p-8"
           onClick={() => setActiveIndex(null)}
         >
           <div
@@ -158,7 +198,7 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
           >
             <div className="flex items-center justify-between border-b border-paper/12 px-4 py-3 text-xs">
               <span className="font-extrabold tracking-wider text-hero-accent uppercase tabular">
-                Dokumentasi {activeIndex + 1} / {filtered.length} •{" "}
+                Foto {activeIndex + 1} / {filtered.length} •{" "}
                 {GALLERY_CATEGORY_LABEL[currentItem.category]}
               </span>
               <button
@@ -171,15 +211,14 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
               </button>
             </div>
 
-            <div className="relative max-h-[72vh] overflow-hidden bg-black">
+            <div className="relative max-h-[70vh] overflow-hidden bg-black">
               <EnhancedPicture
                 webp={currentItem.image}
                 jpg={currentItem.fallbackImage}
                 alt={currentItem.title}
                 width={currentItem.width}
                 height={currentItem.height}
-                imgClassName="max-h-[72vh] w-full object-contain"
-                priority
+                imgClassName="mx-auto max-h-[70vh] w-auto object-contain"
               />
 
               {filtered.length > 1 ? (
@@ -190,7 +229,7 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
                     onClick={() =>
                       setActiveIndex((activeIndex - 1 + filtered.length) % filtered.length)
                     }
-                    className="absolute top-1/2 left-3 inline-flex size-10 -translate-y-1/2 items-center justify-center bg-navy/85 text-paper hover:bg-brand"
+                    className="absolute top-1/2 left-3 inline-flex size-10 -translate-y-1/2 items-center justify-center bg-navy-deep/85 text-paper hover:bg-brand"
                   >
                     <ChevronLeft className="size-5" />
                   </button>
@@ -198,7 +237,7 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
                     type="button"
                     aria-label="Foto berikutnya"
                     onClick={() => setActiveIndex((activeIndex + 1) % filtered.length)}
-                    className="absolute top-1/2 right-3 inline-flex size-10 -translate-y-1/2 items-center justify-center bg-navy/85 text-paper hover:bg-brand"
+                    className="absolute top-1/2 right-3 inline-flex size-10 -translate-y-1/2 items-center justify-center bg-navy-deep/85 text-paper hover:bg-brand"
                   >
                     <ChevronRight className="size-5" />
                   </button>
@@ -206,27 +245,20 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
               ) : null}
             </div>
 
-            <div className="p-5">
-              <h3 className="text-base font-extrabold text-paper">{currentItem.title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-on-navy-muted">
-                {currentItem.caption}
-              </p>
+            <div className="flex flex-col justify-between gap-4 border-t border-paper/12 p-5 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="text-base font-extrabold text-paper">{currentItem.title}</h2>
+                <p className="mt-1 text-xs leading-relaxed text-on-navy-muted">
+                  {currentItem.caption}
+                </p>
+              </div>
+              <Button asChild size="sm" className="shrink-0">
+                <Link to="/kontak">Tanyakan Pekerjaan Serupa</Link>
+              </Button>
             </div>
           </div>
         </div>
       ) : null}
-
-      <CtaBand
-        title="Membutuhkan Pekerjaan Serupa di Fasilitas Industri atau Lapangan Anda?"
-        note="Hubungi kami untuk mendiskusikan gambar kerja, jadwal pelaksanaan, maupun kunjungan survei teknis."
-      >
-        <Button asChild size="lg">
-          <Link to="/kontak">
-            <MessageCircle className="size-4" />
-            Diskusikan Proyek Sekarang
-          </Link>
-        </Button>
-      </CtaBand>
     </SiteShell>
   );
 }

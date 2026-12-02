@@ -33,6 +33,19 @@ export function ContactPage({ bundle }: { bundle: SiteBundle }) {
 
   useEffect(() => {
     setReady(true);
+    const params = new URLSearchParams(window.location.search);
+    const qsScope = params.get("scope");
+    const qsIntent = params.get("intent");
+    const qsRegion = params.get("region");
+    if (qsScope && PROJECT_TYPES.includes(qsScope as (typeof PROJECT_TYPES)[number])) {
+      setProjectType(qsScope);
+    }
+    if (qsIntent && CONTACT_INTENTS.some((i) => i.label === qsIntent)) {
+      setIntent(qsIntent);
+    }
+    if (qsRegion === "hq" || qsRegion === "branch") {
+      setTargetRegion(qsRegion);
+    }
   }, []);
 
   const selectedOffice =
