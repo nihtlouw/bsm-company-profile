@@ -34,7 +34,7 @@ export function PortfolioPage({ bundle }: { bundle: SiteBundle }) {
         image="/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.webp"
         fallbackImage="/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.jpg"
         imageAlt="Gardu Distribusi 13,8 kV Pendopo Field"
-        imageBadge="Proyek Upgrading Gardu 13,8 kV — Slide 18 & 24"
+        imageBadge="Upgrading Gardu Distribusi 13,8 kV — PT Pertamina EP Pendopo Field"
       />
 
       {/* SECTION 1: 8 DOCUMENTARY PROJECT CLUSTERS */}
@@ -138,7 +138,7 @@ export function PortfolioPage({ bundle }: { bundle: SiteBundle }) {
       <section className="border-t border-line bg-page py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Tabel Pengalaman Kerja • Slide 17 & 18"
+            eyebrow="Arsip Kontrak & Pengalaman Kerja"
             title="34 Daftar Pengalaman Jasa Konstruksi & Pengadaan (2017–2026)"
             description="Gunakan kotak pencarian atau filter tahun dan kategori untuk menelusuri riwayat kontrak kerja PT Berjaya Sukses Makmur."
           />

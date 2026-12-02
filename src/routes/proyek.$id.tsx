@@ -87,6 +87,10 @@ function ProjectRoute() {
         title={p.title}
         lead={p.background}
         breadcrumb={{ label: "Portofolio", to: "/portofolio" }}
+        image={p.image}
+        fallbackImage={p.fallbackImage}
+        imageAlt={p.title}
+        imageBadge={`${p.clientOrLocation} • ${p.dateLabel}`}
       />
 
       <section className="bg-paper py-16 md:py-22">
@@ -104,7 +108,7 @@ function ProjectRoute() {
                 />
               </div>
               <figcaption className="border-t border-line bg-page-warm px-4 py-3 text-xs text-muted">
-                Dokumentasi Company Profile PT Berjaya Sukses Makmur • Rujukan:{" "}
+                Dokumentasi Proyek PT Berjaya Sukses Makmur • Arsip:{" "}
                 <strong className="font-semibold text-ink">{p.sourceRef}</strong>
               </figcaption>
             </figure>
@@ -145,8 +149,8 @@ function ProjectRoute() {
           </article>
 
           <aside className="h-fit border border-line bg-page p-6 shadow-card lg:sticky lg:top-28">
-            <p className="eyebrow text-brand">{CATEGORY_LABEL[p.category]}</p>
-            <h2 className="display mt-2 text-2xl text-navy">{p.title}</h2>
+            <p className="eyebrow text-brand">Lembar Data Proyek</p>
+            <h2 className="display mt-2 text-xl text-navy">Ringkasan Spesifikasi & Lingkup</h2>
             <p className="mt-1.5 text-xs font-semibold text-muted">{p.subtitle}</p>
 
             <dl className="mt-5 grid grid-cols-2 gap-3 border-y border-line py-4 text-xs">

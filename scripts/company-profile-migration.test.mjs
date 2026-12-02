@@ -7,6 +7,10 @@ const migrationSql = readFileSync(
   new URL("../migrations/0001_company_profile.sql", import.meta.url),
   "utf8",
 );
+const polishMigrationSql = readFileSync(
+  new URL("../migrations/0002_ui_copy_polish.sql", import.meta.url),
+  "utf8",
+);
 
 test("0001_company_profile.sql applies cleanly alongside legacy public.services tables", async () => {
   const db = new PGlite();
@@ -30,21 +34,32 @@ test("0001_company_profile.sql applies cleanly alongside legacy public.services 
     await db.exec(migrationSql);
     await db.exec("COMMIT");
 
+    // Apply 0002_ui_copy_polish.sql to verify clean executive B2B copy & dates.
+    await db.exec("BEGIN");
+    await db.exec(polishMigrationSql);
+    await db.exec("COMMIT");
+
     const legacy = await db.query("SELECT name FROM public.services");
     assert.equal(legacy.rows.length, 1);
     assert.equal(legacy.rows[0].name, "legacy-row");
 
     const services = await db.query(
-      "SELECT slug, pillar_code FROM bsm_profile.services ORDER BY sort_order ASC",
+      "SELECT slug, pillar_code, eyebrow FROM bsm_profile.services ORDER BY sort_order ASC",
     );
     assert.equal(services.rows.length, 7);
     assert.ok(services.rows.every((r) => typeof r.pillar_code === "string" && r.pillar_code.length > 0));
+    assert.ok(services.rows.every((r) => !/Slide \d+/i.test(r.eyebrow)));
 
-    const portfolio = await db.query("SELECT count(*)::int AS n FROM bsm_profile.portfolio");
-    assert.equal(portfolio.rows[0].n, 42);
+    const portfolio = await db.query(
+      "SELECT id, date_label, source_ref, result_note FROM bsm_profile.portfolio",
+    );
+    assert.equal(portfolio.rows.length, 42);
+    assert.ok(portfolio.rows.every((r) => !/Slide \d+/i.test(r.source_ref)));
+    assert.ok(portfolio.rows.every((r) => !r.result_note || !/Slide \d+/i.test(r.result_note)));
 
-    const gallery = await db.query("SELECT count(*)::int AS n FROM bsm_profile.gallery");
-    assert.equal(gallery.rows[0].n, 24);
+    const gallery = await db.query("SELECT caption FROM bsm_profile.gallery");
+    assert.equal(gallery.rows.length, 24);
+    assert.ok(gallery.rows.every((r) => !/Slide \d+/i.test(r.caption)));
   } finally {
     await db.close();
   }

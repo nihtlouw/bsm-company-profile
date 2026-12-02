@@ -68,7 +68,7 @@ export function PageHero({
           <div>
             <div className="flex items-center gap-3">
               <span className="h-[2.5px] w-9 bg-brand" />
-              <p className="eyebrow text-brand-soft">{eyebrow}</p>
+              <p className="eyebrow text-hero-accent">{eyebrow}</p>
             </div>
             <h1 className="display mt-4 text-[clamp(2rem,4.6vw,3.45rem)] text-paper">
               {title}

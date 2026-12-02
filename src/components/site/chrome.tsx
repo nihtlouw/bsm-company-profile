@@ -252,7 +252,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t-[3px] border-brand bg-navy-deep text-on-navy">
-      <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-18">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-24 md:px-8 md:py-18">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.95fr_1.15fr_1.15fr]">
           {/* Column 1: Identity & Certifications */}
           <div>

@@ -6,7 +6,11 @@ import { CtaBand } from "@/components/site/cta";
 import { EnhancedPicture } from "@/components/site/enhanced-picture";
 import { PageHero, SectionHeading } from "@/components/site/inner-page";
 import { Button } from "@/components/ui/button";
-import { GALLERY_CATEGORIES, type SiteBundle } from "@/lib/site-data";
+import {
+  GALLERY_CATEGORIES,
+  GALLERY_CATEGORY_LABEL,
+  type SiteBundle,
+} from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
@@ -23,7 +27,11 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
   }, [category]);
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (activeIndex === null) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveIndex(null);
       if (e.key === "ArrowRight") {
@@ -34,7 +42,10 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [activeIndex, filtered.length]);
 
   const currentItem = activeIndex !== null ? filtered[activeIndex] : null;
@@ -42,14 +53,14 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="Dokumentasi Visual • Slide 20–44"
+        eyebrow="Dokumentasi Visual Lapangan & Bengkel"
         title="Galeri Dokumentasi Proyek, Pengujian FAT & Produk Fabrikasi"
         lead="24 dokumentasi foto pilihan dari kegiatan instalasi lapangan, ruang panel tegangan menengah, pengujian FAT bersama klien, hingga produk bengkel fabrikasi dan karoseri PT Berjaya Sukses Makmur."
         breadcrumb={{ label: "Galeri" }}
         image="/images/enhanced/proyek-inspeksi-heater-treater-enhanced.webp"
         fallbackImage="/images/enhanced/proyek-inspeksi-heater-treater-enhanced.jpg"
         imageAlt="Inspeksi Panel Kontrol & Heater Treater"
-        imageBadge="Inspeksi Heater Treater & Panel — Slide 43"
+        imageBadge="Inspeksi Panel Kontrol & Heater Treater — Workshop FAT"
       />
 
       <section className="bg-paper py-16 md:py-22">
@@ -57,7 +68,7 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
           <SectionHeading
             eyebrow="Arsip Dokumentasi Terkurasi"
             title="Telusuri Berdasarkan Bidang Pekerjaan"
-            description="Klik pada foto mana pun untuk memperbesar tampilan beserta keterangan teknis dan rujukan halaman Company Profile."
+            description="Klik pada foto mana pun untuk memperbesar tampilan beserta uraian kegiatan proyek dan hasil pekerjaan."
           />
 
           {/* Category Filter */}
@@ -113,7 +124,7 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
                     imgClassName="transition-transform duration-300 group-hover:scale-[1.04]"
                   />
                   <span className="absolute top-3 left-3 bg-navy/92 px-2.5 py-1 text-[0.68rem] font-extrabold tracking-wider text-paper uppercase tabular">
-                    Slide {item.sourceSlide}
+                    {GALLERY_CATEGORY_LABEL[item.category]}
                   </span>
                   <span className="absolute right-3 bottom-3 inline-flex size-8 items-center justify-center bg-navy/85 text-paper opacity-0 transition-opacity group-hover:opacity-100">
                     <Maximize2 className="size-4" aria-hidden="true" />
@@ -146,8 +157,9 @@ export function GalleryPage({ bundle }: { bundle: SiteBundle }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-paper/12 px-4 py-3 text-xs">
-              <span className="font-extrabold tracking-wider text-brand-soft uppercase tabular">
-                Dokumentasi {activeIndex + 1} / {filtered.length} • Slide {currentItem.sourceSlide}
+              <span className="font-extrabold tracking-wider text-hero-accent uppercase tabular">
+                Dokumentasi {activeIndex + 1} / {filtered.length} •{" "}
+                {GALLERY_CATEGORY_LABEL[currentItem.category]}
               </span>
               <button
                 type="button"

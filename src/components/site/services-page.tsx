@@ -22,7 +22,7 @@ export function ServicesPage({ bundle }: { bundle: SiteBundle }) {
         image="/images/enhanced/proyek-panel-kubikel-mv-enhanced.webp"
         fallbackImage="/images/enhanced/proyek-panel-kubikel-mv-enhanced.jpg"
         imageAlt="Instalasi Panel & Kubikel Tegangan Menengah PT Berjaya Sukses Makmur"
-        imageBadge="Ruang Panel & Kubikel MV — Company Profile Slide 23"
+        imageBadge="Ruang Panel & Kubikel MV Switchgear"
       />
 
       {/* ALL SERVICES DETAILED CARDS */}
@@ -109,9 +109,9 @@ export function ServicesPage({ bundle }: { bundle: SiteBundle }) {
       <section className="border-t border-line bg-page py-16 md:py-22">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading
-            eyebrow="Katalog Bengkel Fabrikasi & Karoseri • Slide 33–37"
+            eyebrow="Katalog Bengkel Fabrikasi & Karoseri"
             title="16 Produk Fabrikasi Logam, Tangki, Peralatan Pabrik & Cetakan Sipil"
-            description="Daftar produk hasil pengerjaan fabrikasi dan rekondisi karoseri yang terdokumentasi pada Company Profile PT Berjaya Sukses Makmur."
+            description="Daftar produk hasil pengerjaan fabrikasi presisi dan rekondisi karoseri di bengkel operasional PT Berjaya Sukses Makmur."
             rightSlot={
               <Button asChild variant="outline">
                 <Link to="/galeri">Lihat Foto Produk di Galeri →</Link>
@@ -128,7 +128,9 @@ export function ServicesPage({ bundle }: { bundle: SiteBundle }) {
                 <div>
                   <div className="flex items-center justify-between text-[0.68rem] font-extrabold tracking-wider uppercase">
                     <span className="text-brand">{item.category}</span>
-                    <span className="text-muted tabular">Slide {item.slide}</span>
+                    <span className="text-muted tabular">
+                      #{String(idx + 1).padStart(2, "0")}
+                    </span>
                   </div>
                   <p className="mt-2 flex items-start gap-2 text-sm font-extrabold text-navy">
                     <Hammer className="mt-0.5 size-4 shrink-0 text-navy" aria-hidden="true" />
@@ -136,7 +138,7 @@ export function ServicesPage({ bundle }: { bundle: SiteBundle }) {
                   </p>
                 </div>
                 <span className="mt-3 text-[0.68rem] font-semibold text-muted tabular">
-                  Item Fabrikasi #{String(idx + 1).padStart(2, "0")}
+                  Katalog Bengkel BSM
                 </span>
               </div>
             ))}

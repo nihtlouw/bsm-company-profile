@@ -112,8 +112,8 @@ export function ExperienceTable({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-paper px-4 py-2.5 text-xs text-muted md:px-6">
         <span>
           Menampilkan <strong className="text-ink tabular">{visible.length}</strong> dari{" "}
-          <strong className="text-ink tabular">{filtered.length}</strong> catatan pekerjaan
-          (Company Profile Slide 17–18)
+          <strong className="text-ink tabular">{filtered.length}</strong> catatan kontrak kerja
+          terverifikasi (2017–2026)
         </span>
         {(query || workType !== "Semua" || yearFilter !== "Semua") && (
           <button
@@ -130,56 +130,89 @@ export function ExperienceTable({
         )}
       </div>
 
-      {/* Desktop & Mobile Responsive Table */}
+      {/* Desktop Table & Mobile Stacked Cards */}
       {visible.length === 0 ? (
         <div className="p-10 text-center text-sm text-muted">
           Tidak ada entri pengalaman kerja yang cocok dengan kata kunci atau filter tersebut.
         </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-line bg-navy text-xs tracking-wider text-paper uppercase">
-                <th className="w-14 px-4 py-3.5 font-bold">No</th>
-                <th className="w-32 px-4 py-3.5 font-bold">Tanggal</th>
-                <th className="px-4 py-3.5 font-bold">Uraian Lingkup Pekerjaan / Pengadaan</th>
-                <th className="w-48 px-4 py-3.5 font-bold">Kategori</th>
-                <th className="w-60 px-4 py-3.5 font-bold">Lokasi / Pemberi Kerja</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {visible.map((row) => (
-                <tr key={row.id} className="transition-colors hover:bg-page-warm/80">
-                  <td className="px-4 py-3.5 font-bold text-muted tabular">
-                    {String(row.no).padStart(2, "0")}
-                  </td>
-                  <td className="px-4 py-3.5 whitespace-nowrap text-xs font-semibold text-ink-soft tabular">
-                    {row.dateLabel}
-                  </td>
-                  <td className="px-4 py-3.5 font-semibold leading-snug text-ink">
-                    {row.title}
-                    <span className="mt-1 block text-[0.7rem] font-normal text-muted">
-                      Rujukan: {row.sourceRef}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3.5">
-                    <span
-                      className={cn(
-                        "inline-block px-2.5 py-1 text-[0.7rem] font-bold tracking-wide uppercase",
-                        row.workType === "Pengadaan Material"
-                          ? "bg-page text-ink-soft"
-                          : "bg-brand-soft text-brand-deep",
-                      )}
-                    >
-                      {row.workType}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3.5 text-xs font-bold text-navy">{row.clientOrLocation}</td>
+        <>
+          {/* Mobile Stacked Contract Cards (< md) */}
+          <div className="divide-y divide-line md:hidden">
+            {visible.map((row) => (
+              <article key={row.id} className="space-y-2.5 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-muted tabular">
+                    #{String(row.no).padStart(2, "0")} • {row.dateLabel}
+                  </span>
+                  <span
+                    className={cn(
+                      "inline-block px-2 py-0.5 text-[0.68rem] font-bold tracking-wide uppercase",
+                      row.workType === "Pengadaan Material"
+                        ? "bg-page text-ink-soft"
+                        : "bg-brand-soft text-brand-deep",
+                    )}
+                  >
+                    {row.workType}
+                  </span>
+                </div>
+                <h3 className="text-sm font-bold leading-snug text-ink">{row.title}</h3>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs">
+                  <span className="font-extrabold text-navy">{row.clientOrLocation}</span>
+                  <span className="text-[0.7rem] text-muted tabular">{row.sourceRef}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Desktop 5-Column Table (>= md) */}
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-line bg-navy text-xs tracking-wider text-paper uppercase">
+                  <th className="w-14 px-4 py-3.5 font-bold">No</th>
+                  <th className="w-32 px-4 py-3.5 font-bold">Tanggal</th>
+                  <th className="px-4 py-3.5 font-bold">Uraian Lingkup Pekerjaan / Pengadaan</th>
+                  <th className="w-48 px-4 py-3.5 font-bold">Kategori</th>
+                  <th className="w-60 px-4 py-3.5 font-bold">Lokasi / Pemberi Kerja</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {visible.map((row) => (
+                  <tr key={row.id} className="transition-colors hover:bg-page-warm/80">
+                    <td className="px-4 py-3.5 font-bold text-muted tabular">
+                      {String(row.no).padStart(2, "0")}
+                    </td>
+                    <td className="px-4 py-3.5 whitespace-nowrap text-xs font-semibold text-ink-soft tabular">
+                      {row.dateLabel}
+                    </td>
+                    <td className="px-4 py-3.5 font-semibold leading-snug text-ink">
+                      {row.title}
+                      <span className="mt-1 block text-[0.7rem] font-normal text-muted">
+                        Arsip: {row.sourceRef}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3.5">
+                      <span
+                        className={cn(
+                          "inline-block px-2.5 py-1 text-[0.7rem] font-bold tracking-wide uppercase",
+                          row.workType === "Pengadaan Material"
+                            ? "bg-page text-ink-soft"
+                            : "bg-brand-soft text-brand-deep",
+                        )}
+                      >
+                        {row.workType}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3.5 text-xs font-bold text-navy">
+                      {row.clientOrLocation}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
 
       {filtered.length > initialLimit ? (

@@ -345,7 +345,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Kontraktor Elektrikal & Jaringan 6–20 kV",
     subtitle:
       "Instalasi kelistrikan fasilitas kesehatan, kawasan industri, perumahan, jaringan SKTM–SUTM 6/13,8/20 kV, hingga pengurusan SLO.",
-    eyebrow: "Pilar Layanan 01 • Slide 5, 17–30",
+    eyebrow: "Pilar Layanan 01 • Jaringan Distribusi & SLO",
     lead: "Layanan konstruksi dan instalasi elektrikal terpadu mulai dari distribusi tegangan rendah (LV) hingga jaringan tegangan menengah (MV) 6 kV, 13,8 kV, dan 20 kV.",
     description:
       "Instalasi kelistrikan rumah sakit, kawasan industri, jaringan distribusi perumahan, serta konstruksi jaringan 6 kV, 13,8 kV, dan 20 kV SKTM–SUTM lengkap dengan perizinan SLO.",
@@ -377,7 +377,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Panel LV/MV, Cubicle, RMU & Transformator",
     subtitle:
       "Pengadaan, pemasangan, dan upgrading gardu distribusi, Ring Main Unit (RMU), kubikel MV, panel SDP/COS, capacitor bank, dan transformator daya.",
-    eyebrow: "Pilar Layanan 02 • Slide 17–18, 23–25, 29–30",
+    eyebrow: "Pilar Layanan 02 • Gardu, Switchgear & Trafo",
     lead: "Solusi gardu listrik, panel distribusi tegangan rendah-menengah, dan instalasi unit transformator daya untuk keandalan pasokan energi fasilitas.",
     description:
       "Pemasangan dan upgrading panel distribusi LV/MV, switchgear cubicle, Ring Main Unit (RMU), capacitor bank, auto recloser, dan transformator daya.",
@@ -409,7 +409,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Mekanikal, Perpipaan Migas & Sistem Hydrant",
     subtitle:
       "Instalasi jalur pipa air injeksi, penyisipan trunkline, sistem hydrant & fire alarm, jaringan pipa kompresor, serta perbaikan heater treater & fire tube.",
-    eyebrow: "Pilar Layanan 03 • Slide 17, 26–27, 31–32, 42–44",
+    eyebrow: "Pilar Layanan 03 • Perpipaan Migas & Proteksi Kebakaran",
     lead: "Layanan konstruksi mekanikal lapangan migas dan utilitas pabrik: perpipaan bertekanan, proteksi kebakaran (hydrant & MCFA), kompresor, serta peralatan proses.",
     description:
       "Instalasi perpipaan air injeksi dan trunkline migas, jaringan sistem hydrant pemadam kebakaran, instalasi kompresor udara, serta perbaikan fire tube dan heater treater.",
@@ -441,7 +441,7 @@ export const SERVICES: ServiceItem[] = [
     title: "General Supplier & Pengadaan Suku Cadang Migas",
     subtitle:
       "Penyediaan peralatan mekanikal, elektrikal, valve, instrumentasi kontrol, dan material operasional WOWS/produksi hulu migas serta industri.",
-    eyebrow: "Pilar Layanan 04 • Slide 5, 17–18",
+    eyebrow: "Pilar Layanan 04 • Pengadaan & Instrumentasi Lapangan",
     lead: "Pengadaan material teknik dan suku cadang operasional industri serta lapangan migas dengan dukungan jaringan pemasok dan mitra prinsipal.",
     description:
       "General supplier dan trading suku cadang pompa, control valve, regulator BigJoe, flow/chart recorder, instrumentasi level/pressure, dan material WOWS migas.",
@@ -473,7 +473,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Sipil, Fabrikasi Logam & Karoseri Industri",
     subtitle:
       "Pekerjaan sipil penunjang, cetakan beton U-Ditch, fabrikasi tangki kapasitas 7.000–10.000 L, conveyor, cyclone, fan blower, serta karoseri armada industri.",
-    eyebrow: "Pilar Layanan 05 • Slide 5, 33–37",
+    eyebrow: "Pilar Layanan 05 • Konstruksi Sipil, Bengkel & Karoseri",
     lead: "Kapabilitas pekerjaan sipil dan bengkel fabrikasi baja untuk kebutuhan tangki penyimpanan, peralatan pabrik pengolahan, konstruksi saluran, dan karoseri kendaraan kerja.",
     description:
       "Pekerjaan sipil, fabrikasi tangki industri 7.000–10.000 liter, tangki CPO, karoseri truk tangki/bak dump, screw conveyor, ID fan blower, shell cyclone, dan mal U-Ditch.",
@@ -486,7 +486,7 @@ export const SERVICES: ServiceItem[] = [
       "Fabrikasi cetakan U-Ditch / mal gorong-gorong sipil, lori 2,75 ton, trailer UCB & bucket alat berat",
     ],
     paragraphs: [
-      "Pada Slide 33 hingga 37 Company Profile, PT Berjaya Sukses Makmur menampilkan 16 kelompok hasil pekerjaan fabrikasi logam, peralatan mekanis pabrik, cetakan pracetak sipil, dan karoseri kendaraan niaga.",
+      "Melalui fasilitas bengkel fabrikasi, PT Berjaya Sukses Makmur menangani 16 kelompok pengerjaan konstruksi logam, peralatan mekanis pabrik, cetakan beton pracetak sipil, hingga rekondisi karoseri kendaraan kerja.",
       "Layanan ini mendukung kebutuhan kustomisasi peralatan lapangan di sektor perkebunan/CPO, pertambangan, kelistrikan bergerak (trailer UCB), maupun infrastruktur saluran drainase.",
     ],
     steps: [
@@ -505,7 +505,7 @@ export const SERVICES: ServiceItem[] = [
     title: "FAT, Pengujian, Energize & Pemeliharaan",
     subtitle:
       "Pelaksanaan Factory Acceptance Test (FAT), inspeksi panel & instrumen, treatment oil trafo, serta pemeliharaan komponen listrik TM/TR.",
-    eyebrow: "Layanan Spesialis • Slide 17–18, 38–44",
+    eyebrow: "Layanan Spesialis • Inspeksi Pabrikasi & Pemeliharaan",
     lead: "Pendampingan pengujian pabrikasi (FAT), commissioning peralatan baru, hingga pemeliharaan preventif dan korektif instalasi eksisting.",
     description:
       "Layanan Factory Acceptance Test (FAT) valve/panel MV/battery charger, pengujian heater treater, treatment oil trafo, dan maintenance listrik TM/TR.",
@@ -537,7 +537,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Proteksi Jaringan, Grounding & Normalisasi Listrik",
     subtitle:
       "Segmentasi proteksi jaringan tegangan menengah, normalisasi kabel SKTM, perbaikan distribusi, dan sistem pembumian (grounding) fasilitas.",
-    eyebrow: "Layanan Spesialis • Slide 17–18, 28–30",
+    eyebrow: "Layanan Spesialis • Keandalan & Proteksi Distribusi",
     lead: "Peningkatan keandalan dan keselamatan instalasi kelistrikan melalui sistem proteksi jaringan, grounding peralatan, dan normalisasi jalur distribusi.",
     description:
       "Instalasi proteksi jaringan listrik tegangan menengah, normalisasi SKTM, perbaikan sistem kelistrikan, dan pembumian peralatan gardu/industri.",
@@ -583,7 +583,7 @@ export const CATEGORY_LABEL: Record<ProjectCategory, string> = {
 };
 
 export const WORK_FOOTNOTE =
-  "Seluruh dokumentasi dan daftar pengalaman dirangkum sesuai Company Profile PT Berjaya Sukses Makmur edisi 2026 (45 slide). Untuk rincian kontrak, berita acara serah terima, atau dokumen prakualifikasi tender, silakan hubungi tim pengadaan kami.";
+  "Seluruh dokumentasi proyek dan daftar pengalaman kontrak dihimpun dari arsip resmi PT Berjaya Sukses Makmur edisi 2026. Untuk rincian referensi kontrak, berita acara serah terima, atau dokumen prakualifikasi tender, silakan hubungi tim pengadaan kami.";
 
 export const PROJECTS: PortfolioCluster[] = [
   {
@@ -593,9 +593,9 @@ export const PROJECTS: PortfolioCluster[] = [
     category: "migas-energi",
     workType: "Jasa Elektrikal MV",
     clientOrLocation: "PT Pertamina EP Pendopo Field",
-    dateLabel: "25 Oktober 2023",
+    dateLabel: "25 Okt 2023",
     year: 2023,
-    sourceRef: "Company Profile Slide 18 (No. 24), Slide 24–25 & Slide 39–41",
+    sourceRef: "Kontrak Tercatat #24 & Arsip FAT Gardu MV",
     subtitle: "Upgrading gardu distribusi tegangan menengah 13,8 kV, kubikel MV, battery charger & FAT",
     background:
       "Pekerjaan pengadaan jasa upgrading gardu listrik tegangan menengah 13,8 kV di lingkungan PT Pertamina EP Pendopo Field, mencakup pekerjaan ruang gardu, deret kubikel MV, hingga rangkaian Factory Acceptance Test (FAT).",
@@ -608,7 +608,7 @@ export const PROJECTS: PortfolioCluster[] = [
     solution:
       "Mengintegrasikan tahapan pengujian awal di workshop (FAT panel MV, battery charger, dan inspeksi kabel) sebelum instalasi serta penyambungan di gardu lapangan Pendopo Field.",
     result:
-      "Tercatat pada Daftar Pengalaman Kerja (Slide 18 No. 24) dan didokumentasikan secara lengkap pada Slide 24–25 serta Slide 39–41.",
+      "Pekerjaan upgrading ruang gardu 13,8 kV, pemasangan deret kubikel MV, serta rangkaian pengujian FAT bersama pemberi kerja tercatat tuntas sesuai prosedur K3 lapangan hulu migas.",
     image: "/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.webp",
     fallbackImage: "/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.jpg",
     isFeatured: true,
@@ -622,7 +622,7 @@ export const PROJECTS: PortfolioCluster[] = [
     clientOrLocation: "Kawasan Industri & Lapangan Migas",
     dateLabel: "2020 – 2026",
     year: 2026,
-    sourceRef: "Company Profile Slide 5, 17–18, 23 & 28–30",
+    sourceRef: "Arsip Kontrak Jaringan MV & SLO 2020–2026",
     subtitle: "Konstruksi jaringan kabel tanah (SKTM), saluran udara (SUTM), terminasi MV & pengurusan SLO",
     background:
       "Pembangunan, normalisasi, dan peningkatan kapasitas daya jaringan distribusi tegangan menengah 6 kV, 13,8 kV, hingga 20 kV untuk kawasan industri dan fasilitas produksi.",
@@ -635,7 +635,7 @@ export const PROJECTS: PortfolioCluster[] = [
     solution:
       "Menyediakan eksekusi menyeluruh mulai dari penarikan jalur kabel tanah dan udara, pemasangan kubikel distribusi, hingga pengujian dan perizinan Sertifikasi Laik Operasi (SLO).",
     result:
-      "Mencakup dokumentasi teknis Slide 23 & 28–30 serta kontrak terbaru tahun 2025–2026 (termasuk upgrade daya 7.500 kVA ke 10.390 kVA PT Yili Indonesia Dairy).",
+      "Mencakup proyek normalisasi jaringan SKTM, instalasi kabel primer trafo 20 kV, serta kontrak terbaru tahun 2025–2026 termasuk upgrade daya pabrik dari 7.500 kVA ke 10.390 kVA pada PT Yili Indonesia Dairy.",
     image: "/images/enhanced/proyek-terminasi-kabel-mv-enhanced.webp",
     fallbackImage: "/images/enhanced/proyek-terminasi-kabel-mv-enhanced.jpg",
     isFeatured: true,
@@ -649,7 +649,7 @@ export const PROJECTS: PortfolioCluster[] = [
     clientOrLocation: "Prabumulih, Jambi, Cikarang & Jakarta",
     dateLabel: "2019 – 2026",
     year: 2025,
-    sourceRef: "Company Profile Slide 17–18, 23–25 & 29–30",
+    sourceRef: "Arsip Kontrak Gardu RMU, Panel & Transformator",
     subtitle: "Pemasangan LV/MV switchgear, Ring Main Unit (RMU), unit trafo daya & oil treatment",
     background:
       "Rangkaian proyek pengadaan, penggantian, dan pemeliharaan panel distribusi LV/MV, gardu Ring Main Unit (RMU), serta unit transformator daya pada fasilitas industri dan migas.",
@@ -662,7 +662,7 @@ export const PROJECTS: PortfolioCluster[] = [
     solution:
       "Menggabungkan kemampuan rigging/mobilisasi crane untuk penempatan unit transformator dengan keahlian perakitan koneksi busbar, kabel kontrol, dan proteksi kubikel.",
     result:
-      "Didukung dokumentasi lapangan pengangkatan trafo, instalasi ruang kubikel, dan rekam jejak multi-lokasi di Sumatera Selatan, Jambi, Cikarang, dan Jakarta.",
+      "Didukung dokumentasi lapangan pengangkatan trafo, instalasi ruang kubikel, dan rekam jejak kontrak multi-lokasi di Sumatera Selatan, Jambi, Cikarang, dan Jakarta.",
     image: "/images/enhanced/proyek-panel-kubikel-mv-enhanced.webp",
     fallbackImage: "/images/enhanced/proyek-panel-kubikel-mv-enhanced.jpg",
     isFeatured: true,
@@ -674,9 +674,9 @@ export const PROJECTS: PortfolioCluster[] = [
     category: "rumah-sakit",
     workType: "Instalasi Gedung",
     clientOrLocation: "Fasilitas Layanan Kesehatan",
-    dateLabel: "Dokumentasi Profil 2026",
+    dateLabel: "Arsip Dokumentasi Proyek",
     year: 2025,
-    sourceRef: "Company Profile Slide 20–21",
+    sourceRef: "Dokumentasi Konstruksi & Interior Elektrikal Medis",
     subtitle: "Instalasi jalur distribusi plafon, pencahayaan koridor/lobi & kelistrikan ruang rawat inap",
     background:
       "Dokumentasi pekerjaan instalasi sistem kelistrikan pada bangunan rumah sakit, meliputi penataan jalur konduit dan kabel plafon, pencahayaan area pelayanan publik, hingga kelistrikan ruang perawatan.",
@@ -689,7 +689,7 @@ export const PROJECTS: PortfolioCluster[] = [
     solution:
       "Penataan jalur distribusi elektrikal dilakukan bertahap mengikuti progres interior bangunan medis agar akses perawatan dan keandalan titik daya di setiap ruang rawat terjaga.",
     result:
-      "Terdokumentasi dalam 9 foto tahapan konstruksi hingga ruang fungsional selesai pada Slide 20–21 Company Profile.",
+      "Terdokumentasi dari tahap penarikan jalur konduit plafon hingga penyelesaian pencahayaan lobi dan ruang rawat inap fungsional.",
     image: "/images/enhanced/proyek-instalasi-rs-lobi-enhanced.webp",
     fallbackImage: "/images/enhanced/proyek-instalasi-rs-lobi-enhanced.jpg",
     isFeatured: true,
@@ -703,7 +703,7 @@ export const PROJECTS: PortfolioCluster[] = [
     clientOrLocation: "PT Pertamina EP Prabumulih & Jambi Field",
     dateLabel: "2017 – 2023",
     year: 2023,
-    sourceRef: "Company Profile Slide 17 (No. 1, 16), Slide 26 & Slide 38",
+    sourceRef: "Kontrak Tercatat #01, #16 & Dokumentasi FAT Valve",
     subtitle: "Pengelasan jalur pipa air injeksi, penyisipan pipa trunkline & FAT valve injeksi",
     background:
       "Pekerjaan konstruksi mekanikal perpipaan fasilitas produksi migas, meliputi instalasi pipa air injeksi di Prabumulih Field, penyisipan trunkline Bajubang–Tempino, serta upgrading fasilitas Booster Station.",
@@ -716,7 +716,7 @@ export const PROJECTS: PortfolioCluster[] = [
     solution:
       "Melaksanakan pekerjaan pengelasan pipa bertekanan dan pemasangan valve dengan pengawasan K3 migas serta verifikasi FAT sebelum instalasi lapangan.",
     result:
-      "Tercatat dalam tabel pengalaman (Slide 17) dan dokumentasi visual lapangan/FAT pada Slide 26 serta Slide 38.",
+      "Terverifikasi melalui kontrak pekerjaan lapangan di Prabumulih Field, Limau Field, dan Jambi Field beserta dokumentasi inspeksi FAT valve.",
     image: "/images/enhanced/proyek-perpipaan-injeksi-migas-enhanced.webp",
     fallbackImage: "/images/enhanced/proyek-perpipaan-injeksi-migas-enhanced.jpg",
     isFeatured: true,
@@ -728,9 +728,9 @@ export const PROJECTS: PortfolioCluster[] = [
     category: "migas-energi",
     workType: "Fabrikasi & Instrumentasi",
     clientOrLocation: "Pertamina EP Ramba Field / SP Tanjung Laban",
-    dateLabel: "Dokumentasi Workshop 2025",
+    dateLabel: "Workshop & FAT 2025",
     year: 2025,
-    sourceRef: "Company Profile Slide 42–44",
+    sourceRef: "Dokumentasi Fabrikasi & Inspeksi SP Tanjung Laban",
     subtitle: "Fabrikasi unit fire tube, perakitan panel kontrol instrumen & inspeksi heater treater",
     background:
       "Pekerjaan fabrikasi fire tube dan rekondisi/perbaikan sistem Heater Treater beserta panel kendali instrumen (modul kontrol Honeywell) untuk fasilitas pengolahan migas Ramba Field / SP Tanjung Laban.",
@@ -742,7 +742,8 @@ export const PROJECTS: PortfolioCluster[] = [
     ],
     solution:
       "Mengombinasikan ketelitian fabrikasi bejana/pipa pemanas dengan integrasi panel kontrol instrumentasi industri agar siap dipasang di stasiun pengumpul.",
-    result: "Didokumentasikan dalam seri foto beresolusi tinggi pada Slide 42–44 Company Profile.",
+    result:
+      "Unit fire tube dan panel kontrol Heater Treater telah melalui tahapan pemeriksaan fisik serta uji fungsi instrumen sebelum pengiriman ke lapangan.",
     image: "/images/enhanced/proyek-inspeksi-heater-treater-enhanced.webp",
     fallbackImage: "/images/enhanced/proyek-inspeksi-heater-treater-enhanced.jpg",
     isFeatured: true,
@@ -754,9 +755,9 @@ export const PROJECTS: PortfolioCluster[] = [
     category: "industri-jaringan",
     workType: "Mekanikal & Proteksi",
     clientOrLocation: "Fasilitas Gedung & Utilitas Industri",
-    dateLabel: "Dokumentasi Profil 2026",
+    dateLabel: "Arsip Dokumentasi Proyek",
     year: 2025,
-    sourceRef: "Company Profile Slide 31–32",
+    sourceRef: "Dokumentasi Utilitas Proteksi Kebakaran & Udara Tekan",
     subtitle: "Pemasangan pompa hydrant, pillar/box hydrant, panel MCFA fire alarm & unit kompresor udara",
     background:
       "Pekerjaan mekanikal-elektrikal utilitas keselamatan dan udara tekan bangunan, mencakup ruang pompa pemadam kebakaran, jaringan hydrant luar/dalam ruang, panel alarm kebakaran, serta instalasi kompresor.",
@@ -768,7 +769,8 @@ export const PROJECTS: PortfolioCluster[] = [
     ],
     solution:
       "Menyatukan instalasi perpipaan mekanikal bertekanan dengan panel kendali otomatis sehingga sistem proteksi kebakaran dan suplai udara tekan bekerja andal.",
-    result: "Terdokumentasi lengkap dalam 11 foto terpisah pada Slide 31 dan Slide 32 Company Profile.",
+    result:
+      "Mencakup perakitan ruang pompa pemadam terintegrasi, jaringan pillar/box hydrant, panel MCFA fire alarm, dan jalur distribusi udara bertekanan.",
     image: "/images/enhanced/proyek-pompa-hydrant-pemadam-enhanced.webp",
     fallbackImage: "/images/enhanced/proyek-pompa-hydrant-pemadam-enhanced.jpg",
     isFeatured: false,
@@ -780,9 +782,9 @@ export const PROJECTS: PortfolioCluster[] = [
     category: "perumahan-gedung",
     workType: "Distribusi Kawasan",
     clientOrLocation: "Kawasan Hunian & Perumahan",
-    dateLabel: "Dokumentasi Profil 2026",
+    dateLabel: "Arsip Dokumentasi Proyek",
     year: 2024,
-    sourceRef: "Company Profile Slide 22",
+    sourceRef: "Dokumentasi Distribusi Listrik & PJU Kawasan",
     subtitle: "Pemasangan kabinet distribusi kawasan, jalur kabel bawah tanah & penerangan jalan umum",
     background:
       "Pembangunan infrastruktur distribusi kelistrikan kawasan hunian, mencakup pemasangan panel/kabinet pembagi di tepi jalur lingkungan, jaringan kabel kawasan, dan tiang penerangan jalan.",
@@ -794,7 +796,8 @@ export const PROJECTS: PortfolioCluster[] = [
     ],
     solution:
       "Menyediakan tata letak kabinet distribusi dan jalur penerangan kawasan yang terintegrasi sejak tahap pembangunan infrastruktur jalan perumahan.",
-    result: "Terdokumentasi pada 9 foto pekerjaan lapangan di Slide 22 Company Profile.",
+    result:
+      "Infrastruktur panel distribusi luar ruang dan jaringan penerangan jalan kawasan terpasang rapi mengikuti kontur jalan perumahan.",
     image: "/images/enhanced/proyek-distribusi-listrik-perumahan-enhanced.webp",
     fallbackImage: "/images/enhanced/proyek-distribusi-listrik-perumahan-enhanced.jpg",
     isFeatured: false,
@@ -802,40 +805,40 @@ export const PROJECTS: PortfolioCluster[] = [
 ];
 
 export const EXPERIENCE_RECORDS: ExperienceRecord[] = [
-  { id: "exp-34", no: 34, dateLabel: "2/20/2026", year: 2026, title: "Jasa Pekerjaan Perizinan, Sertifikasi Laik Operasi (SLO) Upgrade Daya 7.500 kVA ke 10.390 kVA dan Instalasi Kabel Primer Trafo 20 kV Single Core Trafo 3.150 kVA", clientOrLocation: "PT Yili Indonesia Dairy", workType: "Jasa Elektrikal MV", category: "industri-jaringan", sourceRef: "Slide 18 · No. 34", isFeatured: true },
-  { id: "exp-33", no: 33, dateLabel: "2/20/2026", year: 2026, title: "Material Pekerjaan Perizinan, Sertifikasi Laik Operasi (SLO) Upgrade Daya 7.500 kVA ke 10.390 kVA dan Instalasi Kabel Primer Trafo 20 kV Single Core Trafo 3.150 kVA", clientOrLocation: "PT Yili Indonesia Dairy", workType: "Pengadaan Material", category: "industri-jaringan", sourceRef: "Slide 18 · No. 33", isFeatured: false },
-  { id: "exp-31", no: 31, dateLabel: "9/22/2025", year: 2025, title: "Pemasangan Baru Daya 197.000 VA, Penarikan Kabel JTR 4x70mm², Tiang Panel Utama COS dan Capacitor Bank", clientOrLocation: "PT Motive Mulia", workType: "Jasa Elektrikal", category: "industri-jaringan", sourceRef: "Slide 18 · No. 31", isFeatured: true },
-  { id: "exp-30", no: 30, dateLabel: "7/28/2025", year: 2025, title: "Pekerjaan Normalisasi Jaringan SKTM Temporary", clientOrLocation: "PT Leighton Contractors Indonesia", workType: "Jasa Elektrikal MV", category: "industri-jaringan", sourceRef: "Slide 18 · No. 30", isFeatured: true },
-  { id: "exp-29", no: 29, dateLabel: "6/2/2025", year: 2025, title: "Jasa Pengadaan dan Penggantian Panel SDP High Frequency Welding", clientOrLocation: "Cikarang, Jawa Barat", workType: "Panel & Transformator", category: "industri-jaringan", sourceRef: "Slide 18 · No. 29", isFeatured: false },
-  { id: "exp-28", no: 28, dateLabel: "4/24/2025", year: 2025, title: "Penggantian Packing dan Treatment Oil Trafo", clientOrLocation: "Kemenkumham, Jakarta", workType: "Pemeliharaan", category: "industri-jaringan", sourceRef: "Slide 18 · No. 28", isFeatured: true },
-  { id: "exp-27", no: 27, dateLabel: "4/14/2025", year: 2025, title: "Jasa Pemeliharaan dan Pengecekan Komponen Listrik Tegangan Menengah dan Tegangan Rendah", clientOrLocation: "KITIC, Deltamas, Cikarang", workType: "Pemeliharaan", category: "industri-jaringan", sourceRef: "Slide 18 · No. 27", isFeatured: false },
-  { id: "exp-32", no: 32, dateLabel: "1/14/2025", year: 2025, title: "Jaringan Listrik Temporary 520 kVA", clientOrLocation: "GIIC Cikarang", workType: "Jasa Elektrikal", category: "industri-jaringan", sourceRef: "Slide 18 · No. 32", isFeatured: false },
-  { id: "exp-26", no: 26, dateLabel: "1/22/2024", year: 2024, title: "Jasa Pengadaan dan Pemasangan Gardu Ring Main Unit (RMU) di Struktur Sungai Gelam PT PHR Zona 1 Field Jambi", clientOrLocation: "PT Pertamina Jambi Field", workType: "Panel & Transformator", category: "migas-energi", sourceRef: "Slide 18 · No. 26", isFeatured: true },
-  { id: "exp-25", no: 25, dateLabel: "11/1/2023", year: 2023, title: "Pembelian Material Cavins FCI Inserts F/3-1/2\" TBG Sebanyak 6 Set untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 18 · No. 25", isFeatured: false },
-  { id: "exp-24", no: 24, dateLabel: "25/10/2023", year: 2023, title: "Pengadaan Jasa Upgrading Gardu Listrik Tegangan Menengah 13,8 kV Pendopo Field", clientOrLocation: "PT Pertamina Pendopo Field", workType: "Jasa Elektrikal MV", category: "migas-energi", sourceRef: "Slide 18 · No. 24", isFeatured: true },
-  { id: "exp-23", no: 23, dateLabel: "10/25/2023", year: 2023, title: "Penggantian Unit Transformator Area Talang Jimar, Tanjung Tiga dan Ogan Field Prabumulih", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Panel & Transformator", category: "migas-energi", sourceRef: "Slide 18 · No. 23", isFeatured: false },
-  { id: "exp-22", no: 22, dateLabel: "9/16/2023", year: 2023, title: "Pembelian Material FCI Inserts F/2-3/8 untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 18 · No. 22", isFeatured: false },
-  { id: "exp-21", no: 21, dateLabel: "9/16/2023", year: 2023, title: "Pembelian Material Sucker Rod Ukuran 3/4 x 2.1/2 In dan 7/8 x 2.1/2 untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 18 · No. 21", isFeatured: false },
-  { id: "exp-20", no: 20, dateLabel: "9/16/2023", year: 2023, title: "Pembelian Material FCI Inserts F/2-7/8 untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 18 · No. 20", isFeatured: false },
-  { id: "exp-19", no: 19, dateLabel: "8/5/2023", year: 2023, title: "Pembelian Paper Chart dan Pen Chart Recorder Colour Green untuk Kebutuhan Operasional Fungsi Produksi", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 19", isFeatured: false },
-  { id: "exp-18", no: 18, dateLabel: "8/5/2023", year: 2023, title: "Pembelian Pen Chart Recorder Colour Blue dan Colour Red untuk Kebutuhan Operasional Fungsi Produksi", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 18", isFeatured: false },
-  { id: "exp-17", no: 17, dateLabel: "6/3/2023", year: 2023, title: "Pembelian Material Tubing Swab Cup Size 3.1/2 In dan Swab Cup 2.7/8\" untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 17", isFeatured: false },
-  { id: "exp-16", no: 16, dateLabel: "5/19/2023", year: 2023, title: "Biaya Jasa Pekerjaan Penyisipan Pipa Trunkline Bajubang – Tempino", clientOrLocation: "PT Pertamina Jambi Field", workType: "Mekanikal & Perpipaan", category: "migas-energi", sourceRef: "Slide 17 · No. 16", isFeatured: false },
-  { id: "exp-15", no: 15, dateLabel: "13/02/2023", year: 2023, title: "Pengadaan Spare Part Control Valve", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 15", isFeatured: false },
-  { id: "exp-14", no: 14, dateLabel: "30/01/2023", year: 2023, title: "Pengadaan Spare Part Flow Recorder", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 14", isFeatured: false },
-  { id: "exp-13", no: 13, dateLabel: "28/11/2022", year: 2022, title: "Pengadaan BigJoe Fisher 630 Size 2\"", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 13", isFeatured: false },
-  { id: "exp-12", no: 12, dateLabel: "24/11/2022", year: 2022, title: "Pengadaan Connector, Fitting, Valve & Tube Instrument", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 12", isFeatured: false },
-  { id: "exp-11", no: 11, dateLabel: "11/18/2022", year: 2022, title: "Penggantian Panel Distribusi Low Voltage SP PBM, SKG PBM, PPP, Perkantoran Prabumulih Aset 2 PT Pertamina EP", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Panel & Transformator", category: "migas-energi", sourceRef: "Slide 17 · No. 11", isFeatured: false },
-  { id: "exp-10", no: 10, dateLabel: "18/08/2022", year: 2022, title: "Pengadaan Material Scraper Disc Heavy Duty 28 In PT Pertamina Pendopo Field", clientOrLocation: "PT Pertamina Pendopo Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 10", isFeatured: false },
-  { id: "exp-09", no: 9, dateLabel: "15/06/2022", year: 2022, title: "Pengadaan Material BigJoe, Connector, Fitting, Valve & Tube", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 9", isFeatured: false },
-  { id: "exp-08", no: 8, dateLabel: "4/4/2022", year: 2022, title: "Pemeliharaan Peralatan Instrumentasi di SP Lembak, SP I GNK & SPK II GNK", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pemeliharaan", category: "migas-energi", sourceRef: "Slide 17 · No. 8", isFeatured: false },
-  { id: "exp-07", no: 7, dateLabel: "14/03/2022", year: 2022, title: "Penyediaan Spare Parts Liquid Level Controller dan Pressure Controller", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 7", isFeatured: false },
-  { id: "exp-06", no: 6, dateLabel: "3/10/2022", year: 2022, title: "Pengadaan Spare Part Pompa Chemical Series 5000", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 6", isFeatured: false },
-  { id: "exp-05", no: 5, dateLabel: "12/31/2020", year: 2020, title: "Pengadaan dan Instalasi Auto Recloser untuk Segmentasi Proteksi Jaringan Listrik Tegangan Menengah di Area Ramba Camp", clientOrLocation: "PT Pertamina Ramba Field", workType: "Jasa Elektrikal MV", category: "migas-energi", sourceRef: "Slide 17 · No. 5", isFeatured: false },
-  { id: "exp-04", no: 4, dateLabel: "2/6/2020", year: 2020, title: "Penggantian Spare Part Elmot Pompa IDP dan Pemasangan Kabel Leader di SP6 Talang Jimar Prabumulih Field Aset 2", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Jasa Elektrikal", category: "migas-energi", sourceRef: "Slide 17 · No. 4", isFeatured: false },
-  { id: "exp-03", no: 3, dateLabel: "9/20/2019", year: 2019, title: "Jasa Penambahan Panel Low Voltage Switch Gear di SKG XI Lembak PT Pertamina EP Aset 2 Prabumulih Field", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Panel & Transformator", category: "migas-energi", sourceRef: "Slide 17 · No. 3", isFeatured: false },
-  { id: "exp-02", no: 2, dateLabel: "8/10/2018", year: 2018, title: "Pengadaan Gas Cooler untuk Kebutuhan Relokasi Compressor SKG Lembak ke SP Ogan (POFD Ogan Phase 2)", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Slide 17 · No. 2", isFeatured: false },
-  { id: "exp-01", no: 1, dateLabel: "1/8/2017", year: 2017, title: "Upgrading Fasilitas Produksi Booster Station Niru c/w Material Valve, Flange dan Fitting, Limau Field Aset 2 PT Pertamina EP", clientOrLocation: "PT Pertamina Limau Field", workType: "Mekanikal & Perpipaan", category: "migas-energi", sourceRef: "Slide 17 · No. 1", isFeatured: false },
+  { id: "exp-34", no: 34, dateLabel: "20 Feb 2026", year: 2026, title: "Jasa Pekerjaan Perizinan, Sertifikasi Laik Operasi (SLO) Upgrade Daya 7.500 kVA ke 10.390 kVA dan Instalasi Kabel Primer Trafo 20 kV Single Core Trafo 3.150 kVA", clientOrLocation: "PT Yili Indonesia Dairy", workType: "Jasa Elektrikal MV", category: "industri-jaringan", sourceRef: "Kontrak #34 · 2026", isFeatured: true },
+  { id: "exp-33", no: 33, dateLabel: "20 Feb 2026", year: 2026, title: "Material Pekerjaan Perizinan, Sertifikasi Laik Operasi (SLO) Upgrade Daya 7.500 kVA ke 10.390 kVA dan Instalasi Kabel Primer Trafo 20 kV Single Core Trafo 3.150 kVA", clientOrLocation: "PT Yili Indonesia Dairy", workType: "Pengadaan Material", category: "industri-jaringan", sourceRef: "Kontrak #33 · 2026", isFeatured: false },
+  { id: "exp-31", no: 31, dateLabel: "22 Sep 2025", year: 2025, title: "Pemasangan Baru Daya 197.000 VA, Penarikan Kabel JTR 4x70mm², Tiang Panel Utama COS dan Capacitor Bank", clientOrLocation: "PT Motive Mulia", workType: "Jasa Elektrikal", category: "industri-jaringan", sourceRef: "Kontrak #31 · 2025", isFeatured: true },
+  { id: "exp-30", no: 30, dateLabel: "28 Jul 2025", year: 2025, title: "Pekerjaan Normalisasi Jaringan SKTM Temporary", clientOrLocation: "PT Leighton Contractors Indonesia", workType: "Jasa Elektrikal MV", category: "industri-jaringan", sourceRef: "Kontrak #30 · 2025", isFeatured: true },
+  { id: "exp-29", no: 29, dateLabel: "02 Jun 2025", year: 2025, title: "Jasa Pengadaan dan Penggantian Panel SDP High Frequency Welding", clientOrLocation: "Cikarang, Jawa Barat", workType: "Panel & Transformator", category: "industri-jaringan", sourceRef: "Kontrak #29 · 2025", isFeatured: false },
+  { id: "exp-28", no: 28, dateLabel: "24 Apr 2025", year: 2025, title: "Penggantian Packing dan Treatment Oil Trafo", clientOrLocation: "Kemenkumham, Jakarta", workType: "Pemeliharaan", category: "industri-jaringan", sourceRef: "Kontrak #28 · 2025", isFeatured: true },
+  { id: "exp-27", no: 27, dateLabel: "14 Apr 2025", year: 2025, title: "Jasa Pemeliharaan dan Pengecekan Komponen Listrik Tegangan Menengah dan Tegangan Rendah", clientOrLocation: "KITIC, Deltamas, Cikarang", workType: "Pemeliharaan", category: "industri-jaringan", sourceRef: "Kontrak #27 · 2025", isFeatured: false },
+  { id: "exp-32", no: 32, dateLabel: "14 Jan 2025", year: 2025, title: "Jaringan Listrik Temporary 520 kVA", clientOrLocation: "GIIC Cikarang", workType: "Jasa Elektrikal", category: "industri-jaringan", sourceRef: "Kontrak #32 · 2025", isFeatured: false },
+  { id: "exp-26", no: 26, dateLabel: "22 Jan 2024", year: 2024, title: "Jasa Pengadaan dan Pemasangan Gardu Ring Main Unit (RMU) di Struktur Sungai Gelam PT PHR Zona 1 Field Jambi", clientOrLocation: "PT Pertamina Jambi Field", workType: "Panel & Transformator", category: "migas-energi", sourceRef: "Kontrak #26 · 2024", isFeatured: true },
+  { id: "exp-25", no: 25, dateLabel: "01 Nov 2023", year: 2023, title: "Pembelian Material Cavins FCI Inserts F/3-1/2\" TBG Sebanyak 6 Set untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #25 · 2023", isFeatured: false },
+  { id: "exp-24", no: 24, dateLabel: "25 Okt 2023", year: 2023, title: "Pengadaan Jasa Upgrading Gardu Listrik Tegangan Menengah 13,8 kV Pendopo Field", clientOrLocation: "PT Pertamina Pendopo Field", workType: "Jasa Elektrikal MV", category: "migas-energi", sourceRef: "Kontrak #24 · 2023", isFeatured: true },
+  { id: "exp-23", no: 23, dateLabel: "25 Okt 2023", year: 2023, title: "Penggantian Unit Transformator Area Talang Jimar, Tanjung Tiga dan Ogan Field Prabumulih", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Panel & Transformator", category: "migas-energi", sourceRef: "Kontrak #23 · 2023", isFeatured: false },
+  { id: "exp-22", no: 22, dateLabel: "16 Sep 2023", year: 2023, title: "Pembelian Material FCI Inserts F/2-3/8 untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #22 · 2023", isFeatured: false },
+  { id: "exp-21", no: 21, dateLabel: "16 Sep 2023", year: 2023, title: "Pembelian Material Sucker Rod Ukuran 3/4 x 2.1/2 In dan 7/8 x 2.1/2 untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #21 · 2023", isFeatured: false },
+  { id: "exp-20", no: 20, dateLabel: "16 Sep 2023", year: 2023, title: "Pembelian Material FCI Inserts F/2-7/8 untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #20 · 2023", isFeatured: false },
+  { id: "exp-19", no: 19, dateLabel: "05 Agu 2023", year: 2023, title: "Pembelian Paper Chart dan Pen Chart Recorder Colour Green untuk Kebutuhan Operasional Fungsi Produksi", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #19 · 2023", isFeatured: false },
+  { id: "exp-18", no: 18, dateLabel: "05 Agu 2023", year: 2023, title: "Pembelian Pen Chart Recorder Colour Blue dan Colour Red untuk Kebutuhan Operasional Fungsi Produksi", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #18 · 2023", isFeatured: false },
+  { id: "exp-17", no: 17, dateLabel: "03 Jun 2023", year: 2023, title: "Pembelian Material Tubing Swab Cup Size 3.1/2 In dan Swab Cup 2.7/8\" untuk Kebutuhan Operasional Fungsi WOWS", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #17 · 2023", isFeatured: false },
+  { id: "exp-16", no: 16, dateLabel: "19 Mei 2023", year: 2023, title: "Biaya Jasa Pekerjaan Penyisipan Pipa Trunkline Bajubang – Tempino", clientOrLocation: "PT Pertamina Jambi Field", workType: "Mekanikal & Perpipaan", category: "migas-energi", sourceRef: "Kontrak #16 · 2023", isFeatured: false },
+  { id: "exp-15", no: 15, dateLabel: "13 Feb 2023", year: 2023, title: "Pengadaan Spare Part Control Valve", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #15 · 2023", isFeatured: false },
+  { id: "exp-14", no: 14, dateLabel: "30 Jan 2023", year: 2023, title: "Pengadaan Spare Part Flow Recorder", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #14 · 2023", isFeatured: false },
+  { id: "exp-13", no: 13, dateLabel: "28 Nov 2022", year: 2022, title: "Pengadaan BigJoe Fisher 630 Size 2\"", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #13 · 2022", isFeatured: false },
+  { id: "exp-12", no: 12, dateLabel: "24 Nov 2022", year: 2022, title: "Pengadaan Connector, Fitting, Valve & Tube Instrument", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #12 · 2022", isFeatured: false },
+  { id: "exp-11", no: 11, dateLabel: "18 Nov 2022", year: 2022, title: "Penggantian Panel Distribusi Low Voltage SP PBM, SKG PBM, PPP, Perkantoran Prabumulih Aset 2 PT Pertamina EP", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Panel & Transformator", category: "migas-energi", sourceRef: "Kontrak #11 · 2022", isFeatured: false },
+  { id: "exp-10", no: 10, dateLabel: "18 Agu 2022", year: 2022, title: "Pengadaan Material Scraper Disc Heavy Duty 28 In PT Pertamina Pendopo Field", clientOrLocation: "PT Pertamina Pendopo Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #10 · 2022", isFeatured: false },
+  { id: "exp-09", no: 9, dateLabel: "15 Jun 2022", year: 2022, title: "Pengadaan Material BigJoe, Connector, Fitting, Valve & Tube", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #09 · 2022", isFeatured: false },
+  { id: "exp-08", no: 8, dateLabel: "04 Apr 2022", year: 2022, title: "Pemeliharaan Peralatan Instrumentasi di SP Lembak, SP I GNK & SPK II GNK", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pemeliharaan", category: "migas-energi", sourceRef: "Kontrak #08 · 2022", isFeatured: false },
+  { id: "exp-07", no: 7, dateLabel: "14 Mar 2022", year: 2022, title: "Penyediaan Spare Parts Liquid Level Controller dan Pressure Controller", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #07 · 2022", isFeatured: false },
+  { id: "exp-06", no: 6, dateLabel: "10 Mar 2022", year: 2022, title: "Pengadaan Spare Part Pompa Chemical Series 5000", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #06 · 2022", isFeatured: false },
+  { id: "exp-05", no: 5, dateLabel: "31 Des 2020", year: 2020, title: "Pengadaan dan Instalasi Auto Recloser untuk Segmentasi Proteksi Jaringan Listrik Tegangan Menengah di Area Ramba Camp", clientOrLocation: "PT Pertamina Ramba Field", workType: "Jasa Elektrikal MV", category: "migas-energi", sourceRef: "Kontrak #05 · 2020", isFeatured: false },
+  { id: "exp-04", no: 4, dateLabel: "06 Feb 2020", year: 2020, title: "Penggantian Spare Part Elmot Pompa IDP dan Pemasangan Kabel Leader di SP6 Talang Jimar Prabumulih Field Aset 2", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Jasa Elektrikal", category: "migas-energi", sourceRef: "Kontrak #04 · 2020", isFeatured: false },
+  { id: "exp-03", no: 3, dateLabel: "20 Sep 2019", year: 2019, title: "Jasa Penambahan Panel Low Voltage Switch Gear di SKG XI Lembak PT Pertamina EP Aset 2 Prabumulih Field", clientOrLocation: "PT Pertamina Prabumulih Field", workType: "Panel & Transformator", category: "migas-energi", sourceRef: "Kontrak #03 · 2019", isFeatured: false },
+  { id: "exp-02", no: 2, dateLabel: "10 Agu 2018", year: 2018, title: "Pengadaan Gas Cooler untuk Kebutuhan Relokasi Compressor SKG Lembak ke SP Ogan (POFD Ogan Phase 2)", clientOrLocation: "PT Pertamina Jambi Field", workType: "Pengadaan Material", category: "migas-energi", sourceRef: "Kontrak #02 · 2018", isFeatured: false },
+  { id: "exp-01", no: 1, dateLabel: "08 Jan 2017", year: 2017, title: "Upgrading Fasilitas Produksi Booster Station Niru c/w Material Valve, Flange dan Fitting, Limau Field Aset 2 PT Pertamina EP", clientOrLocation: "PT Pertamina Limau Field", workType: "Mekanikal & Perpipaan", category: "migas-energi", sourceRef: "Kontrak #01 · 2017", isFeatured: false },
 ];
 
 export const GALLERY_CATEGORIES = [
@@ -847,31 +850,39 @@ export const GALLERY_CATEGORIES = [
   { id: "fabrikasi-produk", label: "Fabrikasi & Karoseri" },
 ] as const;
 
+export const GALLERY_CATEGORY_LABEL: Record<GalleryItem["category"], string> = {
+  "elektrikal-mv": "Elektrikal & Gardu MV",
+  "rumah-sakit-perumahan": "Rumah Sakit & Kawasan",
+  "mekanikal-hydrant": "Mekanikal, Pipa & Hydrant",
+  "fat-commissioning": "FAT & Commissioning",
+  "fabrikasi-produk": "Fabrikasi & Karoseri",
+};
+
 export const GALLERY: GalleryItem[] = [
-  { id: "gal-01", sortOrder: 1, category: "elektrikal-mv", title: "Deret Panel & Kubikel Medium Voltage Switchgear", caption: "Dokumentasi ruang kubikel tegangan menengah dan jalur kabel MV merah (Slide 23).", sourceSlide: 23, image: "/images/enhanced/proyek-panel-kubikel-mv-enhanced.webp", fallbackImage: "/images/enhanced/proyek-panel-kubikel-mv-enhanced.jpg", width: 1920, height: 1266, isFeatured: true },
-  { id: "gal-02", sortOrder: 2, category: "elektrikal-mv", title: "Bangunan Gardu Distribusi 13,8 kV Pendopo Field", caption: "Fasilitas gardu listrik dan menara jaringan 13,8 kV pada pekerjaan di Pertamina EP Pendopo Field (Slide 24).", sourceSlide: 24, image: "/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.webp", fallbackImage: "/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.jpg", width: 1920, height: 1080, isFeatured: true },
-  { id: "gal-03", sortOrder: 3, category: "rumah-sakit-perumahan", title: "Instalasi Pencahayaan & Elektrikal Lobi Rumah Sakit", caption: "Hasil instalasi pencahayaan dan kelistrikan interior lobi fasilitas kesehatan (Slide 21).", sourceSlide: 21, image: "/images/enhanced/proyek-instalasi-rs-lobi-enhanced.webp", fallbackImage: "/images/enhanced/proyek-instalasi-rs-lobi-enhanced.jpg", width: 3136, height: 1386, isFeatured: true },
-  { id: "gal-04", sortOrder: 4, category: "fat-commissioning", title: "Inspeksi Panel Kontrol & Unit Heater Treater", caption: "Pemeriksaan panel kontrol instrumen dan unit Heater Treater di workshop sebelum pengiriman (Slide 43).", sourceSlide: 43, image: "/images/enhanced/proyek-inspeksi-heater-treater-enhanced.webp", fallbackImage: "/images/enhanced/proyek-inspeksi-heater-treater-enhanced.jpg", width: 3200, height: 1802, isFeatured: true },
-  { id: "gal-05", sortOrder: 5, category: "mekanikal-hydrant", title: "Fabrikasi & Pengujian Fire Tube Produksi Migas", caption: "Unit Fire Tube hasil fabrikasi baja untuk kebutuhan fasilitas Ramba Field / SP Tanjung Laban (Slide 42).", sourceSlide: 42, image: "/images/enhanced/proyek-fabrikasi-fire-tube-enhanced.webp", fallbackImage: "/images/enhanced/proyek-fabrikasi-fire-tube-enhanced.jpg", width: 3200, height: 1802, isFeatured: true },
-  { id: "gal-06", sortOrder: 6, category: "elektrikal-mv", title: "Mobilisasi & Pengangkatan Transformator Daya", caption: "Pengangkatan unit transformator distribusi menggunakan crane di lokasi pemasangan (Slide 29).", sourceSlide: 29, image: "/images/enhanced/proyek-pengangkatan-trafo-daya-enhanced.webp", fallbackImage: "/images/enhanced/proyek-pengangkatan-trafo-daya-enhanced.jpg", width: 1280, height: 945, isFeatured: true },
-  { id: "gal-07", sortOrder: 7, category: "fat-commissioning", title: "Factory Acceptance Test (FAT) Panel MV Pendopo", caption: "Inspeksi bersama kubikel MV pada tahapan FAT untuk proyek upgrading gardu Pendopo Field (Slide 39).", sourceSlide: 39, image: "/images/enhanced/proyek-fat-panel-mv-pendopo-enhanced.webp", fallbackImage: "/images/enhanced/proyek-fat-panel-mv-pendopo-enhanced.jpg", width: 1280, height: 1013, isFeatured: true },
-  { id: "gal-08", sortOrder: 8, category: "mekanikal-hydrant", title: "Instalasi Perpipaan Air Injeksi Prabumulih Field", caption: "Tim lapangan melaksanakan pekerjaan instalasi perpipaan air injeksi di fasilitas produksi migas (Slide 26).", sourceSlide: 26, image: "/images/enhanced/proyek-perpipaan-injeksi-migas-enhanced.webp", fallbackImage: "/images/enhanced/proyek-perpipaan-injeksi-migas-enhanced.jpg", width: 1280, height: 816, isFeatured: true },
-  { id: "gal-09", sortOrder: 9, category: "elektrikal-mv", title: "Terminasi Kabel Tiga Fasa Bushing Transformator", caption: "Detail pekerjaan terminasi kabel tegangan menengah pada terminal transformator (Slide 30).", sourceSlide: 30, image: "/images/enhanced/proyek-terminasi-kabel-mv-enhanced.webp", fallbackImage: "/images/enhanced/proyek-terminasi-kabel-mv-enhanced.jpg", width: 1280, height: 1011, isFeatured: false },
-  { id: "gal-10", sortOrder: 10, category: "elektrikal-mv", title: "Unit Transformator Daya & Koneksi Kabel MV", caption: "Unit transformator terpasang di ruang gardu beserta jalur kabel tray atas (Slide 23).", sourceSlide: 23, image: "/images/enhanced/proyek-instalasi-trafo-distribusi-enhanced.webp", fallbackImage: "/images/enhanced/proyek-instalasi-trafo-distribusi-enhanced.jpg", width: 1280, height: 956, isFeatured: false },
-  { id: "gal-11", sortOrder: 11, category: "elektrikal-mv", title: "Instalasi Jalur Cable Tray Plafon Industri", caption: "Pemasangan sistem penyangga cable tray elektrikal dalam gedung (Slide 28).", sourceSlide: 28, image: "/images/enhanced/proyek-cable-tray-elektrikal-enhanced.webp", fallbackImage: "/images/enhanced/proyek-cable-tray-elektrikal-enhanced.jpg", width: 1280, height: 1087, isFeatured: false },
-  { id: "gal-12", sortOrder: 12, category: "rumah-sakit-perumahan", title: "Jalur Kabel & Konduit Plafon Fasilitas Kesehatan", caption: "Tahap konstruksi instalasi jalur kabel elektrikal pada plafon bangunan rumah sakit (Slide 20).", sourceSlide: 20, image: "/images/enhanced/proyek-jalur-kabel-rs-enhanced.webp", fallbackImage: "/images/enhanced/proyek-jalur-kabel-rs-enhanced.jpg", width: 1280, height: 1028, isFeatured: false },
-  { id: "gal-13", sortOrder: 13, category: "rumah-sakit-perumahan", title: "Instalasi Kelistrikan Ruang Rawat Inap", caption: "Penyelesaian instalasi kelistrikan dan panel headwall pada ruang perawatan rumah sakit (Slide 20).", sourceSlide: 20, image: "/images/enhanced/proyek-instalasi-rs-ruang-rawat-enhanced.webp", fallbackImage: "/images/enhanced/proyek-instalasi-rs-ruang-rawat-enhanced.jpg", width: 1280, height: 839, isFeatured: false },
-  { id: "gal-14", sortOrder: 14, category: "rumah-sakit-perumahan", title: "Distribusi Listrik & PJU Kawasan Perumahan", caption: "Jaringan tiang penerangan jalan dan kabinet distribusi listrik kawasan hunian (Slide 22).", sourceSlide: 22, image: "/images/enhanced/proyek-distribusi-listrik-perumahan-enhanced.webp", fallbackImage: "/images/enhanced/proyek-distribusi-listrik-perumahan-enhanced.jpg", width: 1280, height: 956, isFeatured: false },
-  { id: "gal-15", sortOrder: 15, category: "mekanikal-hydrant", title: "Ruang Panel & Pompa Sistem Hydrant Pemadam", caption: "Instalasi panel kontrol dan unit pompa pemadam kebakaran terintegrasi (Slide 31).", sourceSlide: 31, image: "/images/enhanced/proyek-pompa-hydrant-pemadam-enhanced.webp", fallbackImage: "/images/enhanced/proyek-pompa-hydrant-pemadam-enhanced.jpg", width: 1280, height: 789, isFeatured: false },
-  { id: "gal-16", sortOrder: 16, category: "mekanikal-hydrant", title: "Panel Master Control Fire Alarm (MCFA)", caption: "Pemasangan panel pusat kendali deteksi dan alarm kebakaran gedung (Slide 31).", sourceSlide: 31, image: "/images/enhanced/proyek-panel-alarm-kebakaran-enhanced.webp", fallbackImage: "/images/enhanced/proyek-panel-alarm-kebakaran-enhanced.jpg", width: 1280, height: 795, isFeatured: false },
-  { id: "gal-17", sortOrder: 17, category: "mekanikal-hydrant", title: "Instalasi Unit Kompresor & Air Receiver Tank", caption: "Pemasangan kompresor udara lengkap tangki penampung, filter regulator, dan jalur pipa (Slide 32).", sourceSlide: 32, image: "/images/enhanced/proyek-instalasi-pipa-kompresor-enhanced.webp", fallbackImage: "/images/enhanced/proyek-instalasi-pipa-kompresor-enhanced.jpg", width: 1280, height: 956, isFeatured: false },
-  { id: "gal-18", sortOrder: 18, category: "fabrikasi-produk", title: "Fabrikasi Unit Tangki Gandeng Industri", caption: "Hasil pekerjaan fabrikasi tangki gandeng bergerak lengkap sasis dan pompa (Slide 36).", sourceSlide: 36, image: "/images/enhanced/produk-tangki-gandeng-industri-enhanced.webp", fallbackImage: "/images/enhanced/produk-tangki-gandeng-industri-enhanced.jpg", width: 2164, height: 1264, isFeatured: false },
-  { id: "gal-19", sortOrder: 19, category: "fabrikasi-produk", title: "Karoseri & Rekondisi Tangki Truk Operasional", caption: "Pekerjaan karoseri perbaikan dan pengecatan tangki mobil industri (Slide 34).", sourceSlide: 34, image: "/images/enhanced/produk-karoseri-tangki-truk-enhanced.webp", fallbackImage: "/images/enhanced/produk-karoseri-tangki-truk-enhanced.jpg", width: 1728, height: 1544, isFeatured: false },
-  { id: "gal-20", sortOrder: 20, category: "fabrikasi-produk", title: "Fabrikasi Body & Screw Conveyor", caption: "Perakitan komponen screw conveyor logam di bengkel fabrikasi (Slide 35).", sourceSlide: 35, image: "/images/enhanced/produk-body-screw-conveyor-enhanced.webp", fallbackImage: "/images/enhanced/produk-body-screw-conveyor-enhanced.jpg", width: 1440, height: 1324, isFeatured: false },
-  { id: "gal-21", sortOrder: 21, category: "fabrikasi-produk", title: "Fabrikasi Impeller & Housing ID Fan Blower", caption: "Unit kipas sentrifugal industri (ID Fan Blower) hasil fabrikasi bengkel (Slide 36).", sourceSlide: 36, image: "/images/enhanced/produk-id-fan-blower-enhanced.webp", fallbackImage: "/images/enhanced/produk-id-fan-blower-enhanced.jpg", width: 1344, height: 1004, isFeatured: false },
-  { id: "gal-22", sortOrder: 22, category: "fabrikasi-produk", title: "Fabrikasi Komponen Shell Cyclone Baja", caption: "Pengerjaan kerucut dan silinder baja Shell Cyclone untuk fasilitas industri (Slide 37).", sourceSlide: 37, image: "/images/enhanced/produk-shell-cyclone-fabrikasi-enhanced.webp", fallbackImage: "/images/enhanced/produk-shell-cyclone-fabrikasi-enhanced.jpg", width: 1590, height: 984, isFeatured: false },
-  { id: "gal-23", sortOrder: 23, category: "fabrikasi-produk", title: "Cetakan U-Ditch / Mal Saluran Beton Pracetak", caption: "Fabrikasi cetakan baja U-Ditch untuk kebutuhan konstruksi saluran sipil (Slide 37).", sourceSlide: 37, image: "/images/enhanced/produk-cetakan-uditch-sipil-enhanced.webp", fallbackImage: "/images/enhanced/produk-cetakan-uditch-sipil-enhanced.jpg", width: 1440, height: 1304, isFeatured: false },
-  { id: "gal-24", sortOrder: 24, category: "fabrikasi-produk", title: "Rekondisi & Fabrikasi Bucket Alat Berat", caption: "Pekerjaan fabrikasi dan penguatan bucket excavator SK 200 (Slide 33).", sourceSlide: 33, image: "/images/enhanced/produk-bucket-alat-berat-enhanced.webp", fallbackImage: "/images/enhanced/produk-bucket-alat-berat-enhanced.jpg", width: 1728, height: 1277, isFeatured: false },
+  { id: "gal-01", sortOrder: 1, category: "elektrikal-mv", title: "Deret Panel & Kubikel Medium Voltage Switchgear", caption: "Dokumentasi ruang kubikel tegangan menengah beserta penataan jalur kabel MV.", sourceSlide: 23, image: "/images/enhanced/proyek-panel-kubikel-mv-enhanced.webp", fallbackImage: "/images/enhanced/proyek-panel-kubikel-mv-enhanced.jpg", width: 1920, height: 1266, isFeatured: true },
+  { id: "gal-02", sortOrder: 2, category: "elektrikal-mv", title: "Bangunan Gardu Distribusi 13,8 kV Pendopo Field", caption: "Fasilitas gardu listrik dan menara jaringan distribusi 13,8 kV pada pekerjaan di Pertamina EP Pendopo Field.", sourceSlide: 24, image: "/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.webp", fallbackImage: "/images/enhanced/proyek-gardu-13kv-pendopo-enhanced.jpg", width: 1920, height: 1080, isFeatured: true },
+  { id: "gal-03", sortOrder: 3, category: "rumah-sakit-perumahan", title: "Instalasi Pencahayaan & Elektrikal Lobi Rumah Sakit", caption: "Penyelesaian instalasi pencahayaan dan sistem distribusi kelistrikan interior pada lobi fasilitas kesehatan.", sourceSlide: 21, image: "/images/enhanced/proyek-instalasi-rs-lobi-enhanced.webp", fallbackImage: "/images/enhanced/proyek-instalasi-rs-lobi-enhanced.jpg", width: 3136, height: 1386, isFeatured: true },
+  { id: "gal-04", sortOrder: 4, category: "fat-commissioning", title: "Inspeksi Panel Kontrol & Unit Heater Treater", caption: "Pemeriksaan panel kontrol instrumen dan unit Heater Treater di workshop sebelum mobilisasi ke lapangan.", sourceSlide: 43, image: "/images/enhanced/proyek-inspeksi-heater-treater-enhanced.webp", fallbackImage: "/images/enhanced/proyek-inspeksi-heater-treater-enhanced.jpg", width: 3200, height: 1802, isFeatured: true },
+  { id: "gal-05", sortOrder: 5, category: "mekanikal-hydrant", title: "Fabrikasi & Pengujian Fire Tube Produksi Migas", caption: "Unit Fire Tube hasil fabrikasi baja untuk kebutuhan fasilitas Ramba Field / SP Tanjung Laban.", sourceSlide: 42, image: "/images/enhanced/proyek-fabrikasi-fire-tube-enhanced.webp", fallbackImage: "/images/enhanced/proyek-fabrikasi-fire-tube-enhanced.jpg", width: 3200, height: 1802, isFeatured: true },
+  { id: "gal-06", sortOrder: 6, category: "elektrikal-mv", title: "Mobilisasi & Pengangkatan Transformator Daya", caption: "Pengangkatan dan penempatan unit transformator distribusi menggunakan crane di tapak gardu.", sourceSlide: 29, image: "/images/enhanced/proyek-pengangkatan-trafo-daya-enhanced.webp", fallbackImage: "/images/enhanced/proyek-pengangkatan-trafo-daya-enhanced.jpg", width: 1280, height: 945, isFeatured: true },
+  { id: "gal-07", sortOrder: 7, category: "fat-commissioning", title: "Factory Acceptance Test (FAT) Panel MV Pendopo", caption: "Inspeksi bersama kubikel MV pada tahapan FAT untuk proyek upgrading gardu 13,8 kV Pendopo Field.", sourceSlide: 39, image: "/images/enhanced/proyek-fat-panel-mv-pendopo-enhanced.webp", fallbackImage: "/images/enhanced/proyek-fat-panel-mv-pendopo-enhanced.jpg", width: 1280, height: 1013, isFeatured: true },
+  { id: "gal-08", sortOrder: 8, category: "mekanikal-hydrant", title: "Instalasi Perpipaan Air Injeksi Prabumulih Field", caption: "Tim lapangan melaksanakan pekerjaan instalasi perpipaan air injeksi bertekanan di fasilitas produksi migas.", sourceSlide: 26, image: "/images/enhanced/proyek-perpipaan-injeksi-migas-enhanced.webp", fallbackImage: "/images/enhanced/proyek-perpipaan-injeksi-migas-enhanced.jpg", width: 1280, height: 816, isFeatured: true },
+  { id: "gal-09", sortOrder: 9, category: "elektrikal-mv", title: "Terminasi Kabel Tiga Fasa Bushing Transformator", caption: "Detail pekerjaan terminasi kabel tegangan menengah pada bushing terminal transformator daya.", sourceSlide: 30, image: "/images/enhanced/proyek-terminasi-kabel-mv-enhanced.webp", fallbackImage: "/images/enhanced/proyek-terminasi-kabel-mv-enhanced.jpg", width: 1280, height: 1011, isFeatured: false },
+  { id: "gal-10", sortOrder: 10, category: "elektrikal-mv", title: "Unit Transformator Daya & Koneksi Kabel MV", caption: "Unit transformator distribusi terpasang di ruang gardu lengkap beserta jalur penyangga kabel atas.", sourceSlide: 23, image: "/images/enhanced/proyek-instalasi-trafo-distribusi-enhanced.webp", fallbackImage: "/images/enhanced/proyek-instalasi-trafo-distribusi-enhanced.jpg", width: 1280, height: 956, isFeatured: false },
+  { id: "gal-11", sortOrder: 11, category: "elektrikal-mv", title: "Instalasi Jalur Cable Tray Plafon Industri", caption: "Pemasangan sistem penyangga cable tray elektrikal di area utilitas dalam gedung.", sourceSlide: 28, image: "/images/enhanced/proyek-cable-tray-elektrikal-enhanced.webp", fallbackImage: "/images/enhanced/proyek-cable-tray-elektrikal-enhanced.jpg", width: 1280, height: 1087, isFeatured: false },
+  { id: "gal-12", sortOrder: 12, category: "rumah-sakit-perumahan", title: "Jalur Kabel & Konduit Plafon Fasilitas Kesehatan", caption: "Tahap konstruksi penataan jalur konduit dan kabel distribusi pada plafon bangunan rumah sakit.", sourceSlide: 20, image: "/images/enhanced/proyek-jalur-kabel-rs-enhanced.webp", fallbackImage: "/images/enhanced/proyek-jalur-kabel-rs-enhanced.jpg", width: 1280, height: 1028, isFeatured: false },
+  { id: "gal-13", sortOrder: 13, category: "rumah-sakit-perumahan", title: "Instalasi Kelistrikan Ruang Rawat Inap", caption: "Penyelesaian instalasi titik daya kelistrikan dan panel headwall pada ruang perawatan medis.", sourceSlide: 20, image: "/images/enhanced/proyek-instalasi-rs-ruang-rawat-enhanced.webp", fallbackImage: "/images/enhanced/proyek-instalasi-rs-ruang-rawat-enhanced.jpg", width: 1280, height: 839, isFeatured: false },
+  { id: "gal-14", sortOrder: 14, category: "rumah-sakit-perumahan", title: "Distribusi Listrik & PJU Kawasan Perumahan", caption: "Pemasangan jaringan tiang penerangan jalan dan kabinet distribusi listrik luar ruang di kawasan hunian.", sourceSlide: 22, image: "/images/enhanced/proyek-distribusi-listrik-perumahan-enhanced.webp", fallbackImage: "/images/enhanced/proyek-distribusi-listrik-perumahan-enhanced.jpg", width: 1280, height: 956, isFeatured: false },
+  { id: "gal-15", sortOrder: 15, category: "mekanikal-hydrant", title: "Ruang Panel & Pompa Sistem Hydrant Pemadam", caption: "Instalasi panel kontrol otomatis dan unit pompa pemadam kebakaran terintegrasi.", sourceSlide: 31, image: "/images/enhanced/proyek-pompa-hydrant-pemadam-enhanced.webp", fallbackImage: "/images/enhanced/proyek-pompa-hydrant-pemadam-enhanced.jpg", width: 1280, height: 789, isFeatured: false },
+  { id: "gal-16", sortOrder: 16, category: "mekanikal-hydrant", title: "Panel Master Control Fire Alarm (MCFA)", caption: "Pemasangan panel pusat kendali deteksi dan alarm proteksi kebakaran bangunan.", sourceSlide: 31, image: "/images/enhanced/proyek-panel-alarm-kebakaran-enhanced.webp", fallbackImage: "/images/enhanced/proyek-panel-alarm-kebakaran-enhanced.jpg", width: 1280, height: 795, isFeatured: false },
+  { id: "gal-17", sortOrder: 17, category: "mekanikal-hydrant", title: "Instalasi Unit Kompresor & Air Receiver Tank", caption: "Pemasangan kompresor udara industri lengkap beserta tangki penampung, filter regulator, dan manifold pipa.", sourceSlide: 32, image: "/images/enhanced/proyek-instalasi-pipa-kompresor-enhanced.webp", fallbackImage: "/images/enhanced/proyek-instalasi-pipa-kompresor-enhanced.jpg", width: 1280, height: 956, isFeatured: false },
+  { id: "gal-18", sortOrder: 18, category: "fabrikasi-produk", title: "Fabrikasi Unit Tangki Gandeng Industri", caption: "Hasil pengerjaan fabrikasi tangki gandeng bergerak lengkap dengan sasis dan unit pompa.", sourceSlide: 36, image: "/images/enhanced/produk-tangki-gandeng-industri-enhanced.webp", fallbackImage: "/images/enhanced/produk-tangki-gandeng-industri-enhanced.jpg", width: 2164, height: 1264, isFeatured: false },
+  { id: "gal-19", sortOrder: 19, category: "fabrikasi-produk", title: "Karoseri & Rekondisi Tangki Truk Operasional", caption: "Pekerjaan karoseri rekondisi dan pengecatan pelindung tangki armada industri.", sourceSlide: 34, image: "/images/enhanced/produk-karoseri-tangki-truk-enhanced.webp", fallbackImage: "/images/enhanced/produk-karoseri-tangki-truk-enhanced.jpg", width: 1728, height: 1544, isFeatured: false },
+  { id: "gal-20", sortOrder: 20, category: "fabrikasi-produk", title: "Fabrikasi Body & Screw Conveyor", caption: "Perakitan komponen screw conveyor logam presisi di bengkel fabrikasi BSM.", sourceSlide: 35, image: "/images/enhanced/produk-body-screw-conveyor-enhanced.webp", fallbackImage: "/images/enhanced/produk-body-screw-conveyor-enhanced.jpg", width: 1440, height: 1324, isFeatured: false },
+  { id: "gal-21", sortOrder: 21, category: "fabrikasi-produk", title: "Fabrikasi Impeller & Housing ID Fan Blower", caption: "Unit kipas sentrifugal industri (ID Fan Blower) hasil pengerjaan bengkel fabrikasi.", sourceSlide: 36, image: "/images/enhanced/produk-id-fan-blower-enhanced.webp", fallbackImage: "/images/enhanced/produk-id-fan-blower-enhanced.jpg", width: 1344, height: 1004, isFeatured: false },
+  { id: "gal-22", sortOrder: 22, category: "fabrikasi-produk", title: "Fabrikasi Komponen Shell Cyclone Baja", caption: "Pengerjaan kerucut dan silinder baja Shell Cyclone untuk fasilitas pengolahan industri.", sourceSlide: 37, image: "/images/enhanced/produk-shell-cyclone-fabrikasi-enhanced.webp", fallbackImage: "/images/enhanced/produk-shell-cyclone-fabrikasi-enhanced.jpg", width: 1590, height: 984, isFeatured: false },
+  { id: "gal-23", sortOrder: 23, category: "fabrikasi-produk", title: "Cetakan U-Ditch / Mal Saluran Beton Pracetak", caption: "Fabrikasi cetakan baja U-Ditch presisi untuk kebutuhan konstruksi saluran sipil.", sourceSlide: 37, image: "/images/enhanced/produk-cetakan-uditch-sipil-enhanced.webp", fallbackImage: "/images/enhanced/produk-cetakan-uditch-sipil-enhanced.jpg", width: 1440, height: 1304, isFeatured: false },
+  { id: "gal-24", sortOrder: 24, category: "fabrikasi-produk", title: "Rekondisi & Fabrikasi Bucket Alat Berat", caption: "Pekerjaan fabrikasi ulang dan penguatan struktur aus pada bucket excavator SK 200.", sourceSlide: 33, image: "/images/enhanced/produk-bucket-alat-berat-enhanced.webp", fallbackImage: "/images/enhanced/produk-bucket-alat-berat-enhanced.jpg", width: 1728, height: 1277, isFeatured: false },
 ];
 
 export const CERTIFICATIONS: CertificateItem[] = [
@@ -885,21 +896,21 @@ export const CERTIFICATIONS: CertificateItem[] = [
   {
     code: "ISO 9001",
     name: "ISO 9001:2015 — Sistem Manajemen Mutu",
-    meta: "KIS Registered • Slide 12 & 45",
+    meta: "KIS Registered • Manajemen Mutu",
     detail:
       "Standar pengelolaan mutu pekerjaan konstruksi, instalasi elektrikal-mekanikal, dan pengadaan.",
   },
   {
     code: "ISO 14001",
     name: "ISO 14001:2015 — Sistem Manajemen Lingkungan",
-    meta: "KIS Registered • Slide 12 & 45",
+    meta: "KIS Registered • Manajemen Lingkungan",
     detail:
       "Komitmen pengendalian dampak lingkungan kerja pada proyek lapangan dan workshop.",
   },
   {
     code: "ISO 45001",
     name: "ISO 45001:2018 — Sistem Manajemen K3",
-    meta: "KIS Registered • Slide 12 & 45",
+    meta: "KIS Registered • Keselamatan & Kesehatan Kerja",
     detail:
       "Standar keselamatan dan kesehatan kerja personel pada pekerjaan berisiko menengah hingga tinggi.",
   },
@@ -907,13 +918,14 @@ export const CERTIFICATIONS: CertificateItem[] = [
     code: "SIUJPTL / IUJPTL",
     name: "Perizinan Jasa Penunjang Tenaga Listrik",
     meta: "Dokumen Perizinan & Rekomendasi Teknis ESDM",
-    detail: "Tercantum pada bagian legalitas kelistrikan Company Profile (Slide 13).",
+    detail:
+      "Izin usaha dan rekomendasi teknis resmi untuk pelaksanaan pekerjaan instalasi serta jasa penunjang tenaga listrik.",
   },
   {
     code: "SKTTK APEI",
     name: "4 Sertifikat Kompetensi Tenaga Teknik Kelistrikan",
-    meta: "Personel Bersertifikat APEI • Slide 14",
-    detail: "Dukungan tenaga teknik kelistrikan dengan unit kompetensi terdaftar.",
+    meta: "Personel Bersertifikat Kompetensi APEI",
+    detail: "Dukungan tenaga teknik kelistrikan dengan unit kompetensi pelaksanaan dan pengawasan terdaftar.",
   },
 ];
 
@@ -940,6 +952,27 @@ export const KBLI_CODES = [
   "46620",
   "35113",
 ] as const;
+
+export const KBLI_GROUPS = [
+  {
+    title: "Konstruksi Jaringan Listrik, Mekanikal & Sipil",
+    subtitle: "Instalasi tenaga listrik, jaringan transmisi/distribusi, perpipaan utilitas, jalan & bangunan sipil",
+    codes: ["35113", "42204", "43223", "43292", "43299", "41019", "42101", "42915", "42916", "43120", "43901"],
+  },
+  {
+    title: "Reparasi & Pemeliharaan Mesin, Trafo & Elektronika",
+    subtitle: "Perbaikan transformator daya, motor listrik, peralatan kontrol elektronik/optik & mesin industri",
+    codes: ["33121", "33122", "33131", "33141", "33149"],
+  },
+  {
+    title: "Perdagangan Besar Peralatan Teknik & General Supplier",
+    subtitle: "Pengadaan mesin, suku cadang industri/migas, logam konstruksi & perdagangan berbagai macam barang",
+    codes: ["46100", "46599", "46620", "46693", "46900"],
+  },
+] as const;
+
+export const PROFILE_HERO_LEAD =
+  "Mitra konstruksi teknik dan pengadaan terintegrasi sejak 2014 — melayani pekerjaan jaringan kelistrikan 6–20 kV, gardu panel/trafo, perpipaan hulu migas, fabrikasi logam, serta suplai suku cadang industri melalui kantor operasional di Palembang dan Karawang.";
 
 export const CLIENTS_PARTNERS = {
   verifiedFromExperienceTable: [
@@ -972,7 +1005,7 @@ export const TEAM_CAPABILITIES: TeamCapability[] = [
     sortOrder: 1,
     name: "Divisi Teknik Kelistrikan Bersertifikat",
     role: "Tenaga Teknik Instalasi & Distribusi Listrik",
-    qualification: "4 Sertifikat Kompetensi Tenaga Teknik Kelistrikan (APEI) • Slide 14",
+    qualification: "4 Sertifikat Kompetensi Tenaga Teknik Kelistrikan (APEI)",
     category: "Kelistrikan",
     note: "Memiliki rincian unit kompetensi terdaftar untuk pelaksanaan dan pengawasan instalasi tenaga listrik.",
   },
@@ -1172,7 +1205,7 @@ export const DEFAULT_SITE_BUNDLE: SiteBundle = {
     operationalApproach:
       "Mengutamakan perencanaan, pelaksanaan, dan pengendalian proyek secara efektif serta efisien dengan kepatuhan ketat terhadap Keselamatan dan Kesehatan Kerja (K3), mutu teknis, serta ketepatan jadwal kerja.",
     strategicPartner:
-      "Bekerja sama dengan PT Triguna Mandala (Jakarta) sebagai local partner pemasaran untuk wilayah Sumatera Selatan hingga Jambi (Company Profile Slide 5).",
+      "Bekerja sama dengan PT Triguna Mandala (Jakarta) sebagai mitra pemasaran lokal wilayah Sumatera Selatan hingga Jambi untuk mempercepat dukungan suplai teknis.",
   },
   visionMission: VISION_MISSION,
   coreValues: CORE_VALUES,
